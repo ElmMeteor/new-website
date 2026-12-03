@@ -1,3 +1,4 @@
+import { escapeHtml } from "../utils/escapeHtml.ts";
 import { renderHeader } from "../components/header";
 import { renderFooter } from "../components/footer";
 import { recyclingBusinessData } from "../data";
@@ -38,9 +39,9 @@ function renderServicesSection(): string {
             .map(
               (section) => `
                 <article class="dx-service-card fade-up opacity-0 translate-y-10">
-                  <h3>${section.title}</h3>
+                  <h3>${escapeHtml(section.title)}</h3>
                   <div class="unified-card-copy">
-                    ${section.paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join("")}
+                    ${section.paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}
                   </div>
                 </article>
               `,
@@ -58,9 +59,9 @@ function renderClosingSection(): string {
       <div class="${CONTENT_SHELL_CLASS} dx-content-shell">
         <div class="dx-closing-panel fade-up opacity-0 translate-y-10">
           <p class="dx-eyebrow">CONSULTATION</p>
-          <h2>${recyclingBusinessData.closingTitle}</h2>
+          <h2>${escapeHtml(recyclingBusinessData.closingTitle)}</h2>
           <div class="unified-closing-copy">
-            ${recyclingBusinessData.closingParagraphs.map((paragraph) => `<p>${paragraph}</p>`).join("")}
+            ${recyclingBusinessData.closingParagraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}
           </div>
         </div>
       </div>

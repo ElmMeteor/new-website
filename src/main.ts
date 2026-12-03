@@ -1,4 +1,5 @@
 import "./style.css";
+import { initializeContent } from "./data/content.ts";
 import { initializeCompanyData } from "./data/company.ts";
 import { getCompanyOverview } from "./data/companyView.ts";
 import { companyRepository } from "./repositories/index.ts";
@@ -64,7 +65,10 @@ function renderPage() {
 async function start(): Promise<void> {
   app.textContent = "読み込み中...";
   try {
-    await initializeCompanyData(companyRepository);
+    await Promise.all([
+      initializeCompanyData(companyRepository),
+      initializeContent(import.meta.env.BASE_URL),
+    ]);
     document.title = getCompanyOverview().spacedName;
     renderPage();
     window.addEventListener("hashchange", renderPage);

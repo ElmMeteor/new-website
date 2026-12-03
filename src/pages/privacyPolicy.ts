@@ -76,7 +76,7 @@ function renderHeroSection(): string {
     title: "プライバシーポリシー",
     lead: "個人情報の適切な管理と保護に努めます。",
     description:
-      escapeHtml(getCompanyOverview().name) + "（以下，「当社」といいます。）は，本ウェブサイトにおけるユーザーの個人情報の取扱いについて，以下のとおりプライバシーポリシー（以下，「本ポリシー」といいます。）を定めます。",
+      getCompanyOverview().name + "（以下，「当社」といいます。）は，本ウェブサイトにおけるユーザーの個人情報の取扱いについて，以下のとおりプライバシーポリシー（以下，「本ポリシー」といいます。）を定めます。",
     image: `${BASE}assets/vision-technology.jpg`,
     imageAlt: "情報管理のイメージ",
     longTitle: true,

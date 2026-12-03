@@ -1,0 +1,115 @@
+{
+  "title": {
+    "ja": "リサイクル事業",
+    "zh": "回收业务",
+    "en": "Recycling Business"
+  },
+  "leadLines": [
+    {
+      "ja": "資源をつなぎ、未来へつなぐ",
+      "zh": "让资源循环，连接未来",
+      "en": "Connecting resources to the future"
+    },
+    {
+      "ja": "私たちはリサイクル事業を通じて、環境負荷の低減と持続可能な社会の実現に貢献します。",
+      "zh": "我们通过回收业务减少环境负担，助力实现可持续社会。",
+      "en": "Through recycling, we help reduce environmental impact and build a sustainable society."
+    },
+    {
+      "ja": "不要となった製品に新たな価値を見出し、再資源化・再利用を推進しています。",
+      "zh": "我们发掘废旧产品的新价值，推动资源再生和重复利用。",
+      "en": "We find new value in unwanted products and promote resource recovery and reuse."
+    },
+    {
+      "ja": "回収から処理まで一貫した体制で、安心・安全なサービスを提供いたします。",
+      "zh": "通过从回收到处理的一体化体系，提供安全可靠的服务。",
+      "en": "We provide safe, reliable services through an integrated collection and processing system."
+    }
+  ],
+  "mainTitle": {
+    "ja": "工芸品・陶器・パソコン・プリンター等のリサイクル",
+    "zh": "工艺品、陶器、电脑、打印机等回收",
+    "en": "Recycling of Crafts, Ceramics, Computers, Printers and More"
+  },
+  "sections": [
+    {
+      "title": {
+        "ja": "工芸・陶器リサイクル",
+        "zh": "工艺品及陶器回收",
+        "en": "Crafts and Ceramics Recycling"
+      },
+      "paragraphs": [
+        {
+          "ja": "不要となった陶磁器や工芸品の回収・リサイクルを行っています。",
+          "zh": "我们回收并再利用不再需要的陶瓷及工艺品。",
+          "en": "We collect and recycle unwanted ceramics and crafts."
+        },
+        {
+          "ja": "資源の有効活用を通じて、環境保全に貢献します。",
+          "zh": "通过有效利用资源，为环境保护作出贡献。",
+          "en": "We contribute to environmental conservation through efficient resource use."
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "パソコン・モニター等リサイクル",
+        "zh": "电脑、显示器等回收",
+        "en": "Computer and Monitor Recycling"
+      },
+      "paragraphs": [
+        {
+          "ja": "使用済みのパソコンやモニターは、専用施設にてデータ消去・分解処理を行い、",
+          "zh": "废旧电脑和显示器在专用设施进行数据清除及拆解处理，",
+          "en": "Used computers and monitors undergo data erasure and dismantling at dedicated facilities,"
+        },
+        {
+          "ja": "金属や樹脂などの資源として再利用されます。",
+          "zh": "随后作为金属、树脂等资源重新利用。",
+          "en": "and are reused as resources such as metals and plastics."
+        }
+      ]
+    },
+    {
+      "title": {
+        "ja": "プリンターリサイクル",
+        "zh": "打印机回收",
+        "en": "Printer Recycling"
+      },
+      "paragraphs": [
+        {
+          "ja": "「不用品の処分方法が分からない」「処分に困っている」といったお悩みに対応いたします。",
+          "zh": "我们帮助解决不知道如何处理闲置物品、难以处置等问题。",
+          "en": "We help customers who are unsure how to dispose of unwanted items or have difficulty doing so."
+        },
+        {
+          "ja": "当社では、不用品の回収からリサイクルまで一貫したサービスを提供し、環境保護に取り組んでいます。",
+          "zh": "我们提供从废旧物品回收到资源再利用的一体化服务，致力于环境保护。",
+          "en": "We provide integrated services from collection to recycling and work to protect the environment."
+        }
+      ]
+    }
+  ],
+  "closingTitle": {
+    "ja": "リサイクルのことなら、弘毅グループにお任せください",
+    "zh": "回收业务，欢迎交给弘毅集团",
+    "en": "Trust the Koki Group for Your Recycling Needs"
+  },
+  "closingParagraphs": [
+    {
+      "ja": "査定・買取においては、専門知識を活かし適正な価格をご提示いたします。",
+      "zh": "在评估和收购中，我们运用专业知识提供合理价格。",
+      "en": "We apply specialist knowledge to offer fair prices for appraisal and purchase."
+    },
+    {
+      "ja": "丁寧かつ迅速な対応を心がけ、お客様のご要望に柔軟に対応いたします。",
+      "zh": "我们坚持细致、迅速的服务，灵活响应客户需求。",
+      "en": "We strive to respond promptly and carefully, adapting flexibly to customer requirements."
+    },
+    {
+      "ja": "ご不明点やご相談がございましたら、お気軽にお問い合わせください。",
+      "zh": "如有疑问或需要咨询，欢迎与我们联系。",
+      "en": "Please contact us with any questions or inquiries."
+    }
+  ]
+}

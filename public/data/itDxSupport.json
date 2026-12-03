@@ -1,0 +1,101 @@
+{
+  "title": {
+    "ja": "IT・DX支援",
+    "zh": "IT与数字化转型支持",
+    "en": "IT & DX Support"
+  },
+  "englishTitle": {
+    "ja": "IT / DX SUPPORT",
+    "zh": "IT / DX SUPPORT",
+    "en": "IT / DX SUPPORT"
+  },
+  "lead": {
+    "ja": "ITの力で業務を見直し、企業の継続的な成長と変革を支援します。",
+    "zh": "借助IT重新审视业务流程，支持企业持续成长和变革。",
+    "en": "We use IT to rethink business processes and support sustainable growth and transformation."
+  },
+  "introduction": {
+    "ja": "お客様の業務や課題を丁寧に整理し、導入すること自体を目的とせず、現場で継続して活用できる最適な仕組みをご提案します。",
+    "zh": "我们认真梳理客户业务及问题，不以引入技术本身为目的，而是提出能够在实际工作中持续使用的合适方案。",
+    "en": "We carefully assess your operations and challenges, proposing solutions that can be used sustainably in practice rather than treating implementation as an end in itself."
+  },
+  "services": [
+    {
+      "title": {
+        "ja": "業務効率化",
+        "zh": "业务效率提升",
+        "en": "Operational Efficiency"
+      },
+      "description": {
+        "ja": "日々の定型作業や情報共有の流れを見直し、業務負担の軽減と生産性の向上を支援します。",
+        "zh": "优化日常重复性工作和信息共享流程，帮助减轻工作负担、提高生产效率。",
+        "en": "We review routine tasks and information-sharing processes to reduce workloads and improve productivity."
+      }
+    },
+    {
+      "title": {
+        "ja": "DX導入支援",
+        "zh": "数字化转型实施支持",
+        "en": "DX Implementation Support"
+      },
+      "description": {
+        "ja": "現状の課題と目標を整理し、無理なく段階的に進められるデジタル化をご提案します。",
+        "zh": "梳理现有问题与目标，提出切实可行、分阶段推进的数字化方案。",
+        "en": "We clarify current challenges and goals and propose a manageable, phased approach to digitalization."
+      }
+    },
+    {
+      "title": {
+        "ja": "ITコンサルティング",
+        "zh": "IT咨询",
+        "en": "IT Consulting"
+      },
+      "description": {
+        "ja": "システム構成や運用方法を確認し、事業に適したIT活用と改善方針をご提案します。",
+        "zh": "了解系统架构和运行方式，提出适合业务的IT应用及改善方案。",
+        "en": "We review system configurations and operating methods to recommend IT strategies and improvements suited to your business."
+      }
+    },
+    {
+      "title": {
+        "ja": "AI活用支援",
+        "zh": "AI应用支持",
+        "en": "AI Adoption Support"
+      },
+      "description": {
+        "ja": "生成AIをはじめとする技術の活用可能性を検討し、業務に適した導入と運用を支援します。",
+        "zh": "评估生成式AI等技术的应用可能性，支持符合业务需求的引入及运维。",
+        "en": "We explore the potential of generative AI and other technologies and support adoption and operation suited to your needs."
+      }
+    },
+    {
+      "title": {
+        "ja": "クラウド活用",
+        "zh": "云服务应用",
+        "en": "Cloud Solutions"
+      },
+      "description": {
+        "ja": "クラウドサービスの選定から導入、既存環境との連携まで、安全で柔軟な利用を支援します。",
+        "zh": "从云服务选型、部署到与现有环境集成，支持安全、灵活的使用。",
+        "en": "We support secure and flexible cloud use, from service selection and deployment to integration with existing environments."
+      }
+    },
+    {
+      "title": {
+        "ja": "データ活用",
+        "zh": "数据应用",
+        "en": "Data Utilization"
+      },
+      "description": {
+        "ja": "社内に蓄積された情報を整理・可視化し、迅速な判断と継続的な業務改善につなげます。",
+        "zh": "整理和可视化企业积累的信息，促进快速决策和持续业务改善。",
+        "en": "We organize and visualize accumulated information to enable faster decisions and continuous process improvement."
+      }
+    }
+  ],
+  "closing": {
+    "ja": "小さな業務改善から全社的なDXまで、課題と成長段階に合わせて伴走します。まずは現在のお悩みをお聞かせください。",
+    "zh": "从小规模业务改善到企业整体数字化转型，我们根据问题和发展阶段提供持续支持。欢迎先与我们交流您当前的困扰。",
+    "en": "From small process improvements to company-wide DX, we support you according to your challenges and growth stage. Tell us what you are facing today."
+  }
+}

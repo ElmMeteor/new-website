@@ -1,23 +1,12 @@
 import type { InternationalTradeData } from "./types/siteData";
+import { getLocalizedContent } from "./data/content.ts";
 
+// 保留现有页面使用的数据接口；显示时才从已加载的三语 JSON 取值。
 export const internationalTradeData: InternationalTradeData = {
-  title: "国際貿易",
-  leadLines: [
-    "日本製品の国内卸、輸出販売 / 海外商品の輸入販売",
-    "在海外小売店で日本製商品や日系企業商品を販売されたいお客様、及び海外商品を日本で販売されたいお客様に代わって、当社が商品の仕入代行業務をいたします。",
-  ],
-  wholesaleParagraphs: [
-    "在海外小売店で日本製商品や日系企業商品を販売されたいお客様、及び海外商品を日本で販売されたいお客様に代わって、当社が商品の仕入代行業務をいたします。",
-  ],
-  oemParagraphs: [
-    "お客様が抱える課題に、寄り添い、解決します",
-    "当社はこれまで、様々な分野における「ものづくりの課題」を解決してきました。",
-    "課題の本質を見極め、最適な量産体制を構築します。",
-  ],
-  closingTitle: "お客様の課題に寄り添い、最適な解決策をご提案します",
-  closingParagraphs: [
-    "お客様が抱える課題に、寄り添い、解決します",
-    "当社はこれまで、様々な分野における「ものづくりの課題」を解決してきました。",
-    "課題の本質を見極め、最適な量産体制を構築します。",
-  ],
+  get title() { return getLocalizedContent<InternationalTradeData>("internationalTrade").title; },
+  get leadLines() { return getLocalizedContent<InternationalTradeData>("internationalTrade").leadLines; },
+  get wholesaleParagraphs() { return getLocalizedContent<InternationalTradeData>("internationalTrade").wholesaleParagraphs; },
+  get oemParagraphs() { return getLocalizedContent<InternationalTradeData>("internationalTrade").oemParagraphs; },
+  get closingTitle() { return getLocalizedContent<InternationalTradeData>("internationalTrade").closingTitle; },
+  get closingParagraphs() { return getLocalizedContent<InternationalTradeData>("internationalTrade").closingParagraphs; },
 };

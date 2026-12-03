@@ -1,3 +1,4 @@
+import { escapeHtml } from "../utils/escapeHtml.ts";
 import { renderHeader } from "../components/header";
 import { renderFooter } from "../components/footer";
 import { itDxSupportData } from "../data";
@@ -38,8 +39,8 @@ function renderServicesSection(): string {
             .map(
               (service) => `
                 <article class="dx-service-card fade-up opacity-0 translate-y-10">
-                  <h3>${service.title}</h3>
-                  <p>${service.description}</p>
+                  <h3>${escapeHtml(service.title)}</h3>
+                  <p>${escapeHtml(service.description)}</p>
                 </article>
               `,
             )
@@ -57,7 +58,7 @@ function renderClosingSection(): string {
         <div class="dx-closing-panel fade-up opacity-0 translate-y-10">
           <p class="dx-eyebrow">CONSULTATION</p>
           <h2>課題の整理から、一緒に始めます。</h2>
-          <p>${itDxSupportData.closing}</p>
+          <p>${escapeHtml(itDxSupportData.closing)}</p>
           <a href="${BASE}#contact" class="btn-primary">お問い合わせ</a>
         </div>
       </div>
