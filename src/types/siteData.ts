@@ -48,13 +48,15 @@ export interface ItDxSupportData {
   closing: string;
 }
 
+// 国际贸易业务资料：按业务含义定义字段，而不是为每个显示位置复制数据。
 export interface InternationalTradeData {
   title: string;
-  leadLines: string[];
-  wholesaleParagraphs: string[];
-  oemParagraphs: string[];
+  lead: string;
+  // 采购代理说明：顶部介绍与进出口业务卡片共同使用。
+  sourcingDescription: string;
+  // 咨询服务说明：咨询卡片与结尾区域共同使用。
+  consultingParagraphs: string[];
   closingTitle: string;
-  closingParagraphs: string[];
 }
 
 export interface RecyclingSection {

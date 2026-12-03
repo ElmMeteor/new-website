@@ -22,8 +22,8 @@ function renderHeroSection(): string {
     id: "international-trade",
     eyebrow: "GLOBAL BUSINESS",
     title: internationalTradeData.title,
-    lead: internationalTradeData.leadLines[0],
-    description: internationalTradeData.leadLines[1],
+    lead: internationalTradeData.lead,
+    description: internationalTradeData.sourcingDescription,
     image: `${BASE}assets/service-global.jpg`,
     imageAlt: "国際貿易のイメージ",
   });
@@ -33,11 +33,12 @@ function renderServicesSection(): string {
   const services = [
     {
       title: "輸出販売・輸入販売",
-      paragraphs: internationalTradeData.wholesaleParagraphs,
+      // 与顶部介绍共用采购代理说明，不再维护第二份文本。
+      paragraphs: [internationalTradeData.sourcingDescription],
     },
     {
       title: "貿易コンサルティング",
-      paragraphs: internationalTradeData.oemParagraphs,
+      paragraphs: internationalTradeData.consultingParagraphs,
     },
   ];
 
@@ -72,7 +73,7 @@ function renderClosingSection(): string {
           <p class="dx-eyebrow">OUR APPROACH</p>
           <h2>${escapeHtml(internationalTradeData.closingTitle)}</h2>
           <div class="unified-closing-copy">
-            ${internationalTradeData.closingParagraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}
+            ${internationalTradeData.consultingParagraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}
           </div>
         </div>
       </div>

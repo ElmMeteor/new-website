@@ -4,26 +4,17 @@
     "zh": "国际贸易",
     "en": "International Trade"
   },
-  "leadLines": [
-    {
-      "ja": "日本製品の国内卸、輸出販売 / 海外商品の輸入販売",
-      "zh": "日本产品国内批发及出口销售 / 海外商品进口销售",
-      "en": "Domestic wholesale and export of Japanese products / Import and sale of overseas products"
-    },
-    {
-      "ja": "在海外小売店で日本製商品や日系企業商品を販売されたいお客様、及び海外商品を日本で販売されたいお客様に代わって、当社が商品の仕入代行業務をいたします。",
-      "zh": "我们为希望在海外零售店销售日本制造商品或日资企业商品，以及希望在日本销售海外商品的客户提供采购代理服务。",
-      "en": "We source products on behalf of customers seeking to sell Japanese-made products or products from Japanese companies in overseas retail stores, and customers seeking to sell overseas products in Japan."
-    }
-  ],
-  "wholesaleParagraphs": [
-    {
-      "ja": "在海外小売店で日本製商品や日系企業商品を販売されたいお客様、及び海外商品を日本で販売されたいお客様に代わって、当社が商品の仕入代行業務をいたします。",
-      "zh": "我们为希望在海外零售店销售日本制造商品或日资企业商品，以及希望在日本销售海外商品的客户提供采购代理服务。",
-      "en": "We source products on behalf of customers seeking to sell Japanese-made products or products from Japanese companies in overseas retail stores, and customers seeking to sell overseas products in Japan."
-    }
-  ],
-  "oemParagraphs": [
+  "lead": {
+    "ja": "日本製品の国内卸、輸出販売 / 海外商品の輸入販売",
+    "zh": "日本产品国内批发及出口销售 / 海外商品进口销售",
+    "en": "Domestic wholesale and export of Japanese products / Import and sale of overseas products"
+  },
+  "sourcingDescription": {
+    "ja": "在海外小売店で日本製商品や日系企業商品を販売されたいお客様、及び海外商品を日本で販売されたいお客様に代わって、当社が商品の仕入代行業務をいたします。",
+    "zh": "我们为希望在海外零售店销售日本制造商品或日资企业商品，以及希望在日本销售海外商品的客户提供采购代理服务。",
+    "en": "We source products on behalf of customers seeking to sell Japanese-made products or products from Japanese companies in overseas retail stores, and customers seeking to sell overseas products in Japan."
+  },
+  "consultingParagraphs": [
     {
       "ja": "お客様が抱える課題に、寄り添い、解決します",
       "zh": "贴近客户需求，解决实际问题",
@@ -44,22 +35,5 @@
     "ja": "お客様の課題に寄り添い、最適な解決策をご提案します",
     "zh": "贴近客户的实际问题，提出合适的解决方案",
     "en": "Working with you to find the right solution"
-  },
-  "closingParagraphs": [
-    {
-      "ja": "お客様が抱える課題に、寄り添い、解決します",
-      "zh": "贴近客户需求，解决实际问题",
-      "en": "We work alongside customers to solve their challenges"
-    },
-    {
-      "ja": "当社はこれまで、様々な分野における「ものづくりの課題」を解決してきました。",
-      "zh": "迄今为止，我们解决了多个领域的制造业难题。",
-      "en": "We have addressed manufacturing challenges across a variety of fields."
-    },
-    {
-      "ja": "課題の本質を見極め、最適な量産体制を構築します。",
-      "zh": "识别问题本质，建立最合适的量产体系。",
-      "en": "We identify the root of each challenge and establish an optimal mass-production system."
-    }
-  ]
+  }
 }
