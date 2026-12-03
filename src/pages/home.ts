@@ -140,15 +140,22 @@ function renderCompanyOverviewSection(): string {
       <div class="${CONTENT_SHELL_CLASS} koki-company-grid">
         <div class="fade-up opacity-0 translate-y-10">
           <p class="koki-eyebrow">COMPANY</p>
-          <h2 class="koki-company-name"><span>株式会社</span><span>弘毅インターナショナル</span></h2>
+          <h2 class="koki-company-name">${companyOverview.nameLines.map((line) => `<span>${line}</span>`).join("")}</h2>
           <p class="koki-company-en">KOKI INTERNATIONAL CO., LTD.</p>
         </div>
         <dl class="koki-company-list fade-up opacity-0 translate-y-10">
-          <div><dt>所在地</dt><dd>${companyOverview.location}</dd></div>
-          <div><dt>設立</dt><dd>2010年5月7日</dd></div>
+          <div><dt>社名</dt><dd>${companyOverview.nameLines.join("")}</dd></div>
+          <div><dt>所在地</dt><dd class="break-keep">${companyOverview.location}</dd></div>
+          <div><dt>設立</dt><dd>${companyOverview.established}</dd></div>
           <div><dt>代表取締役</dt><dd>${companyOverview.ceo}</dd></div>
           <div><dt>資本金</dt><dd>${companyOverview.capital}</dd></div>
-          <div><dt>事業内容</dt><dd>システム開発、IT・DX支援、国際ビジネス、リサイクル業</dd></div>
+          <div><dt>連絡先</dt><dd>${companyOverview.phone}</dd></div>
+          <div><dt>メール</dt><dd>${companyOverview.email}</dd></div>
+          <div><dt>事業内容</dt><dd class="break-keep text-balance">${companyOverview.services.join("、<wbr>")}</dd></div>
+          <div>
+            <dt>パートナー会社</dt>
+            <dd>${companyOverview.partnerCompany}<br>${companyOverview.partnerWebsite}</dd>
+          </div>
         </dl>
       </div>
     </section>
