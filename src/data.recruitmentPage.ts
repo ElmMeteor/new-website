@@ -1,10 +1,11 @@
+import { commonText } from "./data/common.ts";
 import { getCompanyOverview } from "./data/companyView.ts";
 import type { RecruitmentPageData } from "./types/siteData";
 
 export function getRecruitmentPageData(): RecruitmentPageData {
   const company = getCompanyOverview();
   return {
-  title: "求人情報",
+  title: commonText("recruit"),
   noticeTitle: "令和８年度 システムエンジニア・プログラマー募集中",
   noticeLines: [
     "弊社にご関心をお寄せいただき、まことにありがとうございます。",
@@ -92,6 +93,6 @@ export function getRecruitmentPageData(): RecruitmentPageData {
       values: [company.recruitmentEmail],
     },
   ],
-  inquiryLabel: "お問い合わせ",
+  inquiryLabel: commonText("contact"),
   };
 }

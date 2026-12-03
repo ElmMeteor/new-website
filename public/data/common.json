@@ -1,0 +1,122 @@
+{
+  "home": {
+    "ja": "HOME",
+    "zh": "首页",
+    "en": "HOME"
+  },
+  "services": {
+    "ja": "事業内容",
+    "zh": "业务范围",
+    "en": "Services"
+  },
+  "company": {
+    "ja": "会社概要",
+    "zh": "公司简介",
+    "en": "Company Overview"
+  },
+  "recruit": {
+    "ja": "求人情報",
+    "zh": "招聘信息",
+    "en": "Careers"
+  },
+  "contact": {
+    "ja": "お問い合わせ",
+    "zh": "联系我们",
+    "en": "Contact"
+  },
+  "privacy": {
+    "ja": "プライバシーポリシー",
+    "zh": "隐私政策",
+    "en": "Privacy Policy"
+  },
+  "message": {
+    "ja": "社長ご挨拶",
+    "zh": "董事长致辞",
+    "en": "President's Message"
+  },
+  "menuOpen": {
+    "ja": "メニューを開く",
+    "zh": "打开菜单",
+    "en": "Open menu"
+  },
+  "mobileNav": {
+    "ja": "モバイルナビゲーション",
+    "zh": "移动端导航",
+    "en": "Mobile navigation"
+  },
+  "serviceEyebrow": {
+    "ja": "SERVICE",
+    "zh": "SERVICE",
+    "en": "SERVICE"
+  },
+  "companyEyebrow": {
+    "ja": "COMPANY",
+    "zh": "COMPANY",
+    "en": "COMPANY"
+  },
+  "recruitEyebrow": {
+    "ja": "RECRUIT",
+    "zh": "RECRUIT",
+    "en": "RECRUIT"
+  },
+  "contactEyebrow": {
+    "ja": "CONTACT",
+    "zh": "CONTACT",
+    "en": "CONTACT"
+  },
+  "informationEyebrow": {
+    "ja": "INFORMATION",
+    "zh": "INFORMATION",
+    "en": "INFORMATION"
+  },
+  "ourService": {
+    "ja": "OUR SERVICE",
+    "zh": "OUR SERVICE",
+    "en": "OUR SERVICE"
+  },
+  "consultation": {
+    "ja": "CONSULTATION",
+    "zh": "CONSULTATION",
+    "en": "CONSULTATION"
+  },
+  "copyright": {
+    "ja": "Copyright © {year} {company} All Rights Reserved.",
+    "zh": "版权所有 © {year} {company}，保留所有权利。",
+    "en": "Copyright © {year} {company} All Rights Reserved."
+  },
+  "phone": {
+    "ja": "電話番号",
+    "zh": "电话号码",
+    "en": "Phone number"
+  },
+  "address": {
+    "ja": "住所",
+    "zh": "地址",
+    "en": "Address"
+  },
+  "email": {
+    "ja": "メールアドレス",
+    "zh": "电子邮箱",
+    "en": "Email address"
+  },
+  "telephoneLabel": {
+    "ja": "TEL",
+    "zh": "TEL",
+    "en": "TEL"
+  },
+  "systemEyebrow": {
+    "ja": "SYSTEM DEVELOPMENT",
+    "zh": "SYSTEM DEVELOPMENT",
+    "en": "SYSTEM DEVELOPMENT"
+  },
+  "globalEyebrow": {
+    "ja": "GLOBAL BUSINESS",
+    "zh": "GLOBAL BUSINESS",
+    "en": "GLOBAL BUSINESS"
+  },
+  "recyclingEyebrow": {
+    "ja": "RECYCLING BUSINESS",
+    "zh": "RECYCLING BUSINESS",
+    "en": "RECYCLING BUSINESS"
+  }
+}

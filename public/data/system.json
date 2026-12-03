@@ -97,5 +97,32 @@
       ],
       "highlightLast": false
     }
-  ]
+  ],
+  "presentation": {
+    "heroLead": {
+      "ja": "開発から運用まで、業務に寄り添うシステムをご提供します。",
+      "zh": "从开发到运维，提供贴合业务需求的系统。",
+      "en": "From development to operations, we provide systems tailored to your business."
+    },
+    "imageAlt": {
+      "ja": "システム開発事業のイメージ",
+      "zh": "系统开发业务示意图",
+      "en": "System development illustration"
+    },
+    "servicesHeading": {
+      "ja": "システム開発のサービス内容",
+      "zh": "系统开发服务内容",
+      "en": "Our system development services"
+    },
+    "strengthEyebrow": {
+      "ja": "OUR STRENGTH",
+      "zh": "OUR STRENGTH",
+      "en": "OUR STRENGTH"
+    },
+    "strengthHeading": {
+      "ja": "迅速で柔軟な開発体制",
+      "zh": "快速灵活的开发体系",
+      "en": "Fast and flexible development"
+    }
+  }
 }

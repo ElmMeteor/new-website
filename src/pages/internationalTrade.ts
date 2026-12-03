@@ -1,3 +1,5 @@
+import { commonText } from "../data/common.ts";
+import { getLocalizedContent } from "../data/content.ts";
 import { escapeHtml } from "../utils/escapeHtml.ts";
 import { renderHeader } from "../components/header";
 import { renderFooter } from "../components/footer";
@@ -13,6 +15,9 @@ import {
   renderUnifiedSectionHeading,
 } from "../utils/unifiedPage.ts";
 
+// 页面专用标题与图片说明来自同一业务 JSON。
+function presentation() { return getLocalizedContent<{ presentation: Record<"imageAlt" | "wholesaleTitle" | "consultingTitle" | "servicesHeading" | "approachEyebrow", string> }>("internationalTrade").presentation; }
+
 const BASE = import.meta.env.BASE_URL;
 let cleanupInternationalScrollEffect: (() => void) | null = null;
 let cleanupInternationalHeaderMenu: (() => void) | null = null;
@@ -20,24 +25,24 @@ let cleanupInternationalHeaderMenu: (() => void) | null = null;
 function renderHeroSection(): string {
   return renderUnifiedHero({
     id: "international-trade",
-    eyebrow: "GLOBAL BUSINESS",
+    eyebrow: commonText("globalEyebrow"),
     title: internationalTradeData.title,
     lead: internationalTradeData.lead,
     description: internationalTradeData.sourcingDescription,
     image: `${BASE}assets/service-global.jpg`,
-    imageAlt: "国際貿易のイメージ",
+    imageAlt: presentation().imageAlt,
   });
 }
 
 function renderServicesSection(): string {
   const services = [
     {
-      title: "輸出販売・輸入販売",
+      title: presentation().wholesaleTitle,
       // 与顶部介绍共用采购代理说明，不再维护第二份文本。
       paragraphs: [internationalTradeData.sourcingDescription],
     },
     {
-      title: "貿易コンサルティング",
+      title: presentation().consultingTitle,
       paragraphs: internationalTradeData.consultingParagraphs,
     },
   ];
@@ -45,7 +50,7 @@ function renderServicesSection(): string {
   return `
     <section class="${PAGE_SECTION_CLASS} dx-services">
       <div class="${CONTENT_SHELL_CLASS} dx-content-shell">
-        ${renderUnifiedSectionHeading("OUR SERVICE", "日本と海外をつなぐ事業支援")}
+        ${renderUnifiedSectionHeading(commonText("ourService"), presentation().servicesHeading)}
         <div class="dx-service-grid unified-two-column-grid">
           ${services
             .map(
@@ -70,7 +75,7 @@ function renderClosingSection(): string {
     <section class="${PAGE_SECTION_CLASS} dx-closing">
       <div class="${CONTENT_SHELL_CLASS} dx-content-shell">
         <div class="dx-closing-panel fade-up opacity-0 translate-y-10">
-          <p class="dx-eyebrow">OUR APPROACH</p>
+          <p class="dx-eyebrow">${escapeHtml(presentation().approachEyebrow)}</p>
           <h2>${escapeHtml(internationalTradeData.closingTitle)}</h2>
           <div class="unified-closing-copy">
             ${internationalTradeData.consultingParagraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}

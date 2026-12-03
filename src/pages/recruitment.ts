@@ -1,3 +1,4 @@
+import { commonText } from "../data/common.ts";
 import { renderHeader } from "../components/header";
 import { renderFooter } from "../components/footer";
 import { getRecruitmentPageData } from "../data";
@@ -21,7 +22,7 @@ let cleanupRecruitmentHeaderMenu: (() => void) | null = null;
 function renderHeroSection(recruitmentPageData: RecruitmentPageData): string {
   return renderUnifiedHero({
     id: "recruitment",
-    eyebrow: "RECRUIT",
+    eyebrow: commonText("recruitEyebrow"),
     title: recruitmentPageData.title,
     lead: recruitmentPageData.noticeTitle,
     description: recruitmentPageData.noticeLines[0],

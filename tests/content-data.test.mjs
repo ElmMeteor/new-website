@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { initializeContent, getLocalizedContent, validateLocalizedContent } from "../src/data/content.ts";
 import { internationalTradeData } from "../src/data.internationalTrade.ts";
 
-const files = ["system", "internationalTrade", "itDxSupport", "recyclingBusiness"];
+const files = ["system", "internationalTrade", "itDxSupport", "recyclingBusiness", "common"];
 const readContent = (file) => JSON.parse(readFileSync(new URL("../public/data/" + file + ".json", import.meta.url), "utf8"));
 
 // 检查已迁移的各业务文件：同一文件内相同三语文本只定义一次。
@@ -38,7 +38,7 @@ test("international trade uses single sourcing and consulting content in all lan
   const raw = readContent("internationalTrade");
   for (const language of ["ja", "zh", "en"]) {
     const view = getLocalizedContent("internationalTrade", language);
-    assert.deepEqual(Object.keys(view), ["title", "lead", "sourcingDescription", "consultingParagraphs", "closingTitle"]);
+    assert.deepEqual(Object.keys(view), ["title", "lead", "sourcingDescription", "consultingParagraphs", "closingTitle", "presentation"]);
     assert.equal(view.lead, raw.lead[language]);
     assert.equal(view.sourcingDescription, raw.sourcingDescription[language]);
     assert.deepEqual(view.consultingParagraphs, raw.consultingParagraphs.map((p) => p[language]));

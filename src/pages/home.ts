@@ -1,3 +1,4 @@
+import { commonText } from "../data/common.ts";
 import { getCompanyOverview } from "../data/companyView.ts";
 import { escapeHtml } from "../utils/escapeHtml.ts";
 import { renderHeader } from "../components/header";
@@ -192,7 +193,7 @@ function renderRecruitSection(): string {
   return `
     <section id="recruit" class="koki-recruit">
       <div class="koki-recruit-copy fade-up opacity-0 translate-y-10">
-        <p class="koki-eyebrow">RECRUIT</p>
+        <p class="koki-eyebrow">${escapeHtml(commonText("recruitEyebrow"))}</p>
         <h2><span>技術で<span class="koki-keyword">未来</span>をつくる仲間を</span><span>募集しています。</span></h2>
         <p>経験者・未経験者、そして外国人IT人材まで。ともに学び、成長できる仲間を求めています。</p>
         <div class="koki-recruit-tags"><span>エンジニア</span><span>システム開発</span><span>未経験者</span><span>経験者</span><span>外国人IT人材</span></div>
@@ -243,7 +244,7 @@ function renderContactSection(): string {
             </h3>
             <form id="contact-form" class="space-y-6 md:space-y-4">
               <input type="hidden" name="_language" value="ja">
-              <input type="hidden" name="_subject" value="お問い合わせ">
+              <input type="hidden" name="_subject" value="${escapeHtml(commonText("contact"))}">
 
               <div>
                 <label class="block text-base md:text-sm text-gray-600 mb-2 md:mb-1">
@@ -296,7 +297,7 @@ function renderContactSection(): string {
                     required
                   >
                   <span>
-                    <span class="text-primary">プライバシーポリシー</span>
+                    <span class="text-primary">${escapeHtml(commonText("privacy"))}</span>
                     に同意します
                   </span>
                 </label>

@@ -35,5 +35,32 @@
     "ja": "お客様の課題に寄り添い、最適な解決策をご提案します",
     "zh": "贴近客户的实际问题，提出合适的解决方案",
     "en": "Working with you to find the right solution"
+  },
+  "presentation": {
+    "imageAlt": {
+      "ja": "国際貿易のイメージ",
+      "zh": "国际贸易示意图",
+      "en": "International trade illustration"
+    },
+    "wholesaleTitle": {
+      "ja": "輸出販売・輸入販売",
+      "zh": "出口及进口销售",
+      "en": "Export and Import Sales"
+    },
+    "consultingTitle": {
+      "ja": "貿易コンサルティング",
+      "zh": "贸易咨询",
+      "en": "Trade Consulting"
+    },
+    "servicesHeading": {
+      "ja": "日本と海外をつなぐ事業支援",
+      "zh": "连接日本与海外的业务支持",
+      "en": "Business support connecting Japan and the world"
+    },
+    "approachEyebrow": {
+      "ja": "OUR APPROACH",
+      "zh": "OUR APPROACH",
+      "en": "OUR APPROACH"
+    }
   }
 }

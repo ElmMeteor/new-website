@@ -1,3 +1,4 @@
+import { commonText } from "./data/common.ts";
 import type { NavItem, Project } from "./types/siteData";
 import { getCompanyOverview } from "./data/companyView.ts";
 
@@ -78,15 +79,16 @@ export const works: Project[] = [
   },
 ];
 
-export const navItems: NavItem[] = [
-  { name: "HOME", href: `${BASE}#hero` },
-  { name: "事業内容", href: `${BASE}#works` },
-  { name: "会社概要", href: `${BASE}#company` },
-  { name: "求人情報", href: `${BASE}#recruit` },
-  { name: "お問い合わせ", href: `${BASE}#contact` },
-];
+// 导航显示文字由公共字典管理；路由仍保留现有路径。
+export function getNavItems(): NavItem[] { return [
+  { name: commonText("home"), href: `${BASE}#hero` },
+  { name: commonText("services"), href: `${BASE}#works` },
+  { name: commonText("company"), href: `${BASE}#company` },
+  { name: commonText("recruit"), href: `${BASE}#recruit` },
+  { name: commonText("contact"), href: `${BASE}#contact` },
+]; }
 
 export const contact = {
-  title: "お問い合わせ",
+  get title() { return commonText("contact"); },
   info: "ご質問やご相談がございましたら、お気軽にご連絡ください。",
 };

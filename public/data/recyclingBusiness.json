@@ -111,5 +111,12 @@
       "zh": "如有疑问或需要咨询，欢迎与我们联系。",
       "en": "Please contact us with any questions or inquiries."
     }
-  ]
+  ],
+  "presentation": {
+    "imageAlt": {
+      "ja": "リサイクル事業のイメージ",
+      "zh": "回收业务示意图",
+      "en": "Recycling business illustration"
+    }
+  }
 }

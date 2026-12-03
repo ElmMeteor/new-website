@@ -97,5 +97,27 @@
     "ja": "小さな業務改善から全社的なDXまで、課題と成長段階に合わせて伴走します。まずは現在のお悩みをお聞かせください。",
     "zh": "从小规模业务改善到企业整体数字化转型，我们根据问题和发展阶段提供持续支持。欢迎先与我们交流您当前的困扰。",
     "en": "From small process improvements to company-wide DX, we support you according to your challenges and growth stage. Tell us what you are facing today."
+  },
+  "presentation": {
+    "imageAlt": {
+      "ja": "IT・DX支援のイメージ",
+      "zh": "IT与数字化转型支持示意图",
+      "en": "IT and DX support illustration"
+    },
+    "supportEyebrow": {
+      "ja": "OUR SUPPORT",
+      "zh": "OUR SUPPORT",
+      "en": "OUR SUPPORT"
+    },
+    "servicesHeading": {
+      "ja": "企業の課題に合わせたIT・DX支援",
+      "zh": "针对企业问题的IT与数字化转型支持",
+      "en": "IT and DX support tailored to business challenges"
+    },
+    "closingHeading": {
+      "ja": "課題の整理から、一緒に始めます。",
+      "zh": "从梳理问题开始，与您携手同行。",
+      "en": "Let's start by identifying your challenges together."
+    }
   }
 }

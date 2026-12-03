@@ -1,3 +1,5 @@
+import { commonText, interpolateText } from "../data/common.ts";
+import { systemDevelopment, internationalTradeData, itDxSupportData, recyclingBusinessData } from "../data";
 import { getCompanyOverview } from "../data/companyView.ts";
 import { escapeHtml } from "../utils/escapeHtml.ts";
 // src/components/footer.ts
@@ -15,48 +17,49 @@ type FooterSection = {
 
 const BASE = import.meta.env.BASE_URL;
 
-const footerColumns: FooterSection[] = [
+// 显示时取值，避免在 JSON 初始化前读取数据。
+function getFooterColumns(): FooterSection[] { return [
   {
-    title: "SERVICE",
+    title: commonText("serviceEyebrow"),
     links: [
-      { label: "システム開発事業", href: `${BASE}#system-development` },
-      { label: "国際貿易", href: `${BASE}#international-trade` },
-      { label: "IT・DX支援", href: `${BASE}#it-dx-support` },
-      { label: "リサイクル事業", href: `${BASE}#recycling-business` },
+      { label: systemDevelopment.title, href: `${BASE}#system-development` },
+      { label: internationalTradeData.title, href: `${BASE}#international-trade` },
+      { label: itDxSupportData.title, href: `${BASE}#it-dx-support` },
+      { label: recyclingBusinessData.title, href: `${BASE}#recycling-business` },
     ],
   },
   {
-    title: "COMPANY",
+    title: commonText("companyEyebrow"),
     links: [
-      { label: "社長ご挨拶", href: `${BASE}#message` },
-      { label: "会社概要", href: `${BASE}#company` },
+      { label: commonText("message"), href: `${BASE}#message` },
+      { label: commonText("company"), href: `${BASE}#company` },
     ],
   },
   {
-    title: "RECRUIT",
-    links: [{ label: "求人情報", href: `${BASE}#recruitment` }],
+    title: commonText("recruitEyebrow"),
+    links: [{ label: commonText("recruit"), href: `${BASE}#recruitment` }],
   },
   {
-    title: "CONTACT",
-    links: [{ label: "お問い合わせ", href: `${BASE}#contact` }],
+    title: commonText("contactEyebrow"),
+    links: [{ label: commonText("contact"), href: `${BASE}#contact` }],
   },
   {
-    title: "INFORMATION",
-    links: [{ label: "プライバシーポリシー", href: `${BASE}#privacy-policy` }],
+    title: commonText("informationEyebrow"),
+    links: [{ label: commonText("privacy"), href: `${BASE}#privacy-policy` }],
   },
-];
+]; }
 
 function renderFooterLinks(links: FooterLink[]): string {
   return `<ul class="space-y-2">${links
     .map(
       (link) =>
-        `<li><a href="${link.href}" class="text-gray-500 hover:text-primary transition-colors text-sm">${link.label}</a></li>`,
+        `<li><a href="${link.href}" class="text-gray-500 hover:text-primary transition-colors text-sm">${escapeHtml(link.label)}</a></li>`,
     )
     .join("")}</ul>`;
 }
 
 export function renderFooter(): string {
-  const [service, company, recruit, contact, information] = footerColumns;
+  const [service, company, recruit, contact, information] = getFooterColumns();
   const companyInfo = getCompanyOverview();
 
   return `
@@ -68,26 +71,26 @@ export function renderFooter(): string {
         <p class="text-gray-400 text-xs mb-4">${escapeHtml(companyInfo.spacedName)}</p>
       </div>
       <div>
-        <h3 class="text-white font-semibold text-sm mb-4 tracking-wide">${service.title}</h3>
+        <h3 class="text-white font-semibold text-sm mb-4 tracking-wide">${escapeHtml(service.title)}</h3>
         ${renderFooterLinks(service.links)}
       </div>
       <div>
-        <h3 class="text-white font-semibold text-sm mb-4 tracking-wide">${company.title}</h3>
+        <h3 class="text-white font-semibold text-sm mb-4 tracking-wide">${escapeHtml(company.title)}</h3>
         ${renderFooterLinks(company.links)}
-        <h3 class="text-white font-semibold text-sm mt-6 mb-4 tracking-wide">${recruit.title}</h3>
+        <h3 class="text-white font-semibold text-sm mt-6 mb-4 tracking-wide">${escapeHtml(recruit.title)}</h3>
         ${renderFooterLinks(recruit.links)}
       </div>
       <div>
-        <h3 class="text-white font-semibold text-sm mb-4 tracking-wide">${contact.title}</h3>
+        <h3 class="text-white font-semibold text-sm mb-4 tracking-wide">${escapeHtml(contact.title)}</h3>
         ${renderFooterLinks(contact.links)}
       </div>
       <div>
-        <h3 class="text-white font-semibold text-sm mb-4 tracking-wide">${information.title}</h3>
+        <h3 class="text-white font-semibold text-sm mb-4 tracking-wide">${escapeHtml(information.title)}</h3>
         ${renderFooterLinks(information.links)}
       </div>
     </div>
     <div class="border-t border-gray-700 pt-6 text-center">
-      <p class="text-gray-500 text-xs">Copyright © ${companyInfo.copyrightStartYear} ${escapeHtml(companyInfo.name)} All Rights Reserved.</p>
+      <p class="text-gray-500 text-xs">${escapeHtml(interpolateText(commonText("copyright"), { year: companyInfo.copyrightStartYear, company: companyInfo.name }))}</p>
     </div>
   </div>
 </footer>

@@ -1,3 +1,5 @@
+import { commonText } from "../data/common.ts";
+import { getLocalizedContent } from "../data/content.ts";
 import { escapeHtml } from "../utils/escapeHtml.ts";
 import { renderHeader } from "../components/header";
 import { renderFooter } from "../components/footer";
@@ -13,6 +15,9 @@ import {
   renderUnifiedSectionHeading,
 } from "../utils/unifiedPage.ts";
 
+// 页面专用标题与图片说明来自同一业务 JSON。
+function presentation() { return getLocalizedContent<{ presentation: Record<"imageAlt" | "supportEyebrow" | "servicesHeading" | "closingHeading", string> }>("itDxSupport").presentation; }
+
 const BASE = import.meta.env.BASE_URL;
 let cleanupItDxScrollEffect: (() => void) | null = null;
 let cleanupItDxHeaderMenu: (() => void) | null = null;
@@ -25,7 +30,7 @@ function renderHeroSection(): string {
     lead: itDxSupportData.lead,
     description: itDxSupportData.introduction,
     image: `${BASE}assets/service-dx.jpg`,
-    imageAlt: "IT・DX支援のイメージ",
+    imageAlt: presentation().imageAlt,
   });
 }
 
@@ -33,7 +38,7 @@ function renderServicesSection(): string {
   return `
     <section class="${PAGE_SECTION_CLASS} dx-services">
       <div class="${CONTENT_SHELL_CLASS} dx-content-shell">
-        ${renderUnifiedSectionHeading("OUR SUPPORT", "企業の課題に合わせたIT・DX支援")}
+        ${renderUnifiedSectionHeading(presentation().supportEyebrow, presentation().servicesHeading)}
         <div class="dx-service-grid">
           ${itDxSupportData.services
             .map(
@@ -56,10 +61,10 @@ function renderClosingSection(): string {
     <section class="${PAGE_SECTION_CLASS} dx-closing">
       <div class="${CONTENT_SHELL_CLASS} dx-content-shell">
         <div class="dx-closing-panel fade-up opacity-0 translate-y-10">
-          <p class="dx-eyebrow">CONSULTATION</p>
-          <h2>課題の整理から、一緒に始めます。</h2>
+          <p class="dx-eyebrow">${escapeHtml(commonText("consultation"))}</p>
+          <h2>${escapeHtml(presentation().closingHeading)}</h2>
           <p>${escapeHtml(itDxSupportData.closing)}</p>
-          <a href="${BASE}#contact" class="btn-primary">お問い合わせ</a>
+          <a href="${BASE}#contact" class="btn-primary">${escapeHtml(commonText("contact"))}</a>
         </div>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import { commonText } from "../data/common.ts";
 import { getCompanyOverview } from "../data/companyView.ts";
 import { escapeHtml } from "../utils/escapeHtml.ts";
 import { renderHeader } from "../components/header";
@@ -73,7 +74,7 @@ function renderHeroSection(): string {
   return renderUnifiedHero({
     id: "privacy-policy",
     eyebrow: "PRIVACY POLICY",
-    title: "プライバシーポリシー",
+    title: commonText("privacy"),
     lead: "個人情報の適切な管理と保護に努めます。",
     description:
       getCompanyOverview().name + "（以下，「当社」といいます。）は，本ウェブサイトにおけるユーザーの個人情報の取扱いについて，以下のとおりプライバシーポリシー（以下，「本ポリシー」といいます。）を定めます。",
