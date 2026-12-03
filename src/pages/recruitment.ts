@@ -1,6 +1,8 @@
 import { renderHeader } from "../components/header";
 import { renderFooter } from "../components/footer";
-import { recruitmentPageData } from "../data";
+import { getRecruitmentPageData } from "../data";
+import type { RecruitmentPageData } from "../types/siteData";
+import { escapeHtml } from "../utils/escapeHtml.ts";
 import { initHeaderMobileMenu } from "../utils/headerMenu";
 import {
   CONTENT_SHELL_CLASS,
@@ -16,7 +18,7 @@ const BASE = import.meta.env.BASE_URL;
 let cleanupRecruitmentScrollEffect: (() => void) | null = null;
 let cleanupRecruitmentHeaderMenu: (() => void) | null = null;
 
-function renderHeroSection(): string {
+function renderHeroSection(recruitmentPageData: RecruitmentPageData): string {
   return renderUnifiedHero({
     id: "recruitment",
     eyebrow: "RECRUIT",
@@ -28,7 +30,7 @@ function renderHeroSection(): string {
   });
 }
 
-function renderNoticeSection(): string {
+function renderNoticeSection(recruitmentPageData: RecruitmentPageData): string {
   return `
     <section class="${PAGE_SECTION_CLASS} dx-closing recruitment-status-section">
       <div class="${CONTENT_SHELL_CLASS} dx-content-shell">
@@ -44,7 +46,7 @@ function renderNoticeSection(): string {
   `;
 }
 
-function renderRecruitmentTable(): string {
+function renderRecruitmentTable(recruitmentPageData: RecruitmentPageData): string {
   return `
     <section class="${PAGE_SECTION_CLASS} dx-services unified-recruitment-section">
       <div class="${CONTENT_SHELL_CLASS} dx-content-shell">
@@ -56,7 +58,7 @@ function renderRecruitmentTable(): string {
                 <div class="unified-recruitment-row">
                   <div class="unified-recruitment-label">${row.label}</div>
                   <div class="unified-recruitment-value">
-                    ${row.values.map((value) => `<p>${value}</p>`).join("")}
+                    ${row.values.map((value) => `<p>${escapeHtml(value)}</p>`).join("")}
                   </div>
                 </div>
               `,
@@ -76,11 +78,12 @@ export function renderRecruitmentPage(): () => void {
   cleanupRecruitmentHeaderMenu?.();
 
   const app = document.querySelector<HTMLDivElement>("#app")!;
+  const recruitmentPageData = getRecruitmentPageData();
   app.innerHTML = `
     ${renderHeader(false)}
-    ${renderHeroSection()}
-    ${renderNoticeSection()}
-    ${renderRecruitmentTable()}
+    ${renderHeroSection(recruitmentPageData)}
+    ${renderNoticeSection(recruitmentPageData)}
+    ${renderRecruitmentTable(recruitmentPageData)}
     ${renderFooter()}
   `;
 

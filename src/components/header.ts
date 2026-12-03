@@ -1,3 +1,5 @@
+import { getCompanyOverview } from "../data/companyView.ts";
+import { escapeHtml } from "../utils/escapeHtml.ts";
 // src/components/header.ts
 import { navItems, hero } from "../data";
 import { CONTENT_INSET_CLASS } from "../utils/page.ts";
@@ -6,10 +8,11 @@ import { isMobileViewport } from "../utils/scroll.ts";
 const BASE = import.meta.env.BASE_URL;
 
 export function renderHeader(isHomePage = false): string {
+  const brand = escapeHtml(getCompanyOverview().brand);
   const renderLogoImage = !isMobileViewport();
   const logoContent = `
-    ${renderLogoImage ? `<img src="${hero.logo}" alt="KOKI INTERNATIONAL" class="header-logo-img">` : ""}
-    <span class="header-logo-text">KOKI INTERNATIONAL</span>`;
+    ${renderLogoImage ? `<img src="${hero.logo}" alt="${brand}" class="header-logo-img">` : ""}
+    <span class="header-logo-text">${brand}</span>`;
   const logo = `<a href="${BASE}#hero" class="header-logo flex items-center gap-2"${
     isHomePage ? ' data-home-anchor="hero"' : ""
   }>${logoContent}</a>`;

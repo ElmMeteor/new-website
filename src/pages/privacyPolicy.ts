@@ -1,3 +1,5 @@
+import { getCompanyOverview } from "../data/companyView.ts";
+import { escapeHtml } from "../utils/escapeHtml.ts";
 import { renderHeader } from "../components/header";
 import { renderFooter } from "../components/footer";
 import { initHeaderMobileMenu } from "../utils/headerMenu";
@@ -15,7 +17,9 @@ const BASE = import.meta.env.BASE_URL;
 let cleanupPrivacyScrollEffect: (() => void) | null = null;
 let cleanupPrivacyHeaderMenu: (() => void) | null = null;
 
-const policySections = [
+function getPolicySections() {
+  const company = getCompanyOverview();
+  return [
   {
     title: "第1条（個人情報）",
     content:
@@ -56,13 +60,14 @@ const policySections = [
     title: "第8条（お問い合わせ窓口）",
     content: `
       <p>本ポリシーに関するお問い合わせは，下記までお願いいたします。</p>
-      <p>住所：〒812-0012 福岡市博多区博多駅中央街8番1号 JRJP博多ビル 3F</p>
-      <p>社名：株式会社弘毅インターナショナル</p>
-      <p>代表取締役：翁　儀林</p>
-      <p>電話番号：092-686-8911</p>
+      <p>住所：${escapeHtml(company.location.replace(/\n/g, " "))}</p>
+      <p>社名：${escapeHtml(company.name)}</p>
+      <p>代表取締役：${escapeHtml(company.ceo)}</p>
+      <p>電話番号：${escapeHtml(company.phone)}</p>
     `,
   },
-];
+  ];
+}
 
 function renderHeroSection(): string {
   return renderUnifiedHero({
@@ -71,7 +76,7 @@ function renderHeroSection(): string {
     title: "プライバシーポリシー",
     lead: "個人情報の適切な管理と保護に努めます。",
     description:
-      "株式会社弘毅インターナショナル（以下，「当社」といいます。）は，本ウェブサイトにおけるユーザーの個人情報の取扱いについて，以下のとおりプライバシーポリシー（以下，「本ポリシー」といいます。）を定めます。",
+      escapeHtml(getCompanyOverview().name) + "（以下，「当社」といいます。）は，本ウェブサイトにおけるユーザーの個人情報の取扱いについて，以下のとおりプライバシーポリシー（以下，「本ポリシー」といいます。）を定めます。",
     image: `${BASE}assets/vision-technology.jpg`,
     imageAlt: "情報管理のイメージ",
     longTitle: true,
@@ -84,7 +89,7 @@ function renderPolicySection(): string {
       <div class="${CONTENT_SHELL_CLASS} dx-content-shell">
         ${renderUnifiedSectionHeading("POLICY", "個人情報保護方針")}
         <div class="unified-policy-grid">
-          ${policySections
+          ${getPolicySections()
             .map(
               (section) => `
                 <article class="unified-policy-card fade-up opacity-0 translate-y-10">

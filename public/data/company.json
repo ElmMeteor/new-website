@@ -1,0 +1,156 @@
+{
+  "nameLines": {
+    "ja": [
+      "株式会社",
+      "弘毅インターナショナル"
+    ],
+    "zh": [
+      "弘毅国际株式会社"
+    ],
+    "en": [
+      "KOKI INTERNATIONAL CO., LTD."
+    ]
+  },
+  "brandParts": [
+    "KOKI",
+    "INTERNATIONAL"
+  ],
+  "representative": {
+    "ja": "翁　儀林",
+    "zh": "翁仪林",
+    "en": "翁　儀林"
+  },
+  "established": {
+    "year": 2010,
+    "month": 5
+  },
+  "capital": {
+    "amount": 10000000,
+    "currency": "JPY"
+  },
+  "address": {
+    "postalCode": "812-0012",
+    "lines": {
+      "ja": [
+        "福岡市博多区博多駅中央街8番1号",
+        "JRJP博多ビル 3F"
+      ],
+      "zh": [
+        "日本福冈市博多区博多站中央街8番1号",
+        "JRJP博多大楼 3层"
+      ],
+      "en": [
+        "8-1 Hakataekichuogai, Hakata-ku, Fukuoka",
+        "JRJP Hakata Building, 3F, Japan"
+      ]
+    },
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1976.2613598822777!2d130.41774732607476!3d33.58811926672321!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x354191b85b30aa53%3A0x223d7db18c549acb!2s8-1%20Hakataekich%C5%AB%C5%8Dgai%2C%20Hakata%20Ward%2C%20Fukuoka%2C%20812-0012!5e0!3m2!1szh-CN!2sjp!4v1775205669864!5m2!1szh-CN!2sjp"
+  },
+  "phone": "092-686-8911",
+  "email": "info@koki-intl.jp",
+  "businessHours": {
+    "start": "09:00",
+    "end": "18:00",
+    "days": {
+      "ja": "Mon-Fri",
+      "zh": "周一至周五",
+      "en": "Mon-Fri"
+    }
+  },
+  "bankName": {
+    "ja": "西日本シティ銀行　千早支店",
+    "zh": "西日本城市银行 千早支行",
+    "en": "The Nishi-Nippon City Bank, Chihaya Branch"
+  },
+  "services": [
+    {
+      "ja": "システム開発",
+      "zh": "系统开发",
+      "en": "System Development"
+    },
+    {
+      "ja": "IT・DX支援",
+      "zh": "IT与数字化转型支持",
+      "en": "IT & DX Support"
+    },
+    {
+      "ja": "国際ビジネス",
+      "zh": "国际业务",
+      "en": "International Business"
+    },
+    {
+      "ja": "リサイクル業",
+      "zh": "回收业务",
+      "en": "Recycling"
+    }
+  ],
+  "partner": {
+    "name": {
+      "ja": "株式会社華栄商事",
+      "zh": "华荣商事株式会社",
+      "en": "株式会社華栄商事"
+    },
+    "website": "https://kaesyouji.com/"
+  },
+  "recruitmentContact": {
+    "person": {
+      "ja": "はやし",
+      "zh": "はやし",
+      "en": "はやし"
+    },
+    "email": "hayashi@koki-intl.jp"
+  },
+  "copyrightStartYear": 2023,
+  "labels": {
+    "eyebrow": {
+      "ja": "COMPANY",
+      "zh": "COMPANY",
+      "en": "COMPANY"
+    },
+    "companyName": {
+      "ja": "社名",
+      "zh": "公司名称",
+      "en": "Company Name"
+    },
+    "location": {
+      "ja": "所在地",
+      "zh": "地址",
+      "en": "Address"
+    },
+    "established": {
+      "ja": "設立",
+      "zh": "成立时间",
+      "en": "Established"
+    },
+    "representative": {
+      "ja": "代表取締役",
+      "zh": "代表董事",
+      "en": "Representative Director"
+    },
+    "capital": {
+      "ja": "資本金",
+      "zh": "注册资本",
+      "en": "Capital"
+    },
+    "phone": {
+      "ja": "連絡先",
+      "zh": "联系电话",
+      "en": "Telephone"
+    },
+    "email": {
+      "ja": "メール",
+      "zh": "电子邮箱",
+      "en": "Email"
+    },
+    "services": {
+      "ja": "事業内容",
+      "zh": "业务范围",
+      "en": "Business Activities"
+    },
+    "partner": {
+      "ja": "パートナー会社",
+      "zh": "合作公司",
+      "en": "Partner Company"
+    }
+  }
+}

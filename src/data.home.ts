@@ -1,4 +1,5 @@
-import type { Contact, NavItem, Project } from "./types/siteData";
+import type { NavItem, Project } from "./types/siteData";
+import { getCompanyOverview } from "./data/companyView.ts";
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -6,7 +7,9 @@ export const hero = {
   title: "ITで、企業の未来をつくる。",
   image: `${BASE}assets/hero-it-team.jpg`,
   logo: `${BASE}assets/logo-hd.png`,
-  slogan: "株式会社弘毅インターナショナルは、システム開発・IT人材・DX支援を通じて、お客様の業務効率化と事業成長をサポートします。",
+  get slogan(): string {
+    return getCompanyOverview().name + "は、システム開発・IT人材・DX支援を通じて、お客様の業務効率化と事業成長をサポートします。";
+  },
 };
 
 export const vision = {
@@ -22,16 +25,20 @@ export const vision = {
 
 export const presidentMessage = {
   title: "技術の先にある、人と企業の未来へ。",
-  paragraphs: [
-    "株式会社弘毅インターナショナルは、設立以来、システム開発を中心に、国際ビジネスなど幅広い分野に取り組んでまいりました。",
+  get paragraphs(): string[] {
+    return [
+    getCompanyOverview().name + "は、設立以来、システム開発を中心に、国際ビジネスなど幅広い分野に取り組んでまいりました。",
     "IT技術は日々進化し、AIやデジタル化をはじめ、社会やビジネスを取り巻く環境は大きく変化しています。",
     "私たちは、こうした変化を成長の機会と捉え、社員一人ひとりの技術力と人間力を高めながら、お客様のニーズに応えるシステム開発・ITサービスを提供してまいります。",
     "また、日本と海外をつなぐ国際的な視点を大切にし、国籍や文化の違いを越えて、人と企業がともに成長できる環境づくりにも取り組んでいきます。",
     "会社の成長は、社員の成長であり、お客様や社会への貢献につながるものだと考えています。",
     "これからも「誠実」「信頼」「挑戦」を大切に、一歩一歩着実に前進し、社員、取引先、地域社会の皆様から必要とされる企業を目指してまいります。",
     "引き続き、皆様のご支援とご愛顧を賜りますよう、心よりお願い申し上げます。",
-  ],
-  signature: "代表取締役　翁　儀林",
+    ];
+  },
+  get signature(): string {
+    return "代表取締役　" + getCompanyOverview().ceo;
+  },
 };
 
 export const works: Project[] = [
@@ -79,24 +86,7 @@ export const navItems: NavItem[] = [
   { name: "お問い合わせ", href: `${BASE}#contact` },
 ];
 
-export const companyOverview = {
-  nameLines: ["株式会社", "弘毅インターナショナル"],
-  location: "〒812-0012 福岡市博多区博多駅中央街8番1号\nJRJP博多ビル 3F",
-  ceo: "翁　儀林",
-  established: "2010年5月",
-  capital: "1000万円",
-  phone: "092-686-8911",
-  email: "info@koki-intl.jp",
-  bankName: "西日本シティ銀行　千早支店",
-  services: ["システム開発", "IT・DX支援", "国際ビジネス", "リサイクル業"],
-  partnerCompany: "株式会社華栄商事",
-  partnerWebsite: "https://kaesyouji.com/",
-};
-
-export const contact: Contact = {
+export const contact = {
   title: "お問い合わせ",
   info: "ご質問やご相談がございましたら、お気軽にご連絡ください。",
-  phone: companyOverview.phone,
-  address: companyOverview.location,
-  hours: "Mon-Fri 9:00－18:00",
 };

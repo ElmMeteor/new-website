@@ -1,4 +1,7 @@
 import "./style.css";
+import { initializeCompanyData } from "./data/company.ts";
+import { getCompanyOverview } from "./data/companyView.ts";
+import { companyRepository } from "./repositories/index.ts";
 import { renderHomePage } from "./pages/home";
 import { renderSystemDevelopmentPage } from "./pages/systemDevelopment";
 import { renderRecruitmentPage } from "./pages/recruitment";
@@ -57,8 +60,25 @@ function renderPage() {
   scrollToHashTarget(hash);
 }
 
-// ハッシュ変更を監視
-window.addEventListener("hashchange", renderPage);
+// Load the current company snapshot before rendering any route.
+async function start(): Promise<void> {
+  app.textContent = "読み込み中...";
+  try {
+    await initializeCompanyData(companyRepository);
+    document.title = getCompanyOverview().spacedName;
+    renderPage();
+    window.addEventListener("hashchange", renderPage);
+  } catch (error) {
+    console.error("Company initialization failed", error);
+    const message = document.createElement("p");
+    message.setAttribute("role", "alert");
+    message.textContent = "会社情報を読み込めませんでした。再読み込みしてください。";
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.textContent = "再読み込み";
+    retry.addEventListener("click", () => window.location.reload());
+    app.replaceChildren(message, retry);
+  }
+}
 
-// 初期描画
-renderPage();
+void start();

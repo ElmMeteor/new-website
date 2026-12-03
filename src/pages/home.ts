@@ -1,8 +1,9 @@
+import { getCompanyOverview } from "../data/companyView.ts";
+import { escapeHtml } from "../utils/escapeHtml.ts";
 import { renderHeader } from "../components/header";
 import { renderFooter } from "../components/footer";
 import {
   contact,
-  companyOverview,
   hero,
   presidentMessage,
   vision,
@@ -31,6 +32,7 @@ function renderHeroTitle(): string {
 
 /* --- ヒーローセクション --- */
 function renderHeroSection(): string {
+  const company = getCompanyOverview();
   const renderImages = !isMobileViewport();
 
   return `
@@ -43,25 +45,25 @@ function renderHeroSection(): string {
       <div class="koki-hero-grid">
         <div class="hero-copy koki-hero-copy fade-up opacity-0 translate-y-10 home-hero-copy-reveal">
           <div class="hero-copy-panel">
-            ${renderImages ? `<img src="${hero.logo}" alt="株式会社弘毅インターナショナル" class="koki-hero-logo select-none home-hero-logo-img" draggable="false">` : ""}
-            <div class="koki-mobile-wordmark" aria-label="KOKI INTERNATIONAL">
-              <span>KOKI</span>
-              <small>INTERNATIONAL</small>
+            ${renderImages ? `<img src="${hero.logo}" alt="${escapeHtml(company.name)}" class="koki-hero-logo select-none home-hero-logo-img" draggable="false">` : ""}
+            <div class="koki-mobile-wordmark" aria-label="${escapeHtml(company.brand)}">
+              <span>${escapeHtml(company.brandParts[0])}</span>
+              <small>${escapeHtml(company.brandParts[1])}</small>
             </div>
-            <p class="koki-eyebrow">KOKI INTERNATIONAL CO., LTD.</p>
+            <p class="koki-eyebrow">${escapeHtml(company.englishName)}</p>
             <h1 class="hero-text koki-hero-title">
               ${renderHeroTitle()}
             </h1>
             <div class="koki-accent-line"></div>
             <p class="koki-hero-slogan">${hero.slogan
                 .split("\n")
-                .map((line) => `<span class=\"block\">${line}</span>`)
+                .map((line) => `<span class=\"block\">${escapeHtml(line)}</span>`)
                 .join("")}</p>
           </div>
         </div>
         ${renderImages ? `
           <div class="koki-hero-media fade-up opacity-0 translate-y-10 home-hero-media-reveal">
-            <img src="${hero.image}" alt="弘毅インターナショナルの企業理念" class="hero-bg">
+            <img src="${hero.image}" alt="${escapeHtml(company.nameLines.at(-1) ?? company.name)}の企業理念" class="hero-bg">
           </div>` : ""}
       </div>
     </section>
@@ -135,26 +137,28 @@ function renderWorksSection(): string {
 
 /* --- 会社概要 --- */
 function renderCompanyOverviewSection(): string {
+  const company = getCompanyOverview();
+  const { labels } = company;
   return `
     <section id="company" class="koki-company ${HOME_SECTION_CLASS}">
       <div class="${CONTENT_SHELL_CLASS} koki-company-grid">
         <div class="fade-up opacity-0 translate-y-10">
-          <p class="koki-eyebrow">COMPANY</p>
-          <h2 class="koki-company-name">${companyOverview.nameLines.map((line) => `<span>${line}</span>`).join("")}</h2>
-          <p class="koki-company-en">KOKI INTERNATIONAL CO., LTD.</p>
+          <p class="koki-eyebrow">${escapeHtml(labels.eyebrow)}</p>
+          <h2 class="koki-company-name">${company.nameLines.map((line) => `<span>${escapeHtml(line)}</span>`).join("")}</h2>
+          <p class="koki-company-en">${escapeHtml(company.englishName)}</p>
         </div>
         <dl class="koki-company-list fade-up opacity-0 translate-y-10">
-          <div><dt>社名</dt><dd>${companyOverview.nameLines.join("")}</dd></div>
-          <div><dt>所在地</dt><dd class="break-keep">${companyOverview.location}</dd></div>
-          <div><dt>設立</dt><dd>${companyOverview.established}</dd></div>
-          <div><dt>代表取締役</dt><dd>${companyOverview.ceo}</dd></div>
-          <div><dt>資本金</dt><dd>${companyOverview.capital}</dd></div>
-          <div><dt>連絡先</dt><dd>${companyOverview.phone}</dd></div>
-          <div><dt>メール</dt><dd>${companyOverview.email}</dd></div>
-          <div><dt>事業内容</dt><dd class="break-keep text-balance">${companyOverview.services.join("、<wbr>")}</dd></div>
+          <div><dt>${escapeHtml(labels.companyName)}</dt><dd>${escapeHtml(company.name)}</dd></div>
+          <div><dt>${escapeHtml(labels.location)}</dt><dd class="break-keep">${escapeHtml(company.location)}</dd></div>
+          <div><dt>${escapeHtml(labels.established)}</dt><dd>${escapeHtml(company.established)}</dd></div>
+          <div><dt>${escapeHtml(labels.representative)}</dt><dd>${escapeHtml(company.ceo)}</dd></div>
+          <div><dt>${escapeHtml(labels.capital)}</dt><dd>${escapeHtml(company.capital)}</dd></div>
+          <div><dt>${escapeHtml(labels.phone)}</dt><dd>${escapeHtml(company.phone)}</dd></div>
+          <div><dt>${escapeHtml(labels.email)}</dt><dd>${escapeHtml(company.email)}</dd></div>
+          <div><dt>${escapeHtml(labels.services)}</dt><dd class="break-keep text-balance">${company.services.map(escapeHtml).join("、<wbr>")}</dd></div>
           <div>
-            <dt>パートナー会社</dt>
-            <dd>${companyOverview.partnerCompany}<br>${companyOverview.partnerWebsite}</dd>
+            <dt>${escapeHtml(labels.partner)}</dt>
+            <dd>${escapeHtml(company.partnerCompany)}<br>${escapeHtml(company.partnerWebsite)}</dd>
           </div>
         </dl>
       </div>
@@ -174,8 +178,8 @@ function renderMessageSection(): string {
           <div class="koki-message-line" aria-hidden="true"></div>
         </div>
         <div class="koki-message-copy koki-message-letter fade-up opacity-0 translate-y-10">
-          ${presidentMessage.paragraphs.map((p) => `<p>${p}</p>`).join("")}
-          <p class="koki-message-signature">${presidentMessage.signature}</p>
+          ${presidentMessage.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
+          <p class="koki-message-signature">${escapeHtml(presidentMessage.signature)}</p>
         </div>
       </div>
     </section>`;
@@ -201,6 +205,7 @@ function renderRecruitSection(): string {
 
 /* --- お問い合わせ --- */
 function renderContactSection(): string {
+  const company = getCompanyOverview();
   return `
     <section id="contact" class="${HOME_SECTION_CLASS} bg-gray-50">
       <div class="${CONTENT_SHELL_CLASS}">
@@ -211,21 +216,21 @@ function renderContactSection(): string {
             <div class="space-y-4 text-left mb-8">
               <div class="flex items-start gap-4">
                 <span class="text-primary font-semibold w-20 text-sm flex-shrink-0">TEL</span>
-                <span class="text-gray-700">${contact.phone}</span>
+                <span class="text-gray-700">${escapeHtml(company.phone)}</span>
               </div>
               <div class="flex items-start gap-4">
                 <span class="text-primary font-semibold w-20 text-sm flex-shrink-0">ADDRESS</span>
-                <span class="text-gray-700 whitespace-pre-line text-sm">${contact.address}</span>
+                <span class="text-gray-700 whitespace-pre-line text-sm">${escapeHtml(company.location)}</span>
               </div>
               <div class="flex items-start gap-4">
                 <span class="text-primary font-semibold w-20 text-sm flex-shrink-0">HOURS</span>
-                <span class="text-gray-700 text-sm">${contact.hours}</span>
+                <span class="text-gray-700 text-sm">${escapeHtml(company.hours)}</span>
               </div>
             </div>
             <!-- 地図 -->
             <div class="rounded-2xl overflow-hidden shadow-sm border border-gray-200 w-full h-80">
               <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1976.2613598822777!2d130.41774732607476!3d33.58811926672321!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x354191b85b30aa53%3A0x223d7db18c549acb!2s8-1%20Hakataekich%C5%AB%C5%8Dgai%2C%20Hakata%20Ward%2C%20Fukuoka%2C%20812-0012!5e0!3m2!1szh-CN!2sjp!4v1775205669864!5m2!1szh-CN!2sjp" 
+                src="${escapeHtml(company.mapEmbedUrl)}" 
                 width="100%" 
                 height="100%" 
                 class="home-map-iframe" 

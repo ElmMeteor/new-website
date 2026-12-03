@@ -1,6 +1,9 @@
+import { getCompanyOverview } from "./data/companyView.ts";
 import type { RecruitmentPageData } from "./types/siteData";
 
-export const recruitmentPageData: RecruitmentPageData = {
+export function getRecruitmentPageData(): RecruitmentPageData {
+  const company = getCompanyOverview();
+  return {
   title: "求人情報",
   noticeTitle: "令和８年度 システムエンジニア・プログラマー募集中",
   noticeLines: [
@@ -78,16 +81,17 @@ export const recruitmentPageData: RecruitmentPageData = {
     },
     {
       label: "連絡先",
-      values: ["TEL 092-686-8911"],
+      values: ["TEL " + company.phone],
     },
     {
       label: "担当者",
-      values: ["はやし"],
+      values: [company.recruitmentPerson],
     },
     {
       label: "E-Mail",
-      values: ["hayashi@koki-intl.jp"],
+      values: [company.recruitmentEmail],
     },
   ],
   inquiryLabel: "お問い合わせ",
-};
+  };
+}

@@ -1,3 +1,5 @@
+import { getCompanyOverview } from "../data/companyView.ts";
+import { escapeHtml } from "../utils/escapeHtml.ts";
 // src/components/footer.ts
 import { CONTENT_SHELL_CLASS } from "../utils/page.ts";
 
@@ -55,14 +57,15 @@ function renderFooterLinks(links: FooterLink[]): string {
 
 export function renderFooter(): string {
   const [service, company, recruit, contact, information] = footerColumns;
+  const companyInfo = getCompanyOverview();
 
   return `
 <footer class="bg-gray-800 text-white pt-16 pb-8">
   <div class="${CONTENT_SHELL_CLASS}">
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-8 mb-12">
       <div class="sm:col-span-2 md:col-span-1">
-        <p class="text-white font-bold text-sm mb-1">KOKI INTERNATIONAL</p>
-        <p class="text-gray-400 text-xs mb-4">株式会社 弘毅インターナショナル</p>
+        <p class="text-white font-bold text-sm mb-1">${escapeHtml(companyInfo.brand)}</p>
+        <p class="text-gray-400 text-xs mb-4">${escapeHtml(companyInfo.spacedName)}</p>
       </div>
       <div>
         <h3 class="text-white font-semibold text-sm mb-4 tracking-wide">${service.title}</h3>
@@ -84,7 +87,7 @@ export function renderFooter(): string {
       </div>
     </div>
     <div class="border-t border-gray-700 pt-6 text-center">
-      <p class="text-gray-500 text-xs">Copyright © 2023 株式会社弘毅インターナショナル All Rights Reserved.</p>
+      <p class="text-gray-500 text-xs">Copyright © ${companyInfo.copyrightStartYear} ${escapeHtml(companyInfo.name)} All Rights Reserved.</p>
     </div>
   </div>
 </footer>
