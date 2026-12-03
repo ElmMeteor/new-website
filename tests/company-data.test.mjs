@@ -21,6 +21,13 @@ test("validate approved company data and preserve Japanese display", async () =>
   assert.equal(getCompanyOverview("zh").capital, "1000万日元");
   assert.equal(getCompanyOverview("en").capital, "JPY 10,000,000");
   assert.equal(getCompanyOverview("en").established, "May 2010");
+  assert.equal(getCompanyOverview("en").ceo, "Weng Yilin");
+  assert.equal(getCompanyOverview("en").partnerCompany, "Kae Shoji Co., Ltd.");
+  assert.equal(getCompanyOverview("zh").recruitmentPerson, "林");
+  assert.equal(getCompanyOverview("en").recruitmentPerson, "Hayashi");
+  assert.equal(ja.ceo, "翁　儀林");
+  assert.equal(ja.partnerCompany, "株式会社華栄商事");
+  assert.equal(ja.recruitmentPerson, "はやし");
   assert.equal(formatCapital({amount: 12345, currency: "JPY"}, "ja"), "12,345円");
 });
 test("reject invalid values, missing translations and unsafe map URLs", () => {
