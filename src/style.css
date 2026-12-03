@@ -979,6 +979,13 @@ body {
 .koki-company-list dd {
   color: #555;
   white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .koki-company-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .koki-message {
@@ -1424,7 +1431,6 @@ body {
   }
 
   .koki-vision-grid,
-  .koki-company-grid,
   .koki-message-inner,
   .koki-recruit {
     grid-template-columns: 1fr;

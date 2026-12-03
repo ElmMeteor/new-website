@@ -80,20 +80,15 @@ export const navItems: NavItem[] = [
 ];
 
 export const companyOverview = {
-  companyName: "株式会社弘毅インターナショナル",
-  location: "福岡市博多区",
+  nameLines: ["株式会社", "弘毅インターナショナル"],
+  location: "〒812-0012 福岡市博多区博多駅中央街8番1号\nJRJP博多ビル 3F",
   ceo: "翁　儀林",
-  established: "平成22年5月7日",
-  capital: "500万円",
+  established: "2010年5月",
+  capital: "1000万円",
   phone: "092-686-8911",
   email: "info@koki-intl.jp",
   bankName: "西日本シティ銀行　千早支店",
-  services: [
-    "システム開発事業",
-    "IT・DX支援事業",
-    "国際貿易事業",
-    "リサイクル事業",
-  ],
+  services: ["システム開発", "IT・DX支援", "国際ビジネス", "リサイクル業"],
   partnerCompany: "株式会社華栄商事",
   partnerWebsite: "https://kaesyouji.com/",
 };
@@ -101,7 +96,7 @@ export const companyOverview = {
 export const contact: Contact = {
   title: "お問い合わせ",
   info: "ご質問やご相談がございましたら、お気軽にご連絡ください。",
-  phone: "092-686-8911",
-  address: "〒812-0012 福岡市博多区博多駅中央街8番1号\nJRJP博多ビル 3F",
+  phone: companyOverview.phone,
+  address: companyOverview.location,
   hours: "Mon-Fri 9:00－18:00",
 };
