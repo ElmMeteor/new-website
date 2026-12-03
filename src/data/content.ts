@@ -2,7 +2,7 @@ import type { Language } from "../types/company.ts";
 
 // 第二阶段先统一数据源，实际语言切换按钮在后续阶段实现。
 const defaultLanguage: Language = "ja";
-const files = ["system", "internationalTrade", "itDxSupport", "recyclingBusiness", "common", "home", "contact"] as const;
+const files = ["system", "internationalTrade", "itDxSupport", "recyclingBusiness", "common", "home", "contact", "recruitment", "privacyPolicy"] as const;
 type ContentFile = typeof files[number];
 const content = new Map<ContentFile, unknown>();
 
