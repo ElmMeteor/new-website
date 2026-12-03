@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { initializeContent, getLocalizedContent, validateLocalizedContent } from "../src/data/content.ts";
 import { internationalTradeData } from "../src/data.internationalTrade.ts";
 
-const files = ["system", "internationalTrade", "itDxSupport", "recyclingBusiness", "common"];
+const files = ["system", "internationalTrade", "itDxSupport", "recyclingBusiness", "common", "home", "contact"];
 const readContent = (file) => JSON.parse(readFileSync(new URL("../public/data/" + file + ".json", import.meta.url), "utf8"));
 
 // 检查已迁移的各业务文件：同一文件内相同三语文本只定义一次。

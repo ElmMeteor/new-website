@@ -1,3 +1,4 @@
+import { escapeHtml } from "./escapeHtml.ts";
 import {
   createScrollEffect,
   revealFadeUpElements,
@@ -17,9 +18,9 @@ export const MEDIA_FRAME_CLASS = "overflow-hidden rounded-2xl shadow-md";
 export function renderSectionHeading(title: string, subtitle?: string): string {
   return `
     <div class="text-center mb-2 fade-up opacity-0 translate-y-10">
-      <h2 class="section-heading">${title}</h2>
+      <h2 class="section-heading">${escapeHtml(title)}</h2>
       <div class="heading-border"><div class="heading-border-inner"></div></div>
-      ${subtitle ? `<p class="text-gray-500 text-sm">${subtitle}</p>` : ""}
+      ${subtitle ? `<p class="text-gray-500 text-sm">${escapeHtml(subtitle)}</p>` : ""}
     </div>
   `;
 }

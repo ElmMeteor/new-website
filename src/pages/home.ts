@@ -1,4 +1,4 @@
-import { commonText } from "../data/common.ts";
+import { commonText, interpolateText } from "../data/common.ts";
 import { getCompanyOverview } from "../data/companyView.ts";
 import { escapeHtml } from "../utils/escapeHtml.ts";
 import { renderHeader } from "../components/header";
@@ -8,7 +8,9 @@ import {
   hero,
   presidentMessage,
   vision,
-  works,
+  getWorks,
+  getHomeContent,
+  contactText,
 } from "../data";
 import {
   createScrollEffect,
@@ -27,8 +29,14 @@ let cleanupHomeAnchorNavigation: (() => void) | null = null;
 
 const HOME_SECTION_CLASS = "py-16 md:py-24";
 
+// 仅在程序中生成强调标签，JSON 保持纯文本。不同语言可调整占位符的位置。
+function renderHighlight(line: string, keyword: string): string {
+  return escapeHtml(line).split("{future}").join('<span class="koki-keyword">' + escapeHtml(keyword) + '</span>');
+}
+
 function renderHeroTitle(): string {
-  return `<span>ITで、企業の</span><span><span class="koki-keyword">未来</span>をつくる。</span>`;
+  const { hero, future } = getHomeContent();
+  return `<span>${renderHighlight(hero.firstLine, future)}</span><span>${renderHighlight(hero.secondLine, future)}</span>`;
 }
 
 /* --- ヒーローセクション --- */
@@ -64,7 +72,7 @@ function renderHeroSection(): string {
         </div>
         ${renderImages ? `
           <div class="koki-hero-media fade-up opacity-0 translate-y-10 home-hero-media-reveal">
-            <img src="${hero.image}" alt="${escapeHtml(company.nameLines.at(-1) ?? company.name)}の企業理念" class="hero-bg">
+            <img src="${hero.image}" alt="${escapeHtml(interpolateText(getHomeContent().hero.imageAlt, { name: company.nameLines.at(-1) ?? company.name }))}" class="hero-bg">
           </div>` : ""}
       </div>
     </section>
@@ -80,17 +88,17 @@ function renderAboutSection(): string {
       <div class="${CONTENT_SHELL_CLASS} koki-vision-grid">
         ${renderImages ? `
           <div class="koki-vision-image fade-up opacity-0 translate-y-10">
-            <img src="${vision.image}" alt="弘毅の理念">
+            <img src="${vision.image}" alt="${escapeHtml(getHomeContent().vision.imageAlt)}">
           </div>` : ""}
         <div class="koki-vision-copy fade-up opacity-0 translate-y-10">
-          <p class="koki-eyebrow">OUR VISION</p>
-          <h2>${vision.title}</h2>
+          <p class="koki-eyebrow">${escapeHtml(getHomeContent().vision.eyebrow)}</p>
+          <h2>${escapeHtml(vision.title)}</h2>
           <div class="koki-vision-keywords">
-            ${vision.keywords.map((word) => `<span>${word}</span>`).join("<i>×</i>")}
+            ${vision.keywords.map((word) => `<span>${escapeHtml(word)}</span>`).join("<i>×</i>")}
           </div>
-          <blockquote>士不可以不弘毅、任重而道遠</blockquote>
+          <blockquote>${escapeHtml(getHomeContent().vision.quotation)}</blockquote>
           <div class="koki-body-copy">
-            ${vision.paragraphs.map((p) => `<p>${p}</p>`).join("")}
+            ${vision.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
           </div>
         </div>
       </div>
@@ -106,25 +114,25 @@ function renderWorksSection(): string {
     <section id="works" class="koki-services ${HOME_SECTION_CLASS}">
       <div class="${CONTENT_SHELL_CLASS}">
         <div class="koki-section-intro fade-up opacity-0 translate-y-10">
-          <p class="koki-eyebrow">OUR SERVICES</p>
-          <h2>人と企業、そして世界を結ぶ事業</h2>
-          <p>信頼と技術を基盤に、四つの分野からお客様の未来を支えます。</p>
+          <p class="koki-eyebrow">${escapeHtml(getHomeContent().services.eyebrow)}</p>
+          <h2>${escapeHtml(getHomeContent().services.heading)}</h2>
+          <p>${escapeHtml(getHomeContent().services.introduction)}</p>
         </div>
         <div class="koki-service-grid home-works-list">
-          ${works
+          ${getWorks()
             .map(
-              (work, i) => `
+              (work) => `
             <article class="koki-service-card work-item opacity-0 translate-y-10">
                 ${renderImages ? `
                   <div class="koki-service-image work-img">
-                    <img src="${work.image}" alt="${work.title}" class="work-media-image">
+                    <img src="${work.image}" alt="${escapeHtml(work.title)}" class="work-media-image">
                   </div>` : ""}
                 <div class="koki-service-copy home-work-text-reveal">
-                  <span>${work.englishTitle ?? `SERVICE 0${i + 1}`}</span>
-                  <h3>${work.title}</h3>
-                  ${work.lead ? `<h4>${work.lead}</h4>` : ""}
-                  <p>${work.description}</p>
-                  ${work.items ? `<ul>${work.items.map((item) => `<li>${item}</li>`).join("")}</ul>` : ""}
+                  <span>${escapeHtml(work.englishTitle ?? work.title)}</span>
+                  <h3>${escapeHtml(work.title)}</h3>
+                  ${work.lead ? `<h4>${escapeHtml(work.lead)}</h4>` : ""}
+                  <p>${escapeHtml(work.description)}</p>
+                  ${work.items ? `<ul>${work.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>` : ""}
                 </div>
             </article>
           `,
@@ -170,15 +178,15 @@ function renderCompanyOverviewSection(): string {
 /* --- 社長メッセージ --- */
 function renderMessageSection(): string {
   return `
-    <section id="message" class="koki-message ${HOME_SECTION_CLASS}">
+    <section id="message" data-eyebrow="${escapeHtml(getHomeContent().message.eyebrow)}" class="koki-message ${HOME_SECTION_CLASS}">
       <div class="${CONTENT_SHELL_CLASS} koki-message-inner">
         <div class="koki-message-heading fade-up opacity-0 translate-y-10">
-          <p class="koki-eyebrow">MESSAGE</p>
-          <p class="koki-section-jp">社長メッセージ</p>
-          <h2><span>技術の先にある、</span><span>人と企業の<span class="koki-keyword">未来</span>へ。</span></h2>
+          <p class="koki-eyebrow">${escapeHtml(getHomeContent().message.eyebrow)}</p>
+          <p class="koki-section-jp">${escapeHtml(getHomeContent().message.heading)}</p>
+          <h2><span>${renderHighlight(getHomeContent().message.firstLine, getHomeContent().future)}</span><span>${renderHighlight(getHomeContent().message.secondLine, getHomeContent().future)}</span></h2>
           <div class="koki-message-line" aria-hidden="true"></div>
         </div>
-        <div class="koki-message-copy koki-message-letter fade-up opacity-0 translate-y-10">
+        <div data-company-name="${escapeHtml(getCompanyOverview().englishName)}" class="koki-message-copy koki-message-letter fade-up opacity-0 translate-y-10">
           ${presidentMessage.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
           <p class="koki-message-signature">${escapeHtml(presidentMessage.signature)}</p>
         </div>
@@ -194,12 +202,12 @@ function renderRecruitSection(): string {
     <section id="recruit" class="koki-recruit">
       <div class="koki-recruit-copy fade-up opacity-0 translate-y-10">
         <p class="koki-eyebrow">${escapeHtml(commonText("recruitEyebrow"))}</p>
-        <h2><span>技術で<span class="koki-keyword">未来</span>をつくる仲間を</span><span>募集しています。</span></h2>
-        <p>経験者・未経験者、そして外国人IT人材まで。ともに学び、成長できる仲間を求めています。</p>
-        <div class="koki-recruit-tags"><span>エンジニア</span><span>システム開発</span><span>未経験者</span><span>経験者</span><span>外国人IT人材</span></div>
-        <a href="${BASE}#recruitment" class="btn-primary">採用情報を見る</a>
+        <h2><span>${renderHighlight(getHomeContent().recruit.firstLine, getHomeContent().future)}</span><span>${renderHighlight(getHomeContent().recruit.secondLine, getHomeContent().future)}</span></h2>
+        <p>${escapeHtml(getHomeContent().recruit.description)}</p>
+        <div class="koki-recruit-tags">${[getHomeContent().recruit.tags[0], getCompanyOverview().services[0], ...getHomeContent().recruit.tags.slice(1)].map(tag => `<span>${escapeHtml(tag)}</span>`).join("")}</div>
+        <a href="${BASE}#recruitment" class="btn-primary">${escapeHtml(getHomeContent().recruit.link)}</a>
       </div>
-      ${renderImages ? `<div class="koki-recruit-image"><img src="${BASE}assets/recruit-team.jpg" alt="採用情報"></div>` : ""}
+      ${renderImages ? `<div class="koki-recruit-image"><img src="${BASE}assets/recruit-team.jpg" alt="${escapeHtml(getHomeContent().recruit.imageAlt)}"></div>` : ""}
     </section>
   `;
 }
@@ -210,21 +218,21 @@ function renderContactSection(): string {
   return `
     <section id="contact" class="${HOME_SECTION_CLASS} bg-gray-50">
       <div class="${CONTENT_SHELL_CLASS}">
-        ${renderSectionHeading(contact.title, "Contact")}
+        ${renderSectionHeading(contact.title, contactText("subtitle"))}
         <div class="mt-8 flex flex-col gap-10 md:grid md:grid-cols-2 md:gap-8 w-full max-w-5xl mx-auto">
           <div class="fade-up opacity-0 translate-y-10 w-full order-1 md:order-none">
-            <p class="text-gray-600 leading-relaxed mb-8">${contact.info}</p>
+            <p class="text-gray-600 leading-relaxed mb-8">${escapeHtml(contact.info)}</p>
             <div class="space-y-4 text-left mb-8">
               <div class="flex items-start gap-4">
-                <span class="text-primary font-semibold w-20 text-sm flex-shrink-0">TEL</span>
+                <span class="text-primary font-semibold w-20 text-sm flex-shrink-0">${escapeHtml(commonText("telephoneLabel"))}</span>
                 <span class="text-gray-700">${escapeHtml(company.phone)}</span>
               </div>
               <div class="flex items-start gap-4">
-                <span class="text-primary font-semibold w-20 text-sm flex-shrink-0">ADDRESS</span>
+                <span class="text-primary font-semibold w-20 text-sm flex-shrink-0">${escapeHtml(contactText("addressLabel"))}</span>
                 <span class="text-gray-700 whitespace-pre-line text-sm">${escapeHtml(company.location)}</span>
               </div>
               <div class="flex items-start gap-4">
-                <span class="text-primary font-semibold w-20 text-sm flex-shrink-0">HOURS</span>
+                <span class="text-primary font-semibold w-20 text-sm flex-shrink-0">${escapeHtml(contactText("hoursLabel"))}</span>
                 <span class="text-gray-700 text-sm">${escapeHtml(company.hours)}</span>
               </div>
             </div>
@@ -240,7 +248,7 @@ function renderContactSection(): string {
             </div>
           </div>
           <div class="fade-up opacity-0 translate-y-10 bg-white rounded-2xl p-8 sm:p-10 md:p-8 shadow-sm border border-gray-200 w-full order-2 md:order-none home-contact-form-reveal">            <h3 class="text-2xl sm:text-2xl md:text-lg font-bold text-gray-800 mb-6">
-              お問い合わせフォーム
+              ${escapeHtml(contactText("formTitle"))}
             </h3>
             <form id="contact-form" class="space-y-6 md:space-y-4">
               <input type="hidden" name="_language" value="ja">
@@ -248,43 +256,43 @@ function renderContactSection(): string {
 
               <div>
                 <label class="block text-base md:text-sm text-gray-600 mb-2 md:mb-1">
-                  会社名 <span class="text-red-400">*</span>
+                  ${escapeHtml(contactText("companyName"))} <span class="text-red-400">*</span>
                 </label>
                 <input type="text" name="company" id="contact-company"
                   class="w-full border border-gray-300 rounded px-4 py-3.5 md:py-2 text-base md:text-sm focus:outline-none focus:border-primary"
-                  placeholder="例：株式会社○○" required>
+                  placeholder="${escapeHtml(contactText("companyPlaceholder"))}" required>
               </div>
               <div>
                 <label class="block text-base md:text-sm text-gray-600 mb-2 md:mb-1">
-                  お名前 <span class="text-red-400">*</span>
+                  ${escapeHtml(contactText("name"))} <span class="text-red-400">*</span>
                 </label>
                 <input type="text" name="name" id="name"
                   class="w-full border border-gray-300 rounded px-4 py-3.5 md:py-2 text-base md:text-sm focus:outline-none focus:border-primary"
-                  placeholder="例：山田 太郎" required>
+                  placeholder="${escapeHtml(contactText("namePlaceholder"))}" required>
               </div>
               <div>
                 <label class="block text-base md:text-sm text-gray-600 mb-2 md:mb-1">
-                  メールアドレス <span class="text-red-400">*</span>
+                  ${escapeHtml(commonText("email"))} <span class="text-red-400">*</span>
                 </label>
                 <input type="email" name="email" id="email"
                   class="w-full border border-gray-300 rounded px-4 py-3.5 md:py-2 text-base md:text-sm focus:outline-none focus:border-primary"
-                  placeholder="例：example@mail.com" required>
+                  placeholder="${escapeHtml(contactText("emailPlaceholder"))}" required>
               </div>
               <div>
                 <label class="block text-base md:text-sm text-gray-600 mb-2 md:mb-1">
-                  電話番号
+                  ${escapeHtml(commonText("phone"))}
                 </label>
                 <input type="tel" name="phone" id="phone"
                   class="w-full border border-gray-300 rounded px-4 py-3.5 md:py-2 text-base md:text-sm focus:outline-none focus:border-primary"
-                  placeholder="例：092-000-0000">
+                  placeholder="${escapeHtml(contactText("phonePlaceholder"))}">
               </div>
               <div>
                 <label class="block text-base md:text-sm text-gray-600 mb-2 md:mb-1">
-                  お問い合わせ内容
+                  ${escapeHtml(contactText("message"))}
                 </label>
                 <textarea name="message" id="contact-message" rows="5"
                   class="w-full border border-gray-300 rounded px-4 py-3.5 md:py-2 text-base md:text-sm focus:outline-none focus:border-primary resize-none"
-                  placeholder="ご相談内容をご記入ください"></textarea>
+                  placeholder="${escapeHtml(contactText("messagePlaceholder"))}"></textarea>
               </div>
               <div class="pt-2">
                 <label class="inline-flex items-start gap-2 text-base md:text-sm text-gray-700">
@@ -297,14 +305,13 @@ function renderContactSection(): string {
                     required
                   >
                   <span>
-                    <span class="text-primary">${escapeHtml(commonText("privacy"))}</span>
-                    に同意します
+                    ${escapeHtml(contactText("consent")).split("{privacy}").join(`<span class="text-primary">${escapeHtml(commonText("privacy"))}</span>`)}
                   </span>
                 </label>
               </div>
               <button type="submit"
                 class="btn-primary w-full justify-center text-base md:text-sm py-3.5 md:py-2">
-                送信する
+                ${escapeHtml(contactText("submit"))}
               </button>
             </form>
             <div id="form-status" class="mt-4 text-sm hidden"></div>
@@ -414,7 +421,7 @@ function initContactFormHandler(): void {
 
       const statusDiv = document.getElementById("form-status");
       const submitBtn = formElement.querySelector('button[type="submit"]');
-      const originalText = submitBtn?.textContent || "送信する";
+      const originalText = submitBtn?.textContent || contactText("submit");
 
       // ========== 入力値の取得 ==========
       const company =
@@ -439,7 +446,7 @@ function initContactFormHandler(): void {
         if (statusDiv) {
           statusDiv.classList.remove("hidden");
           statusDiv.textContent =
-            "会社名、お名前、メールアドレスは必須項目です。";
+            contactText("required");
           statusDiv.className = "mt-4 text-sm text-red-600";
           setTimeout(() => statusDiv.classList.add("hidden"), 3000);
         }
@@ -452,7 +459,7 @@ function initContactFormHandler(): void {
         if (statusDiv) {
           statusDiv.classList.remove("hidden");
           statusDiv.textContent =
-            "有効なメールアドレスを入力してください。（例: example@mail.com）";
+            contactText("invalidEmail");
           statusDiv.className = "mt-4 text-sm text-red-600";
           setTimeout(() => statusDiv.classList.add("hidden"), 3000);
         }
@@ -466,7 +473,7 @@ function initContactFormHandler(): void {
         if (statusDiv) {
           statusDiv.classList.remove("hidden");
           statusDiv.textContent =
-            "有効な電話番号を入力してください。（例: 092-000-0000 または 09012345678）";
+            contactText("invalidPhone");
           statusDiv.className = "mt-4 text-sm text-red-600";
           setTimeout(() => statusDiv.classList.add("hidden"), 3000);
         }
@@ -478,7 +485,7 @@ function initContactFormHandler(): void {
         if (statusDiv) {
           statusDiv.classList.remove("hidden");
           statusDiv.textContent =
-            "送信前にプライバシーポリシーへの同意が必要です。";
+            contactText("consentRequired");
           statusDiv.className = "mt-4 text-sm text-red-600";
           setTimeout(() => statusDiv.classList.add("hidden"), 3000);
         }
@@ -488,10 +495,10 @@ function initContactFormHandler(): void {
       // 送信中の表示
       if (statusDiv) {
         statusDiv.classList.remove("hidden");
-        statusDiv.textContent = "送信中...";
+        statusDiv.textContent = contactText("sending");
         statusDiv.className = "mt-4 text-sm text-blue-600";
       }
-      if (submitBtn) submitBtn.textContent = "送信中...";
+      if (submitBtn) submitBtn.textContent = contactText("sending");
 
       // フォームデータの取得
       const formData = new FormData(formElement);
@@ -508,7 +515,7 @@ function initContactFormHandler(): void {
 
         if (response.ok) {
           if (statusDiv) {
-            statusDiv.textContent = "送信完了！ありがとうございます。";
+            statusDiv.textContent = contactText("success");
             statusDiv.className = "mt-4 text-sm text-green-600";
           }
           formElement.reset();
@@ -516,14 +523,14 @@ function initContactFormHandler(): void {
           const errorData = await response.json();
           if (statusDiv) {
             statusDiv.textContent =
-              errorData.error || "送信に失敗しました。もう一度お試しください。";
+              errorData.error || contactText("failure");
             statusDiv.className = "mt-4 text-sm text-red-600";
           }
         }
       } catch (error) {
         if (statusDiv) {
           statusDiv.textContent =
-            "ネットワークエラー。接続を確認して再試行してください。";
+            contactText("networkError");
           statusDiv.className = "mt-4 text-sm text-red-600";
         }
       } finally {

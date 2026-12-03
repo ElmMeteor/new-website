@@ -1,0 +1,307 @@
+{
+  "hero": {
+    "firstLine": {
+      "ja": "ITで、企業の",
+      "zh": "以IT创造企业的",
+      "en": "IT shapes the"
+    },
+    "secondLine": {
+      "ja": "{future}をつくる。",
+      "zh": "{future}。",
+      "en": "{future} of business."
+    },
+    "slogan": {
+      "ja": "{company}は、システム開発・IT人材・DX支援を通じて、お客様の業務効率化と事業成長をサポートします。",
+      "zh": "{company}通过系统开发、IT人才及数字化转型支持，帮助客户提高业务效率、推动业务增长。",
+      "en": "{company} supports operational efficiency and business growth through system development, IT talent and DX support."
+    },
+    "imageAlt": {
+      "ja": "{name}の企業理念",
+      "zh": "{name}的企业理念",
+      "en": "Corporate philosophy of {name}"
+    }
+  },
+  "future": {
+    "ja": "未来",
+    "zh": "未来",
+    "en": "future"
+  },
+  "vision": {
+    "title": {
+      "ja": "技術と人をつなぎ、未来のビジネスをつくる。",
+      "zh": "连接技术与人才，创造未来商业。",
+      "en": "Connecting technology and people to create the business of tomorrow."
+    },
+    "eyebrow": {
+      "ja": "OUR VISION",
+      "zh": "OUR VISION",
+      "en": "OUR VISION"
+    },
+    "imageAlt": {
+      "ja": "弘毅の理念",
+      "zh": "弘毅的理念",
+      "en": "Koki's philosophy"
+    },
+    "quotation": {
+      "ja": "士不可以不弘毅、任重而道遠",
+      "zh": "士不可以不弘毅，任重而道远",
+      "en": "A scholar must be broad-minded and resolute, for the responsibility is heavy and the road is long."
+    },
+    "keywords": [
+      {
+        "ja": "信頼",
+        "zh": "信赖",
+        "en": "Trust"
+      },
+      {
+        "ja": "技術",
+        "zh": "技术",
+        "en": "Technology"
+      },
+      {
+        "ja": "挑戦",
+        "zh": "挑战",
+        "en": "Challenge"
+      }
+    ],
+    "paragraphs": [
+      {
+        "ja": "社名の「弘毅」は、『論語』にある「{quotation}」という言葉に由来しています。",
+        "zh": "公司名称“弘毅”源于《论语》中的“{quotation}”。",
+        "en": "Our name, Koki, comes from the Analects: “{quotation}”."
+      },
+      {
+        "ja": "「広い心と強い意志を持ち、重い責任を担いながら、遠い道を歩み続ける」。",
+        "zh": "“胸怀宽广、意志坚定，肩负重任，继续走向远方”。",
+        "en": "“With a broad mind and strong resolve, carry great responsibility and continue along a long road.”"
+      },
+      {
+        "ja": "この精神を会社経営の基本理念として、目の前の課題に誠実に向き合い、お客様から信頼される企業であり続けることを大切にしています。",
+        "zh": "我们将这一精神作为经营理念，诚恳面对每一个问题，努力成为始终值得客户信赖的企业。",
+        "en": "Taking this spirit as our guiding principle, we address every challenge sincerely and strive to remain a company our customers can trust."
+      }
+    ]
+  },
+  "message": {
+    "eyebrow": {
+      "ja": "MESSAGE",
+      "zh": "MESSAGE",
+      "en": "MESSAGE"
+    },
+    "heading": {
+      "ja": "社長メッセージ",
+      "zh": "总经理致辞",
+      "en": "President's Message"
+    },
+    "firstLine": {
+      "ja": "技術の先にある、",
+      "zh": "超越技术，",
+      "en": "Beyond technology,"
+    },
+    "secondLine": {
+      "ja": "人と企業の{future}へ。",
+      "zh": "迈向人与企业的{future}。",
+      "en": "toward the {future} of people and businesses."
+    },
+    "signature": {
+      "ja": "{role}　{ceo}",
+      "zh": "{role}　{ceo}",
+      "en": "{role} {ceo}"
+    },
+    "paragraphs": [
+      {
+        "ja": "{company}は、設立以来、システム開発を中心に、国際ビジネスなど幅広い分野に取り組んでまいりました。",
+        "zh": "{company}自成立以来，以系统开发为核心，积极开展国际业务等多个领域的业务。",
+        "en": "Since its founding, {company} has focused on system development while pursuing a wide range of activities, including international business."
+      },
+      {
+        "ja": "IT技術は日々進化し、AIやデジタル化をはじめ、社会やビジネスを取り巻く環境は大きく変化しています。",
+        "zh": "IT技术日新月异，随着AI和数字化的发展，社会及商业环境正在发生巨大变化。",
+        "en": "IT evolves every day, and AI, digitalization and other advances are transforming society and business."
+      },
+      {
+        "ja": "私たちは、こうした変化を成長の機会と捉え、社員一人ひとりの技術力と人間力を高めながら、お客様のニーズに応えるシステム開発・ITサービスを提供してまいります。",
+        "zh": "我们将变化视为成长机遇，在提升每位员工的技术能力和综合素质的同时，提供满足客户需求的系统开发和IT服务。",
+        "en": "We see these changes as opportunities for growth, developing each employee's technical and interpersonal skills while delivering system development and IT services that meet customer needs."
+      },
+      {
+        "ja": "また、日本と海外をつなぐ国際的な視点を大切にし、国籍や文化の違いを越えて、人と企業がともに成長できる環境づくりにも取り組んでいきます。",
+        "zh": "我们重视连接日本与海外的国际视野，努力跨越国籍和文化差异，营造人与企业共同成长的环境。",
+        "en": "We also value an international perspective connecting Japan and the world, creating an environment where people and businesses can grow together across national and cultural boundaries."
+      },
+      {
+        "ja": "会社の成長は、社員の成長であり、お客様や社会への貢献につながるものだと考えています。",
+        "zh": "我们相信，公司的成长也是员工的成长，并将带来对客户和社会的贡献。",
+        "en": "We believe company growth is employee growth, and that both contribute to our customers and society."
+      },
+      {
+        "ja": "これからも「誠実」「信頼」「挑戦」を大切に、一歩一歩着実に前進し、社員、取引先、地域社会の皆様から必要とされる企業を目指してまいります。",
+        "zh": "今后我们将继续珍视“诚信”“信赖”“挑战”，脚踏实地前进，努力成为员工、合作伙伴和当地社会所需要的企业。",
+        "en": "We will continue to value integrity, trust and challenge, moving steadily forward to become a company that employees, business partners and our community can depend on."
+      },
+      {
+        "ja": "引き続き、皆様のご支援とご愛顧を賜りますよう、心よりお願い申し上げます。",
+        "zh": "衷心希望各位继续给予我们支持与厚爱。",
+        "en": "We sincerely appreciate your continued support and patronage."
+      }
+    ]
+  },
+  "services": {
+    "eyebrow": {
+      "ja": "OUR SERVICES",
+      "zh": "OUR SERVICES",
+      "en": "OUR SERVICES"
+    },
+    "heading": {
+      "ja": "人と企業、そして世界を結ぶ事業",
+      "zh": "连接人与企业、连接世界的业务",
+      "en": "Services connecting people, businesses and the world"
+    },
+    "introduction": {
+      "ja": "信頼と技術を基盤に、四つの分野からお客様の未来を支えます。",
+      "zh": "以信赖和技术为基础，从四个领域支持客户的未来。",
+      "en": "Built on trust and technology, our four business areas support your future."
+    },
+    "system": {
+      "description": {
+        "ja": "設計・開発から保守・運用、品質検証まで、お客様の業務に寄り添うシステムをご提供します。",
+        "zh": "从设计开发到维护运维、质量验证，提供贴合客户业务的系统。",
+        "en": "From design and development to maintenance, operations and quality assurance, we deliver systems tailored to your business."
+      },
+      "items": [
+        {
+          "ja": "Webシステム開発",
+          "zh": "Web系统开发",
+          "en": "Web System Development"
+        },
+        {
+          "ja": "業務システム開発",
+          "zh": "业务系统开发",
+          "en": "Business System Development"
+        },
+        {
+          "ja": "アプリケーション開発",
+          "zh": "应用程序开发",
+          "en": "Application Development"
+        },
+        {
+          "ja": "保守・運用",
+          "zh": "维护及运维",
+          "en": "Maintenance and Operations"
+        },
+        {
+          "ja": "システム改修",
+          "zh": "系统改造",
+          "en": "System Enhancement"
+        },
+        {
+          "ja": "テスト・品質検証",
+          "zh": "测试及质量验证",
+          "en": "Testing and Quality Assurance"
+        }
+      ]
+    },
+    "dx": {
+      "description": {
+        "ja": "ITの活用によって業務を見直し、企業の継続的な成長と変革を支援します。",
+        "zh": "通过IT应用重新审视业务流程，支持企业持续成长和变革。",
+        "en": "We help rethink operations through IT and support sustainable business growth and transformation."
+      }
+    },
+    "international": {
+      "description": {
+        "ja": "日中を中心とした輸出入業務や国内流通を通じて、国境を越えたビジネスの架け橋となります。",
+        "zh": "通过以日中为中心的进出口及国内流通业务，搭建跨国商业桥梁。",
+        "en": "We bridge cross-border business through import, export and domestic distribution, focusing on Japan and China."
+      }
+    },
+    "recycling": {
+      "lead": {
+        "ja": "PC・プリンターなどのIT機器を、次の価値へ。",
+        "zh": "赋予电脑、打印机等IT设备新的价值。",
+        "en": "Giving computers, printers and other IT equipment new value."
+      },
+      "description": {
+        "ja": "不要になったIT機器の回収・リユース・リサイクルと、HDD・SSDデータの物理破壊に対応します。",
+        "zh": "提供废旧IT设备回收、再利用、资源再生，以及HDD和SSD数据物理销毁服务。",
+        "en": "We collect, reuse and recycle unwanted IT equipment and provide physical destruction of HDD and SSD data."
+      },
+      "items": [
+        {
+          "ja": "パソコン・ノートパソコン",
+          "zh": "台式电脑及笔记本电脑",
+          "en": "Desktops and Laptops"
+        },
+        {
+          "ja": "液晶モニター",
+          "zh": "液晶显示器",
+          "en": "LCD Monitors"
+        },
+        {
+          "ja": "プリンター・複合機",
+          "zh": "打印机及多功能一体机",
+          "en": "Printers and Multifunction Devices"
+        },
+        {
+          "ja": "サーバー・ネットワーク機器",
+          "zh": "服务器及网络设备",
+          "en": "Servers and Network Equipment"
+        },
+        {
+          "ja": "周辺機器・携帯電話等",
+          "zh": "周边设备及手机等",
+          "en": "Peripherals, Mobile Phones and More"
+        }
+      ]
+    }
+  },
+  "recruit": {
+    "firstLine": {
+      "ja": "技術で{future}をつくる仲間を",
+      "zh": "寻找以技术创造{future}的伙伴，",
+      "en": "Join us in building the {future}"
+    },
+    "secondLine": {
+      "ja": "募集しています。",
+      "zh": "我们正在招聘。",
+      "en": "through technology."
+    },
+    "description": {
+      "ja": "経験者・未経験者、そして外国人IT人材まで。ともに学び、成長できる仲間を求めています。",
+      "zh": "无论有无经验，也欢迎外国IT人才。我们期待共同学习、共同成长的伙伴。",
+      "en": "We welcome experienced and aspiring professionals, including international IT talent, who want to learn and grow together."
+    },
+    "link": {
+      "ja": "採用情報を見る",
+      "zh": "查看招聘信息",
+      "en": "View Career Opportunities"
+    },
+    "imageAlt": {
+      "ja": "採用情報",
+      "zh": "招聘信息",
+      "en": "Recruitment information"
+    },
+    "tags": [
+      {
+        "ja": "エンジニア",
+        "zh": "工程师",
+        "en": "Engineers"
+      },
+      {
+        "ja": "未経験者",
+        "zh": "无经验者",
+        "en": "Entry-level"
+      },
+      {
+        "ja": "経験者",
+        "zh": "有经验者",
+        "en": "Experienced professionals"
+      },
+      {
+        "ja": "外国人IT人材",
+        "zh": "外国IT人才",
+        "en": "International IT talent"
+      }
+    ]
+  }
+}

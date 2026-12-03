@@ -1,0 +1,117 @@
+{
+  "info": {
+    "ja": "ご質問やご相談がございましたら、お気軽にご連絡ください。",
+    "zh": "如有疑问或需要咨询，欢迎与我们联系。",
+    "en": "Please feel free to contact us with any questions or inquiries."
+  },
+  "subtitle": {
+    "ja": "Contact",
+    "zh": "Contact",
+    "en": "Contact"
+  },
+  "addressLabel": {
+    "ja": "ADDRESS",
+    "zh": "ADDRESS",
+    "en": "ADDRESS"
+  },
+  "hoursLabel": {
+    "ja": "HOURS",
+    "zh": "HOURS",
+    "en": "HOURS"
+  },
+  "formTitle": {
+    "ja": "お問い合わせフォーム",
+    "zh": "联系表单",
+    "en": "Contact Form"
+  },
+  "companyName": {
+    "ja": "会社名",
+    "zh": "公司名称",
+    "en": "Company Name"
+  },
+  "name": {
+    "ja": "お名前",
+    "zh": "姓名",
+    "en": "Name"
+  },
+  "companyPlaceholder": {
+    "ja": "例：株式会社○○",
+    "zh": "例：某某株式会社",
+    "en": "e.g. Example Co., Ltd."
+  },
+  "namePlaceholder": {
+    "ja": "例：山田 太郎",
+    "zh": "例：张三",
+    "en": "e.g. John Smith"
+  },
+  "emailPlaceholder": {
+    "ja": "例：example@mail.com",
+    "zh": "例：example@mail.com",
+    "en": "e.g. example@mail.com"
+  },
+  "phonePlaceholder": {
+    "ja": "例：092-000-0000",
+    "zh": "例：092-000-0000",
+    "en": "e.g. 092-000-0000"
+  },
+  "message": {
+    "ja": "お問い合わせ内容",
+    "zh": "咨询内容",
+    "en": "Message"
+  },
+  "messagePlaceholder": {
+    "ja": "ご相談内容をご記入ください",
+    "zh": "请输入咨询内容",
+    "en": "Please enter your inquiry"
+  },
+  "consent": {
+    "ja": "{privacy}\n                    に同意します",
+    "zh": "我同意{privacy}",
+    "en": "I agree to the {privacy}"
+  },
+  "submit": {
+    "ja": "送信する",
+    "zh": "发送",
+    "en": "Send"
+  },
+  "required": {
+    "ja": "会社名、お名前、メールアドレスは必須項目です。",
+    "zh": "公司名称、姓名和电子邮箱为必填项。",
+    "en": "Company name, name and email address are required."
+  },
+  "invalidEmail": {
+    "ja": "有効なメールアドレスを入力してください。（例: example@mail.com）",
+    "zh": "请输入有效的电子邮箱地址。（例如：example@mail.com）",
+    "en": "Enter a valid email address (e.g. example@mail.com)."
+  },
+  "invalidPhone": {
+    "ja": "有効な電話番号を入力してください。（例: 092-000-0000 または 09012345678）",
+    "zh": "请输入有效的电话号码。（例如：092-000-0000 或 09012345678）",
+    "en": "Enter a valid phone number (e.g. 092-000-0000 or 09012345678)."
+  },
+  "consentRequired": {
+    "ja": "送信前にプライバシーポリシーへの同意が必要です。",
+    "zh": "发送前必须同意隐私政策。",
+    "en": "You must agree to the privacy policy before sending."
+  },
+  "sending": {
+    "ja": "送信中...",
+    "zh": "发送中...",
+    "en": "Sending..."
+  },
+  "success": {
+    "ja": "送信完了！ありがとうございます。",
+    "zh": "发送成功！谢谢。",
+    "en": "Message sent. Thank you!"
+  },
+  "failure": {
+    "ja": "送信に失敗しました。もう一度お試しください。",
+    "zh": "发送失败，请重试。",
+    "en": "Unable to send. Please try again."
+  },
+  "networkError": {
+    "ja": "ネットワークエラー。接続を確認して再試行してください。",
+    "zh": "网络错误，请检查连接后重试。",
+    "en": "Network error. Check your connection and try again."
+  }
+}

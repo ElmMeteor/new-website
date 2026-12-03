@@ -996,7 +996,7 @@ body {
 }
 
 .koki-message::before {
-  content: "MESSAGE";
+  content: attr(data-eyebrow);
   position: absolute;
   right: -0.04em;
   top: -0.28em;
@@ -1064,7 +1064,7 @@ body {
 }
 
 .koki-message-copy::before {
-  content: "KOKI INTERNATIONAL CO., LTD.";
+  content: attr(data-company-name);
   position: absolute;
   top: 1.25rem;
   left: clamp(1.8rem, 4vw, 4rem);

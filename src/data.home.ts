@@ -1,83 +1,66 @@
-import { commonText } from "./data/common.ts";
+import { commonText, interpolateText } from "./data/common.ts";
+import { getLocalizedContent } from "./data/content.ts";
 import type { NavItem, Project } from "./types/siteData";
 import { getCompanyOverview } from "./data/companyView.ts";
+import { systemDevelopment } from "./data.system.ts";
+import { itDxSupportData } from "./data.itDxSupport.ts";
+import { recyclingBusinessData } from "./data.recyclingBusiness.ts";
 
 const BASE = import.meta.env.BASE_URL;
 
+// 首页文案只保存在 home.json；图片地址、链接及布局配置仍由程序控制。
+type HomeContent = {
+  future: string;
+  hero: { firstLine: string; secondLine: string; slogan: string; imageAlt: string };
+  vision: { title: string; eyebrow: string; imageAlt: string; quotation: string; keywords: string[]; paragraphs: string[] };
+  message: { eyebrow: string; heading: string; firstLine: string; secondLine: string; paragraphs: string[]; signature: string };
+  services: { eyebrow: string; heading: string; introduction: string; system: { description: string; items: string[] }; dx: { description: string }; international: { description: string }; recycling: { lead: string; description: string; items: string[] } };
+  recruit: { firstLine: string; secondLine: string; description: string; link: string; imageAlt: string; tags: string[] };
+};
+
+export function getHomeContent(): HomeContent {
+  return getLocalizedContent<HomeContent>("home");
+}
+
 export const hero = {
-  title: "ITで、企業の未来をつくる。",
   image: `${BASE}assets/hero-it-team.jpg`,
   logo: `${BASE}assets/logo-hd.png`,
   get slogan(): string {
-    return getCompanyOverview().name + "は、システム開発・IT人材・DX支援を通じて、お客様の業務効率化と事業成長をサポートします。";
+    return interpolateText(getHomeContent().hero.slogan, { company: getCompanyOverview().name });
   },
 };
 
 export const vision = {
-  title: "技術と人をつなぎ、未来のビジネスをつくる。",
-  keywords: ["信頼", "技術", "挑戦"],
-  paragraphs: [
-    "社名の「弘毅」は、『論語』にある「士不可以不弘毅、任重而道遠」という言葉に由来しています。",
-    "「広い心と強い意志を持ち、重い責任を担いながら、遠い道を歩み続ける」。",
-    "この精神を会社経営の基本理念として、目の前の課題に誠実に向き合い、お客様から信頼される企業であり続けることを大切にしています。",
-  ],
   image: `${BASE}assets/vision-technology.jpg`,
+  get title() { return getHomeContent().vision.title; },
+  get keywords() { return getHomeContent().vision.keywords; },
+  get paragraphs() {
+    const v = getHomeContent().vision;
+    return v.paragraphs.map(p => interpolateText(p, { quotation: v.quotation }));
+  },
 };
 
 export const presidentMessage = {
-  title: "技術の先にある、人と企業の未来へ。",
-  get paragraphs(): string[] {
-    return [
-    getCompanyOverview().name + "は、設立以来、システム開発を中心に、国際ビジネスなど幅広い分野に取り組んでまいりました。",
-    "IT技術は日々進化し、AIやデジタル化をはじめ、社会やビジネスを取り巻く環境は大きく変化しています。",
-    "私たちは、こうした変化を成長の機会と捉え、社員一人ひとりの技術力と人間力を高めながら、お客様のニーズに応えるシステム開発・ITサービスを提供してまいります。",
-    "また、日本と海外をつなぐ国際的な視点を大切にし、国籍や文化の違いを越えて、人と企業がともに成長できる環境づくりにも取り組んでいきます。",
-    "会社の成長は、社員の成長であり、お客様や社会への貢献につながるものだと考えています。",
-    "これからも「誠実」「信頼」「挑戦」を大切に、一歩一歩着実に前進し、社員、取引先、地域社会の皆様から必要とされる企業を目指してまいります。",
-    "引き続き、皆様のご支援とご愛顧を賜りますよう、心よりお願い申し上げます。",
-    ];
+  get paragraphs() {
+    return getHomeContent().message.paragraphs.map(p => interpolateText(p, { company: getCompanyOverview().name }));
   },
-  get signature(): string {
-    return "代表取締役　" + getCompanyOverview().ceo;
+  get signature() {
+    const company = getCompanyOverview();
+    return interpolateText(getHomeContent().message.signature, { role: company.labels.representative, ceo: company.ceo });
   },
 };
 
-export const works: Project[] = [
-  {
-    title: "システム開発事業",
-    englishTitle: "SYSTEM DEVELOPMENT",
-    description: "設計・開発から保守・運用、品質検証まで、お客様の業務に寄り添うシステムをご提供します。",
-    items: ["Webシステム開発", "業務システム開発", "アプリケーション開発", "保守・運用", "システム改修", "テスト・品質検証"],
-    image: `${BASE}assets/service-system.jpg`,
-    link: `${BASE}#system-development`,
-  },
-  {
-    title: "IT・DX支援",
-    englishTitle: "IT / DX SUPPORT",
-    description: "ITの活用によって業務を見直し、企業の継続的な成長と変革を支援します。",
-    items: ["業務効率化", "DX導入支援", "ITコンサルティング", "AI活用支援", "クラウド活用", "データ活用"],
-    image: `${BASE}assets/service-dx.jpg`,
-    link: `${BASE}#it-dx-support`,
-    reverse: true,
-  },
-  {
-    title: "国際ビジネス",
-    englishTitle: "GLOBAL BUSINESS",
-    description: "日中を中心とした輸出入業務や国内流通を通じて、国境を越えたビジネスの架け橋となります。",
-    image: `${BASE}assets/service-global.jpg`,
-    link: `${BASE}#international-trade`,
-  },
-  {
-    title: "リサイクル事業",
-    englishTitle: "RECYCLING BUSINESS",
-    lead: "PC・プリンターなどのIT機器を、次の価値へ。",
-    description: "不要になったIT機器の回収・リユース・リサイクルと、HDD・SSDデータの物理破壊に対応します。",
-    items: ["パソコン・ノートパソコン", "液晶モニター", "プリンター・複合機", "サーバー・ネットワーク機器", "周辺機器・携帯電話等"],
-    image: `${BASE}assets/service-recycling.jpg`,
-    link: `${BASE}#recycling-business`,
-    reverse: true,
-  },
-];
+// 业务名称、DX 业务项目和国际业务短名称复用现有数据，而不再次定义翻译。
+export function getWorks(): Project[] {
+  const s = getHomeContent().services;
+  const company = getCompanyOverview();
+  return [
+    { title: systemDevelopment.title, englishTitle: commonText("systemEyebrow"), description: s.system.description, items: s.system.items, image: `${BASE}assets/service-system.jpg`, link: `${BASE}#system-development` },
+    { title: itDxSupportData.title, englishTitle: itDxSupportData.englishTitle, description: s.dx.description, items: itDxSupportData.services.map(service => service.title), image: `${BASE}assets/service-dx.jpg`, link: `${BASE}#it-dx-support`, reverse: true },
+    { title: company.services[2], englishTitle: commonText("globalEyebrow"), description: s.international.description, image: `${BASE}assets/service-global.jpg`, link: `${BASE}#international-trade` },
+    { title: recyclingBusinessData.title, englishTitle: commonText("recyclingEyebrow"), lead: s.recycling.lead, description: s.recycling.description, items: s.recycling.items, image: `${BASE}assets/service-recycling.jpg`, link: `${BASE}#recycling-business`, reverse: true },
+  ];
+}
 
 // 导航显示文字由公共字典管理；路由仍保留现有路径。
 export function getNavItems(): NavItem[] { return [
@@ -88,7 +71,13 @@ export function getNavItems(): NavItem[] { return [
   { name: commonText("contact"), href: `${BASE}#contact` },
 ]; }
 
+export type ContactText = "info" | "subtitle" | "addressLabel" | "hoursLabel" | "formTitle" | "companyName" | "name" | "companyPlaceholder" | "namePlaceholder" | "emailPlaceholder" | "phonePlaceholder" | "message" | "messagePlaceholder" | "consent" | "submit" | "required" | "invalidEmail" | "invalidPhone" | "consentRequired" | "sending" | "success" | "failure" | "networkError";
+
+// 表单标签、占位符和状态提示均来自独立的 contact.json。
+export function contactText(key: ContactText): string {
+  return getLocalizedContent<Record<ContactText, string>>("contact")[key];
+}
 export const contact = {
   get title() { return commonText("contact"); },
-  info: "ご質問やご相談がございましたら、お気軽にご連絡ください。",
+  get info() { return contactText("info"); },
 };
