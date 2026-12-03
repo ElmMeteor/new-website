@@ -1,7 +1,7 @@
 import { getLocalizedContent } from "./content.ts";
 import type { Language } from "../types/company.ts";
 
-export type CommonText = "home" | "services" | "company" | "recruit" | "contact" | "privacy" | "message" | "menuOpen" | "mobileNav" | "serviceEyebrow" | "companyEyebrow" | "recruitEyebrow" | "contactEyebrow" | "informationEyebrow" | "ourService" | "consultation" | "copyright" | "phone" | "address" | "email" | "telephoneLabel" | "systemEyebrow" | "globalEyebrow" | "recyclingEyebrow";
+export type CommonText = "home" | "company" | "recruit" | "contact" | "privacy" | "message" | "menuOpen" | "mobileNav" | "serviceEyebrow" | "recruitEyebrow" | "contactEyebrow" | "informationEyebrow" | "ourService" | "consultation" | "copyright" | "phone" | "address" | "email" | "telephoneLabel" | "systemEyebrow" | "globalEyebrow" | "recyclingEyebrow";
 
 // 公共导航、按钮及标签只在 common.json 中定义一次。
 export function commonText(key: CommonText, language: Language = "ja"): string {

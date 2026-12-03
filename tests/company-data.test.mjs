@@ -23,6 +23,8 @@ test("validate approved company data and preserve Japanese display", async () =>
   assert.equal(ja.hours, "Mon-Fri 9:00－18:00");
   assert.equal(ja.location, "〒812-0012 福岡市博多区博多駅中央街8番1号\nJRJP博多ビル 3F");
   assert.equal(ja.phone, "092-686-8911");
+  assert.deepEqual(ja.services, ["システム開発", "IT・DX支援", "国際ビジネス", "リサイクル業"]);
+  assert.equal(ja.serviceNames.dx, "IT・DX支援");
   // 检查三语金额、成立年月及姓名转换。
   assert.equal(getCompanyOverview("zh").capital, "1000万日元");
   assert.equal(getCompanyOverview("en").capital, "JPY 10,000,000");
@@ -42,6 +44,8 @@ test("reject invalid values, missing translations and unsafe map URLs", () => {
   // 克隆测试数据，避免修改其他测试共享的原始对象。
   const bad = structuredClone(raw); delete bad.nameLines.en;
   assert.throws(() => parseCompanyData(bad), /nameLines.en/);
+  const missingService = structuredClone(raw); delete missingService.services.dx;
+  assert.throws(() => parseCompanyData(missingService), /expected object|services.dx/);
   assert.throws(() => parseCompanyData({...raw, capital: {amount: -1, currency: "JPY"}}), /capital.amount/);
   assert.throws(() => parseCompanyData({...raw, address: {...raw.address, mapEmbedUrl: "javascript:alert(1)"}}), /mapEmbedUrl/);
 });

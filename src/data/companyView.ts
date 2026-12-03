@@ -60,6 +60,13 @@ export function getCompanyOverview(language: Language = "ja") {
 
   // 去除营业开始时间的前导零，保留原有页面的 9:00 显示方式。
   const start = c.businessHours.start.replace(/^0/, "");
+  // 业务名称统一取自公司资料；显示顺序独立于 JSON 字段排列。
+  const serviceNames = {
+    system: c.services.system[language],
+    dx: c.services.dx[language],
+    international: c.services.international[language],
+    recycling: c.services.recycling[language],
+  };
 
   // 返回页面可直接使用的数据；输出到 HTML 时仍由页面进行安全转义。
   return {
@@ -79,7 +86,8 @@ export function getCompanyOverview(language: Language = "ja") {
     phone: c.phone,
     email: c.email,
     bankName: c.bankName[language],
-    services: c.services.map((service) => service[language]),
+    serviceNames,
+    services: Object.values(serviceNames),
 
     // 合作公司、营业时间及地图。
     partnerCompany: c.partner.name[language],

@@ -7,16 +7,15 @@ import { internationalTradeData } from "../src/data.internationalTrade.ts";
 const files = ["system", "internationalTrade", "itDxSupport", "recyclingBusiness", "common", "home", "contact", "recruitment", "privacyPolicy"];
 const readContent = (file) => JSON.parse(readFileSync(new URL("../public/data/" + file + ".json", import.meta.url), "utf8"));
 
-// 检查已迁移的各业务文件：同一文件内相同三语文本只定义一次。
-// 不把不同业务文件中含义独立的文案机械合并。
-test("business content has no duplicated multilingual entries within a file", () => {
-  for (const file of files) {
+// 跨全部公开数据文件检查重复三语字符串，防止相同资料被分散维护。
+test("public content has no duplicated multilingual strings across files", () => {
+  const seen = new Map();
+  for (const file of [...files, "company"]) {
     const raw = readContent(file);
-    validateLocalizedContent(raw, file);
-    const seen = new Map();
+    if (file !== "company") validateLocalizedContent(raw, file);
     function walk(value, path) {
       if (value === null || typeof value !== "object") return;
-      if ("ja" in value && "zh" in value && "en" in value) {
+      if (typeof value.ja === "string" && typeof value.zh === "string" && typeof value.en === "string") {
         const key = JSON.stringify([value.ja, value.zh, value.en]);
         assert.ok(!seen.has(key), path + " duplicates " + seen.get(key));
         seen.set(key, path);

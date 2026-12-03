@@ -81,8 +81,10 @@ export function parseCompanyData(value: unknown): CompanyData {
   localized(hours.days, "businessHours.days");
   // 银行名称和非空业务项目列表。
   localized(c.bankName, "bankName");
-  if (!Array.isArray(c.services) || !c.services.length) throw new Error("Invalid company data: services");
-  c.services.forEach((service, i) => localized(service, "services." + i));
+  const services = record(c.services);
+  for (const key of ["system", "dx", "international", "recycling"]) {
+    localized(services[key], "services." + key);
+  }
   // 合作公司及招聘联系方式。
   const partner = record(c.partner);
   localized(partner.name, "partner.name");

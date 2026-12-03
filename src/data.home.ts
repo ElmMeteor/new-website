@@ -57,7 +57,7 @@ export function getWorks(): Project[] {
   return [
     { title: systemDevelopment.title, englishTitle: commonText("systemEyebrow"), description: s.system.description, items: s.system.items, image: `${BASE}assets/service-system.jpg`, link: `${BASE}#system-development` },
     { title: itDxSupportData.title, englishTitle: itDxSupportData.englishTitle, description: s.dx.description, items: itDxSupportData.services.map(service => service.title), image: `${BASE}assets/service-dx.jpg`, link: `${BASE}#it-dx-support`, reverse: true },
-    { title: company.services[2], englishTitle: commonText("globalEyebrow"), description: s.international.description, image: `${BASE}assets/service-global.jpg`, link: `${BASE}#international-trade` },
+    { title: company.serviceNames.international, englishTitle: commonText("globalEyebrow"), description: s.international.description, image: `${BASE}assets/service-global.jpg`, link: `${BASE}#international-trade` },
     { title: recyclingBusinessData.title, englishTitle: commonText("recyclingEyebrow"), lead: s.recycling.lead, description: s.recycling.description, items: s.recycling.items, image: `${BASE}assets/service-recycling.jpg`, link: `${BASE}#recycling-business`, reverse: true },
   ];
 }
@@ -65,7 +65,7 @@ export function getWorks(): Project[] {
 // 导航显示文字由公共字典管理；路由仍保留现有路径。
 export function getNavItems(): NavItem[] { return [
   { name: commonText("home"), href: `${BASE}#hero` },
-  { name: commonText("services"), href: `${BASE}#works` },
+  { name: getCompanyOverview().labels.services, href: `${BASE}#works` },
   { name: commonText("company"), href: `${BASE}#company` },
   { name: commonText("recruit"), href: `${BASE}#recruit` },
   { name: commonText("contact"), href: `${BASE}#contact` },

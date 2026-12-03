@@ -4,11 +4,6 @@
     "zh": "首页",
     "en": "HOME"
   },
-  "services": {
-    "ja": "事業内容",
-    "zh": "业务范围",
-    "en": "Services"
-  },
   "company": {
     "ja": "会社概要",
     "zh": "公司简介",
@@ -48,11 +43,6 @@
     "ja": "SERVICE",
     "zh": "SERVICE",
     "en": "SERVICE"
-  },
-  "companyEyebrow": {
-    "ja": "COMPANY",
-    "zh": "COMPANY",
-    "en": "COMPANY"
   },
   "recruitEyebrow": {
     "ja": "RECRUIT",

@@ -1,3 +1,4 @@
+import bootstrapText from "./data/bootstrap.json";
 import "./style.css";
 import { initializeContent } from "./data/content.ts";
 import { initializeCompanyData } from "./data/company.ts";
@@ -63,7 +64,8 @@ function renderPage() {
 
 // Load the current company snapshot before rendering any route.
 async function start(): Promise<void> {
-  app.textContent = "読み込み中...";
+  // 加载失败时也需要显示提示，因此启动文案随程序打包，不依赖远程 JSON。
+  app.textContent = bootstrapText.loading.ja;
   try {
     await Promise.all([
       initializeCompanyData(companyRepository),
@@ -76,10 +78,10 @@ async function start(): Promise<void> {
     console.error("Company initialization failed", error);
     const message = document.createElement("p");
     message.setAttribute("role", "alert");
-    message.textContent = "会社情報を読み込めませんでした。再読み込みしてください。";
+    message.textContent = bootstrapText.failure.ja;
     const retry = document.createElement("button");
     retry.type = "button";
-    retry.textContent = "再読み込み";
+    retry.textContent = bootstrapText.retry.ja;
     retry.addEventListener("click", () => window.location.reload());
     app.replaceChildren(message, retry);
   }

@@ -62,28 +62,28 @@
     "zh": "西日本城市银行 千早支行",
     "en": "The Nishi-Nippon City Bank, Chihaya Branch"
   },
-  "services": [
-    {
+  "services": {
+    "system": {
       "ja": "システム開発",
       "zh": "系统开发",
       "en": "System Development"
     },
-    {
+    "dx": {
       "ja": "IT・DX支援",
       "zh": "IT与数字化转型支持",
       "en": "IT & DX Support"
     },
-    {
+    "international": {
       "ja": "国際ビジネス",
       "zh": "国际业务",
       "en": "International Business"
     },
-    {
+    "recycling": {
       "ja": "リサイクル業",
       "zh": "回收业务",
       "en": "Recycling"
     }
-  ],
+  },
   "partner": {
     "name": {
       "ja": "株式会社華栄商事",

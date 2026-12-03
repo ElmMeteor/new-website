@@ -29,7 +29,7 @@ function getFooterColumns(): FooterSection[] { return [
     ],
   },
   {
-    title: commonText("companyEyebrow"),
+    title: getCompanyOverview().labels.eyebrow,
     links: [
       { label: commonText("message"), href: `${BASE}#message` },
       { label: commonText("company"), href: `${BASE}#company` },

@@ -39,8 +39,8 @@ export interface CompanyData {
   };
   // 银行及分行名称。
   bankName: Localized<string>;
-  // 业务项目列表，每项同时保存三语。
-  services: Localized<string>[];
+  // 业务名称按稳定的语义键管理，避免依赖数组顺序。
+  services: Record<"system" | "dx" | "international" | "recycling", Localized<string>>;
   // 合作公司名称及官网。
   partner: { name: Localized<string>; website: string };
   // 招聘联系人姓名及邮箱。
