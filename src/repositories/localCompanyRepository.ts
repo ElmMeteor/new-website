@@ -1,6 +1,7 @@
 import type { CompanyData } from "../types/company.ts";
 import { parseCompanyData } from "../validators/companyData.ts";
 import type { CompanyRepository } from "./companyRepository.ts";
+import { readJson } from "../data/readJson.ts";
 
 /** 本地 JSON 数据访问实现：通过 HTTP 读取公开文件，无需数据库或登录凭据。 */
 export class LocalCompanyRepository implements CompanyRepository {
@@ -14,11 +15,7 @@ export class LocalCompanyRepository implements CompanyRepository {
 
   /** 请求、检查并解析公司资料，失败时由调用方处理异常。 */
   async getCompany(): Promise<CompanyData> {
-    // no-cache 要求浏览器重新验证缓存，便于读取更新后的资料。
-    const response = await fetch(this.url, { cache: "no-cache" });
-    // fetch 遇到 HTTP 404/500 不一定抛异常，因此显式检查状态。
-    if (!response.ok) throw new Error("Company data request failed: " + response.status);
-    // JSON 解析后进行运行时结构验证，再返回强类型数据。
-    return parseCompanyData(await response.json());
+    // 公司与业务文案共用网络、HTTP 及 JSON 解析错误处理。
+    return parseCompanyData(await readJson(this.url, "company.json"));
   }
 }

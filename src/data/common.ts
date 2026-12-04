@@ -3,7 +3,8 @@ import { getLocalizedContent } from "./content.ts";
 import type { Language } from "../types/company.ts";
 
 // 公共文本的可用键，确保页面只能引用约定的标签。
-export type CommonText = "home" | "company" | "recruit" | "contact" | "privacy" | "message" | "menuOpen" | "mobileNav" | "serviceEyebrow" | "recruitEyebrow" | "contactEyebrow" | "informationEyebrow" | "ourService" | "consultation" | "copyright" | "phone" | "address" | "email" | "telephoneLabel" | "systemEyebrow" | "globalEyebrow" | "recyclingEyebrow" | "languageLabel" | "languageBusy" | "languageFailure" | "systemImageAlt" | "dxImageAlt" | "recruitImageAlt";
+import type { CommonText } from "../validators/contentData.ts";
+export type { CommonText } from "../validators/contentData.ts";
 
 // 公共导航、按钮、标签及跨页面共用图片的描述只在 common.json 中定义一次。
 export function commonText(key: CommonText, language: Language = getCurrentLanguage()): string {

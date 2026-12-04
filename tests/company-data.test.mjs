@@ -63,3 +63,16 @@ test("repository loads and validates a response, handles non-OK response", async
 test("external HTML text and attribute values are escaped", () => {
   assert.equal(escapeHtml('<img src="x" onerror=\'a&b\'>'), "&lt;img src=&quot;x&quot; onerror=&#39;a&amp;b&#39;&gt;");
 });
+
+// 将来替换成 API Repository 时，即使实现忘记验证，数据入口仍然拒绝非法公司资料。
+test("company initialization validates every repository and retains previous valid data", async () => {
+  await initializeCompanyData({getCompany: async () => structuredClone(raw)});
+  const before = getCompanyOverview("ja");
+  const invalid = structuredClone(raw);
+  delete invalid.address;
+  await assert.rejects(initializeCompanyData({getCompany: async () => invalid}), /address/);
+  assert.deepEqual(getCompanyOverview("ja"), before);
+  const missing = structuredClone(raw);
+  delete missing.services.dx;
+  assert.throws(() => parseCompanyData(missing), /services\.dx/);
+});

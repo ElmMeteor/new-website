@@ -6,9 +6,9 @@ const languages = ["ja", "zh", "en"] as const;
 type Check = (value: unknown) => boolean;
 
 /** 要求输入为非空普通对象，随后允许按字段名读取未知值。 */
-function record(value: unknown): Record<string, unknown> {
+function record(value: unknown, path: string): Record<string, unknown> {
   if (typeof value !== "object" || value === null || Array.isArray(value)) {
-    throw new Error("Invalid company data: expected object");
+    throw new Error("Invalid company data: " + path + " (expected object)");
   }
   return value as Record<string, unknown>;
 }
@@ -44,27 +44,27 @@ const httpsUrl: Check = (value) => {
 
 /** 检查各语言字段均存在并符合指定规则，默认要求非空字符串。 */
 function localized(value: unknown, path: string, check: Check = nonEmpty): void {
-  const entry = record(value);
+  const entry = record(value, path);
   for (const language of languages) requireField(entry[language], path + "." + language, check);
 }
 
 /** 验证来自 JSON 或未来 API 的未知数据；全部通过后才转换为 CompanyData。 */
 export function parseCompanyData(value: unknown): CompanyData {
-  const c = record(value);
+  const c = record(value, "company");
   // 公司名称、品牌及代表人。
   localized(c.nameLines, "nameLines", lines);
   requireField(c.brandParts, "brandParts", (v) => Array.isArray(v) && v.length === 2 && v.every(nonEmpty));
   localized(c.representative, "representative");
   // 成立年月：年与月必须为合理范围内的整数。
-  const established = record(c.established);
+  const established = record(c.established, "established");
   requireField(established.year, "established.year", integer(1, 9999));
   requireField(established.month, "established.month", integer(1, 12));
   // 资本金：非负安全整数，且货币为日元。
-  const capital = record(c.capital);
+  const capital = record(c.capital, "capital");
   requireField(capital.amount, "capital.amount", integer(0, Number.MAX_SAFE_INTEGER));
   requireField(capital.currency, "capital.currency", (v) => v === "JPY");
   // 地址、邮编及地图嵌入 URL。
-  const address = record(c.address);
+  const address = record(c.address, "address");
   requireField(address.postalCode, "address.postalCode", pattern(/^\d{3}-\d{4}$/));
   localized(address.lines, "address.lines", lines);
   // 限制地图为 Google 官方 HTTPS embed 路径，避免任意 iframe 地址。
@@ -75,26 +75,26 @@ export function parseCompanyData(value: unknown): CompanyData {
   requireField(c.phone, "phone", pattern(/^\+?[\d() -]+$/));
   requireField(c.email, "email", email);
   // 营业时间及营业日三语字段。
-  const hours = record(c.businessHours);
+  const hours = record(c.businessHours, "businessHours");
   requireField(hours.start, "businessHours.start", time);
   requireField(hours.end, "businessHours.end", time);
   localized(hours.days, "businessHours.days");
   // 银行名称和非空业务项目列表。
   localized(c.bankName, "bankName");
-  const services = record(c.services);
+  const services = record(c.services, "services");
   for (const key of ["system", "dx", "international", "recycling"]) {
     localized(services[key], "services." + key);
   }
   // 合作公司及招聘联系方式。
-  const partner = record(c.partner);
+  const partner = record(c.partner, "partner");
   localized(partner.name, "partner.name");
   requireField(partner.website, "partner.website", httpsUrl);
-  const recruitmentContact = record(c.recruitmentContact);
+  const recruitmentContact = record(c.recruitmentContact, "recruitmentContact");
   localized(recruitmentContact.person, "recruitmentContact.person");
   requireField(recruitmentContact.email, "recruitmentContact.email", email);
   // 版权年份和所有必需的字段标题。
   requireField(c.copyrightStartYear, "copyrightStartYear", integer(1, 9999));
-  const labels = record(c.labels);
+  const labels = record(c.labels, "labels");
   for (const key of ["eyebrow", "companyName", "location", "established", "representative", "capital", "phone", "email", "services", "partner"]) {
     localized(labels[key], "labels." + key);
   }

@@ -231,17 +231,60 @@ try{
       }finally{await context.close();}
     }
   }
-  // 模拟数据缺少子页专属字段：启动仍成功，进入损坏页面显示错误；返回可恢复首页。
+  // 缺失子页资料也必须在首次启动时拒绝，不允许先显示看似正常的首页。
+  const invalidCases = [
+    ["system", d => { delete d.presentation; }, "system.presentation"],
+    ["home", d => { d.hero.slogan.en = "Missing reference"; }, "home.hero.slogan.en"],
+    ["contact", d => { delete d.submit.zh; }, "contact.submit.zh"],
+  ];
+  for (const [file, mutate, field] of invalidCases) {
+    const context = await contextFor({width:1280,height:800});
+    try {
+      const page = await context.newPage();
+      const errors = [];
+      page.on("console", message => {
+        if (message.type() === "error") errors.push(message.text());
+      });
+      const pattern = "**/data/" + file + ".json";
+      await page.route(pattern, route => {
+        const data = read(file);
+        mutate(data);
+        return route.fulfill({contentType:"application/json",body:JSON.stringify(data)});
+      });
+      await page.goto(base+"#hero");
+      await page.getByRole("alert").waitFor();
+      assert.match(await page.getByRole("alert").textContent(), /読み込めません/);
+      assert.equal(await page.locator("#header").count(), 0);
+      assert.ok(errors.some(message => message.includes(field)), "missing error path: " + field);
+      await page.unroute(pattern);
+      await page.getByRole("button",{name:"再読み込み",exact:true}).click();
+      await waitPage(page,"hero");
+      console.log("Invalid data startup rejection and retry passed:",field);
+    } finally { await context.close(); }
+  }
+
+  // 单独模拟真正的运行时渲染异常，继续验证路由错误与浏览器历史恢复。
   const context=await contextFor({width:1280,height:800});
   try{
     const page=await context.newPage();
-    await page.route("**/data/system.json",route=>{
-      const data=read("system");
-      delete data.presentation;
-      return route.fulfill({contentType:"application/json",body:JSON.stringify(data)});
-    });
     await page.goto(base+"#hero");
     await page.locator("#site-language").waitFor();
+    // 仅在测试中让下一次系统开发页面的 DOM 写入失败，其他页面仍使用真实 DOM。
+    await page.evaluate(()=>{
+      const app=document.querySelector("#app");
+      const descriptor=Object.getOwnPropertyDescriptor(Element.prototype,"innerHTML");
+      Object.defineProperty(app,"innerHTML",{
+        configurable:true,
+        get(){return descriptor.get.call(this);},
+        set(value){
+          if(value.includes('id="system-development"')){
+            delete this.innerHTML;
+            throw new Error("Simulated runtime rendering failure");
+          }
+          descriptor.set.call(this,value);
+        },
+      });
+    });
     await page.locator('footer a[href$="#system-development"]').click();
     await page.getByRole("alert").waitFor();
     assert.match(await page.getByRole("alert").textContent(),/ページを表示できません/);

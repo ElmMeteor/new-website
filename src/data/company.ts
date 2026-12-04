@@ -1,5 +1,6 @@
 import type { CompanyData } from "../types/company.ts";
 import type { CompanyRepository } from "../repositories/companyRepository.ts";
+import { parseCompanyData } from "../validators/companyData.ts";
 
 // 保存已经加载的公司原始数据。
 // 应用启动前尚未读取 JSON，因此初始值为 undefined。
@@ -12,7 +13,8 @@ let company: CompanyData | undefined;
  * 正常启动时由 main.ts 调用一次，各页面共用同一份数据。
  */
 export async function initializeCompanyData(repository: CompanyRepository): Promise<void> {
-  company = await repository.getCompany();
+  // 所有 Repository（包含将来 API 实现）返回的数据都必须经过验证，失败时保留旧快照。
+  company = parseCompanyData(await repository.getCompany());
 }
 
 /**

@@ -4,6 +4,6 @@
 - 更新対象: ホームの会社概要・お問い合わせ、ヘッダー、フッター、プライバシーポリシー、採用ページの連絡先。移転時は住所・郵便番号・地図URLも確認する。
 - 初期表示は日本語。ナビゲーションから中国語・英語に切り替え可能。中国語・英語の会社名、住所、銀行名等は表示用の暫定訳。代表者の英字表記は中国語ピンインの Weng Yilin、パートナー会社は Kae Shoji Co., Ltd.、採用担当者は中国語で「林」、英語で Hayashi とする。正式な英字社名・氏名および担当者の漢字表記は未確認のため、確認後に必要に応じて更新する。承認済みの日本語表示と著作権年を維持する。著作権の開始年は会社資料で明示的に管理する。
 - 起動時に `CompanyRepository.getCompany()` で取得し、検証済みのスナップショットを各ページが利用する。JSONを直接読み込むのは `LocalCompanyRepository` のみ。変更したJSONを公開ディレクトリへ配置すれば、次回のページ読み込みから反映される（ホスティング側のキャッシュも確認）。
-- API移行時は同じインターフェースを実装し、レスポンスを `parseCompanyData` で検証して `src/repositories/index.ts` の実装を差し替える。フロントエンドからDBへ直接接続しない。
+- API移行時は同じインターフェースを実装し、レスポンスを `parseCompanyData` で検証して `src/repositories/index.ts` の実装を差し替える。数据入口 initializeCompanyData 也会重新验证任意 Repository 的返回值；失败时保留原有有效公司资料。フロントエンドからDBへ直接接続しない。
 - ビルド: `npm ci && npm run build`。データテスト: Node.js 22 で `node --experimental-strip-types --test tests/company-data.test.mjs`。
 - `index.html` のタイトルはJS無効時の静的フォールバック。会社名変更時にはこの値も確認する。ロゴ画像内の文字は画像資産のため別途更新する。

@@ -81,7 +81,7 @@ JSON 三语集中在同一字段，公共数据只维护一次。资本金按日
 ## 4. 详细文档
 
 - [公司资料维护](docs/company-data.md)
-- [三语文案维护](docs/content-data.md)
+- [三语文案维护与完整数据契约](docs/content-data.md)
 - [首页及 CSS 模块](docs/home-structure.md)
 - [路由和导航](docs/routing.md)
 - [公共组件](docs/page-components.md)
