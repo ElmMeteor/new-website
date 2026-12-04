@@ -1,4 +1,7 @@
+/* 保留原招聘介绍及申请面板的基础样式，包括居中容器、分类标签、标题和正文；实际使用情况将在冗余清理阶段确认。 */
+
 .koki-recruitment-intro,
+/* 申请面板的独立对齐与排版覆盖。 */
 .koki-entry-panel {
   max-width: 900px;
   margin: 0 auto;
@@ -7,6 +10,7 @@
   background: #fff;
 }
 
+/* 招聘类别标签居中显示。 */
 .koki-recruitment-categories {
   justify-content: center;
 }

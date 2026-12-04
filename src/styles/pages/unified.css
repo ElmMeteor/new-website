@@ -1,4 +1,7 @@
+/* 六个子页面的统一视觉样式。首屏、内容宽度、业务卡片、结尾面板、招聘表格及隐私条款共用此文件；根据屏宽保持原有响应式布局。 */
+
 /* --- IT / DX SUPPORT page --- */
+/* 子页面统一深色首屏。 */
 .dx-hero {
   overflow: hidden;
   background: #202020;
@@ -6,11 +9,13 @@
 }
 
 .dx-hero-grid,
+/* 子页面内容最大宽度及居中约束。 */
 .dx-content-shell {
   max-width: 1280px;
   margin: 0 auto;
 }
 
+/* 桌面首屏图文网格。 */
 .dx-hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(360px, 1.1fr);
@@ -42,6 +47,7 @@
   letter-spacing: 0.05em;
 }
 
+/* 子页主标题的原有单行及尺寸控制。 */
 .dx-hero .subpage-title {
   max-width: 100%;
   margin: 1rem 0 1.5rem;
@@ -52,6 +58,7 @@
   word-break: keep-all;
 }
 
+/* 隐私政策等长标题的专用调整。 */
 .dx-hero .subpage-title-long {
   font-size: clamp(1.8rem, 3vw, 3rem);
   letter-spacing: 0;
@@ -91,6 +98,7 @@
   object-position: center;
 }
 
+/* 业务列表及其他内容区域的统一背景。 */
 .dx-services {
   background: var(--color-soft);
 }
@@ -110,6 +118,7 @@
   letter-spacing: 0.05em;
 }
 
+/* 默认业务卡片网格。 */
 .dx-service-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -143,6 +152,7 @@
   gap: 0.75rem;
 }
 
+/* 国际贸易等需要两列的业务区使用专用布局。 */
 .unified-two-column-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -151,6 +161,7 @@
   background: #fff;
 }
 
+/* 结尾介绍或招聘状态的共用面板。 */
 .dx-closing-panel {
   max-width: 920px;
   margin: 0 auto;
@@ -188,6 +199,7 @@
   background: #fff;
 }
 
+/* 招聘表格每行使用标签与正文两列。 */
 .unified-recruitment-row {
   display: grid;
   grid-template-columns: minmax(150px, 220px) minmax(0, 1fr);
@@ -220,6 +232,7 @@
   text-align: center;
 }
 
+/* 隐私条款卡片网格。 */
 .unified-policy-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -255,6 +268,7 @@
   list-style: disc;
 }
 
+/* 中等宽度下收紧首屏及业务列表。 */
 @media (max-width: 900px) {
   .dx-hero-grid {
     grid-template-columns: 1fr;
@@ -280,6 +294,7 @@
   }
 }
 
+/* 手机端各区域单列排布及缩减间距。 */
 @media (max-width: 640px) {
   #hero,
   #works,

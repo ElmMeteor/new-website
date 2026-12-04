@@ -1,4 +1,7 @@
+/* 原有企业理念样式。此次保留而不直接删除，待第八阶段通过引用检查及浏览器回归确认是否仍在使用。 */
+
 /* --- 社長ご挨拶セクション --- */
+/* 旧版标题下划线。 */
 .about-title {
   background-image: linear-gradient(to right, #b8922a, #b8922a);
   background-position: left bottom;
@@ -7,6 +10,7 @@
   padding-bottom: 0.75rem;
 }
 
+/* 旧版引用卡片容器。 */
 .about-quote-card-container {
   background-color: rgb(249, 250, 251);
   border-radius: 1rem;

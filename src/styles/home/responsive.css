@@ -1,3 +1,6 @@
+/* 首页最终响应式规则。必须按原顺序位于各区域桌面样式之后；同时调整导航、首屏、业务卡片、理念、致辞、公司资料和招聘。 */
+
+/* 中等宽度下，业务、致辞和招聘区域优先改为单列。 */
 @media (max-width: 1050px) {
   .koki-service-card {
     grid-template-columns: 1fr;
@@ -36,6 +39,7 @@
 
 }
 
+/* 手机布局：隐藏桌面媒体、显示文字品牌和金色流动背景，调整各区域间距及字体。 */
 @media (max-width: 768px) {
   #header.is-home .header-inner {
     height: 78px;
@@ -264,6 +268,7 @@
   }
 }
 
+/* 小屏公司资料改单列，名称及理念关键词允许合理折行。 */
 @media (max-width: 520px) {
   .koki-company-list > div {
     grid-template-columns: 1fr;

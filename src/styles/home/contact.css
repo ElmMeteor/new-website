@@ -1,3 +1,5 @@
+/* 联系区域辅助样式：去除地图 iframe 边框，并保留表单淡入动画延迟；表单布局继续使用模板中的 Tailwind 类。 */
+
 .home-map-iframe {
   border: 0;
 }

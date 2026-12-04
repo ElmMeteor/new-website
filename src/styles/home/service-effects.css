@@ -1,3 +1,5 @@
+/* 旧业务列表链接的逐项动画延迟。现有卡片结构可能不再匹配这些选择器，暂保留并在第八阶段确认引用后处理。 */
+
 .home-works-list > a:nth-child(1) .home-work-text-reveal {
   transition-delay: 0s;
 }

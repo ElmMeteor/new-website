@@ -1,4 +1,7 @@
+/* 原有业务子页面辅助样式，包括回收首屏背景图案及业务条目的逐项动画延迟。第八阶段再确认实际引用。 */
+
 /* --- Pages: Business (System/Trade/IT-DX/Recycling) --- */
+/* 使用径向渐变构成重复背景图案。 */
 .recycling-hero-pattern {
   background-image: radial-gradient(
     circle at 50% 50%,

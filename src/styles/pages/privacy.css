@@ -1,3 +1,5 @@
+/* 旧隐私政策页横幅浅色渐变。保留原有样式，以便后续确认是否仍被引用。 */
+
 /* --- Pages: Privacy Policy --- */
 .privacy-policy-banner {
   background: linear-gradient(150deg, #f6f8fb 0%, #eef2f7 100%);
