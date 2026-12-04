@@ -1,36 +1,37 @@
+import { getHeaderLinks, getNavigationLink } from "../router/navigation.ts";
 import { commonText } from "../data/common.ts";
 import { getCompanyOverview } from "../data/companyView.ts";
 import { escapeHtml } from "../utils/escapeHtml.ts";
 // src/components/header.ts
-import { getNavItems, hero } from "../data";
+import { hero } from "../data";
 import { CONTENT_INSET_CLASS } from "../utils/page.ts";
 import { isMobileViewport } from "../utils/scroll.ts";
 
-const BASE = import.meta.env.BASE_URL;
-
 export function renderHeader(isHomePage = false): string {
-  const navItems = getNavItems();
+  const navItems = getHeaderLinks();
+  const homeLink = getNavigationLink("hero");
+  const contactLink = getNavigationLink("contact");
   const brand = escapeHtml(getCompanyOverview().brand);
   const renderLogoImage = !isMobileViewport();
   const logoContent = `
     ${renderLogoImage ? `<img src="${hero.logo}" alt="${brand}" class="header-logo-img">` : ""}
     <span class="header-logo-text">${brand}</span>`;
-  const logo = `<a href="${BASE}#hero" class="header-logo flex items-center gap-2"${
-    isHomePage ? ' data-home-anchor="hero"' : ""
+  const logo = `<a href="${homeLink.href}" class="header-logo flex items-center gap-2"${
+    isHomePage ? ` data-home-anchor="${homeLink.id}"` : ""
   }>${logoContent}</a>`;
   const desktopItems = navItems
-    .slice(0, -1)
+    .filter(item => item.key !== "contact")
     .map((item) =>
       `<a href="${item.href}" class="header-nav-link"${
-        isHomePage ? ` data-home-anchor="${item.href.split("#")[1]}"` : ""
-      }>${escapeHtml(item.name)}</a>`,
+        isHomePage ? ` data-home-anchor="${item.id}"` : ""
+      }>${escapeHtml(item.label)}</a>`,
     )
     .join("");
   const mobileItems = navItems
     .map((item) =>
       `<a href="${item.href}" class="mobile-nav-link"${
-        isHomePage ? ` data-home-anchor="${item.href.split("#")[1]}"` : ""
-      }>${escapeHtml(item.name)}</a>`,
+        isHomePage ? ` data-home-anchor="${item.id}"` : ""
+      }>${escapeHtml(item.label)}</a>`,
     )
     .join("");
 
@@ -52,7 +53,7 @@ export function renderHeader(isHomePage = false): string {
     </button>
     <nav class="hidden lg:flex items-center gap-4 ml-auto">
       ${desktopItems}
-      <a href="${BASE}#contact" class="btn-primary header-contact-btn text-xs px-5 py-2"${isHomePage ? ' data-home-anchor="contact"' : ""}>${escapeHtml(commonText("contact"))}</a>
+      <a href="${contactLink.href}" class="btn-primary header-contact-btn text-xs px-5 py-2"${isHomePage ? ` data-home-anchor="${contactLink.id}"` : ""}>${escapeHtml(contactLink.label)}</a>
     </nav>
   </div>
   <nav id="mobileNav" class="mobile-nav lg:hidden" aria-label="${escapeHtml(commonText("mobileNav"))}">

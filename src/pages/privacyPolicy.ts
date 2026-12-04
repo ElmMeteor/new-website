@@ -1,3 +1,4 @@
+import { routeId } from "../router/routes.ts";
 import { getLocalizedContent } from "../data/content.ts";
 import { commonText, interpolateText } from "../data/common.ts";
 import { getCompanyOverview } from "../data/companyView.ts";
@@ -57,7 +58,7 @@ function getPolicySections() {
 
 function renderHeroSection(): string {
   return renderUnifiedHero({
-    id: "privacy-policy",
+    id: routeId("privacyPolicy"),
     eyebrow: policyContent().eyebrow,
     title: commonText("privacy"),
     lead: policyContent().lead,

@@ -1,3 +1,4 @@
+import { routeId } from "../router/routes.ts";
 import { commonText } from "../data/common.ts";
 import { getLocalizedContent } from "../data/content.ts";
 import { escapeHtml } from "../utils/escapeHtml.ts";
@@ -24,7 +25,7 @@ let cleanupSystemHeaderMenu: (() => void) | null = null;
 
 function renderHeroSection(): string {
   return renderUnifiedHero({
-    id: "system-development",
+    id: routeId("systemDevelopment"),
     eyebrow: commonText("systemEyebrow"),
     title: systemDevelopment.title,
     lead: presentation().heroLead,

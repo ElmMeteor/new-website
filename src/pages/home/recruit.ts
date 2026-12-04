@@ -1,3 +1,4 @@
+import { routeHref } from "../../router/routes.ts";
 import { getCompanyOverview } from "../../data/companyView.ts";
 import { escapeHtml } from "../../utils/escapeHtml.ts";
 import { isMobileViewport } from "../../utils/scroll.ts";
@@ -18,7 +19,7 @@ export function renderRecruitSection(): string {
         <h2><span>${renderHighlight(getHomeContent().recruit.firstLine, getHomeContent().future)}</span><span>${renderHighlight(getHomeContent().recruit.secondLine, getHomeContent().future)}</span></h2>
         <p>${escapeHtml(getHomeContent().recruit.description)}</p>
         <div class="koki-recruit-tags">${[getHomeContent().recruit.tags[0], getCompanyOverview().serviceNames.system, ...getHomeContent().recruit.tags.slice(1)].map(tag => `<span>${escapeHtml(tag)}</span>`).join("")}</div>
-        <a href="${BASE}#recruitment" class="btn-primary">${escapeHtml(getHomeContent().recruit.link)}</a>
+        <a href="${routeHref("recruitment")}" class="btn-primary">${escapeHtml(getHomeContent().recruit.link)}</a>
       </div>
       ${renderImages ? `<div class="koki-recruit-image"><img src="${BASE}assets/recruit-team.jpg" alt="${escapeHtml(getHomeContent().recruit.imageAlt)}"></div>` : ""}
     </section>

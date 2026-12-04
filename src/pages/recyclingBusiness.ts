@@ -1,3 +1,4 @@
+import { routeId } from "../router/routes.ts";
 import { commonText } from "../data/common.ts";
 import { getLocalizedContent } from "../data/content.ts";
 import { escapeHtml } from "../utils/escapeHtml.ts";
@@ -24,7 +25,7 @@ let cleanupRecyclingHeaderMenu: (() => void) | null = null;
 
 function renderHeroSection(): string {
   return renderUnifiedHero({
-    id: "recycling-business",
+    id: routeId("recyclingBusiness"),
     eyebrow: commonText("recyclingEyebrow"),
     title: recyclingBusinessData.title,
     lead: recyclingBusinessData.leadLines[0],

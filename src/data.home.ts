@@ -1,6 +1,7 @@
+import { routeHref } from "./router/routes.ts";
 import { commonText, interpolateText } from "./data/common.ts";
 import { getLocalizedContent } from "./data/content.ts";
-import type { NavItem, Project } from "./types/siteData";
+import type { Project } from "./types/siteData";
 import { getCompanyOverview } from "./data/companyView.ts";
 import { systemDevelopment } from "./data.system.ts";
 import { itDxSupportData } from "./data.itDxSupport.ts";
@@ -55,21 +56,12 @@ export function getWorks(): Project[] {
   const s = getHomeContent().services;
   const company = getCompanyOverview();
   return [
-    { title: systemDevelopment.title, englishTitle: commonText("systemEyebrow"), description: s.system.description, items: s.system.items, image: `${BASE}assets/service-system.jpg`, link: `${BASE}#system-development` },
-    { title: itDxSupportData.title, englishTitle: itDxSupportData.englishTitle, description: s.dx.description, items: itDxSupportData.services.map(service => service.title), image: `${BASE}assets/service-dx.jpg`, link: `${BASE}#it-dx-support`, reverse: true },
-    { title: company.serviceNames.international, englishTitle: commonText("globalEyebrow"), description: s.international.description, image: `${BASE}assets/service-global.jpg`, link: `${BASE}#international-trade` },
-    { title: recyclingBusinessData.title, englishTitle: commonText("recyclingEyebrow"), lead: s.recycling.lead, description: s.recycling.description, items: s.recycling.items, image: `${BASE}assets/service-recycling.jpg`, link: `${BASE}#recycling-business`, reverse: true },
+    { title: systemDevelopment.title, englishTitle: commonText("systemEyebrow"), description: s.system.description, items: s.system.items, image: `${BASE}assets/service-system.jpg`, link: routeHref("systemDevelopment") },
+    { title: itDxSupportData.title, englishTitle: itDxSupportData.englishTitle, description: s.dx.description, items: itDxSupportData.services.map(service => service.title), image: `${BASE}assets/service-dx.jpg`, link: routeHref("itDxSupport"), reverse: true },
+    { title: company.serviceNames.international, englishTitle: commonText("globalEyebrow"), description: s.international.description, image: `${BASE}assets/service-global.jpg`, link: routeHref("internationalTrade") },
+    { title: recyclingBusinessData.title, englishTitle: commonText("recyclingEyebrow"), lead: s.recycling.lead, description: s.recycling.description, items: s.recycling.items, image: `${BASE}assets/service-recycling.jpg`, link: routeHref("recyclingBusiness"), reverse: true },
   ];
 }
-
-// 导航显示文字由公共字典管理；路由仍保留现有路径。
-export function getNavItems(): NavItem[] { return [
-  { name: commonText("home"), href: `${BASE}#hero` },
-  { name: getCompanyOverview().labels.services, href: `${BASE}#works` },
-  { name: commonText("company"), href: `${BASE}#company` },
-  { name: commonText("recruit"), href: `${BASE}#recruit` },
-  { name: commonText("contact"), href: `${BASE}#contact` },
-]; }
 
 export type ContactText = "info" | "subtitle" | "addressLabel" | "hoursLabel" | "formTitle" | "companyName" | "name" | "companyPlaceholder" | "namePlaceholder" | "emailPlaceholder" | "phonePlaceholder" | "message" | "messagePlaceholder" | "consent" | "submit" | "required" | "invalidEmail" | "invalidPhone" | "consentRequired" | "sending" | "success" | "failure" | "networkError";
 

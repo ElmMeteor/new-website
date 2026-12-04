@@ -1,3 +1,4 @@
+import { routeId, routeHref } from "../router/routes.ts";
 import { commonText } from "../data/common.ts";
 import { renderHeader } from "../components/header";
 import { renderFooter } from "../components/footer";
@@ -21,7 +22,7 @@ let cleanupRecruitmentHeaderMenu: (() => void) | null = null;
 
 function renderHeroSection(recruitmentPageData: RecruitmentPageData): string {
   return renderUnifiedHero({
-    id: "recruitment",
+    id: routeId("recruitment"),
     eyebrow: commonText("recruitEyebrow"),
     title: recruitmentPageData.title,
     lead: recruitmentPageData.noticeTitle,
@@ -67,7 +68,7 @@ function renderRecruitmentTable(recruitmentPageData: RecruitmentPageData): strin
             .join("")}
         </div>
         <div class="unified-page-cta fade-up opacity-0 translate-y-10">
-          <a href="${BASE}#contact" class="btn-primary">${escapeHtml(recruitmentPageData.inquiryLabel)}</a>
+          <a href="${routeHref("contact")}" class="btn-primary">${escapeHtml(recruitmentPageData.inquiryLabel)}</a>
         </div>
       </div>
     </section>

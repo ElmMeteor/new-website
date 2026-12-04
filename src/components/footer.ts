@@ -1,55 +1,12 @@
+import { getFooterColumns } from "../router/navigation.ts";
+import type { NavigationLink } from "../router/navigation.ts";
 import { commonText, interpolateText } from "../data/common.ts";
-import { systemDevelopment, internationalTradeData, itDxSupportData, recyclingBusinessData } from "../data";
 import { getCompanyOverview } from "../data/companyView.ts";
 import { escapeHtml } from "../utils/escapeHtml.ts";
 // src/components/footer.ts
 import { CONTENT_SHELL_CLASS } from "../utils/page.ts";
 
-type FooterLink = {
-  label: string;
-  href: string;
-};
-
-type FooterSection = {
-  title: string;
-  links: FooterLink[];
-};
-
-const BASE = import.meta.env.BASE_URL;
-
-// 显示时取值，避免在 JSON 初始化前读取数据。
-function getFooterColumns(): FooterSection[] { return [
-  {
-    title: commonText("serviceEyebrow"),
-    links: [
-      { label: systemDevelopment.title, href: `${BASE}#system-development` },
-      { label: internationalTradeData.title, href: `${BASE}#international-trade` },
-      { label: itDxSupportData.title, href: `${BASE}#it-dx-support` },
-      { label: recyclingBusinessData.title, href: `${BASE}#recycling-business` },
-    ],
-  },
-  {
-    title: getCompanyOverview().labels.eyebrow,
-    links: [
-      { label: commonText("message"), href: `${BASE}#message` },
-      { label: commonText("company"), href: `${BASE}#company` },
-    ],
-  },
-  {
-    title: commonText("recruitEyebrow"),
-    links: [{ label: commonText("recruit"), href: `${BASE}#recruitment` }],
-  },
-  {
-    title: commonText("contactEyebrow"),
-    links: [{ label: commonText("contact"), href: `${BASE}#contact` }],
-  },
-  {
-    title: commonText("informationEyebrow"),
-    links: [{ label: commonText("privacy"), href: `${BASE}#privacy-policy` }],
-  },
-]; }
-
-function renderFooterLinks(links: FooterLink[]): string {
+function renderFooterLinks(links: NavigationLink[]): string {
   return `<ul class="space-y-2">${links
     .map(
       (link) =>

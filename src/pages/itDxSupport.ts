@@ -1,3 +1,4 @@
+import { routeId, routeHref } from "../router/routes.ts";
 import { commonText } from "../data/common.ts";
 import { getLocalizedContent } from "../data/content.ts";
 import { escapeHtml } from "../utils/escapeHtml.ts";
@@ -24,7 +25,7 @@ let cleanupItDxHeaderMenu: (() => void) | null = null;
 
 function renderHeroSection(): string {
   return renderUnifiedHero({
-    id: "it-dx-support",
+    id: routeId("itDxSupport"),
     eyebrow: itDxSupportData.englishTitle,
     title: itDxSupportData.title,
     lead: itDxSupportData.lead,
@@ -64,7 +65,7 @@ function renderClosingSection(): string {
           <p class="dx-eyebrow">${escapeHtml(commonText("consultation"))}</p>
           <h2>${escapeHtml(presentation().closingHeading)}</h2>
           <p>${escapeHtml(itDxSupportData.closing)}</p>
-          <a href="${BASE}#contact" class="btn-primary">${escapeHtml(commonText("contact"))}</a>
+          <a href="${routeHref("contact")}" class="btn-primary">${escapeHtml(commonText("contact"))}</a>
         </div>
       </div>
     </section>

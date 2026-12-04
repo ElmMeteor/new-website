@@ -1,3 +1,4 @@
+import { routeId } from "../router/routes.ts";
 import { commonText } from "../data/common.ts";
 import { getLocalizedContent } from "../data/content.ts";
 import { escapeHtml } from "../utils/escapeHtml.ts";
@@ -24,7 +25,7 @@ let cleanupInternationalHeaderMenu: (() => void) | null = null;
 
 function renderHeroSection(): string {
   return renderUnifiedHero({
-    id: "international-trade",
+    id: routeId("internationalTrade"),
     eyebrow: commonText("globalEyebrow"),
     title: internationalTradeData.title,
     lead: internationalTradeData.lead,
