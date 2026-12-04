@@ -17,26 +17,6 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: node --experimental-strip-types --test tests/*.test.mjs
-      # 临时生成兼容修复建议：仅更新锁文件，不执行安装脚本、不强制升级、不自动推送。
-      - name: Prepare compatible dependency security patch
-        run: |
-          cp package-lock.json /tmp/koki-original-lock.json
-          cp package.json /tmp/koki-original-package.json
-          npm audit fix --package-lock-only --ignore-scripts --no-fund || true
-          cmp package.json /tmp/koki-original-package.json
-          node --input-type=module -e '
-            import fs from "node:fs";
-            const old = JSON.parse(fs.readFileSync("/tmp/koki-original-lock.json"));
-            const next = JSON.parse(fs.readFileSync("package-lock.json"));
-            const patch = {};
-            for (const k of new Set([...Object.keys(old.packages), ...Object.keys(next.packages)])) {
-              if (JSON.stringify(old.packages[k]) !== JSON.stringify(next.packages[k])) patch[k] = next.packages[k] ?? null;
-            }
-            console.log("KOKI_LOCK_PATCH_BEGIN");
-            console.log(JSON.stringify(patch));
-            console.log("KOKI_LOCK_PATCH_END");
-          '
-          npm audit --json || true
       # 输出完整审计结果；已知漏洞不会掩盖构建与测试结果，仍须单独评估。
       - name: Report dependency security advisories
         run: |

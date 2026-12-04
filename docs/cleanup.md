@@ -7,3 +7,15 @@
 - 地图 iframe 增加三语无障碍标题。保留公司 Repository、接口、原始数据字段及部署功能等明确扩展用途。
 - 测试确认剩余图片均被引用、源码没有引用已删除的旧选择器；浏览器测试模拟 JSON 加载失败和重试。
 - CI 单独输出 npm audit 全部依赖及生产依赖结果；不使用 --force 自动升级。全部当前依赖均为构建/部署开发依赖，仍需检查供应链与开发环境风险。
+
+## 依赖修复
+
+通过 npm audit fix --package-lock-only --ignore-scripts 生成兼容范围内的锁文件更新，并检查 package.json 保持不变。临时生成步骤不保留；随后使用 npm ci、编译、单元测试和浏览器测试验证提交后的锁文件。npm audit 只反映检查时已知漏洞，不是绝对安全保证。
+
+- baseline-browser-mapping：2.10.13 → 2.11.42
+- browserslist：4.28.2 → 4.29.6
+- nanoid：3.3.11 → 3.3.20
+- postcss：8.5.8 → 8.5.34
+- postcss-selector-parser：6.1.2 → 6.1.6
+- source-map-js：1.2.1 → 1.3.0
+- vite：8.0.3 → 8.4.1
