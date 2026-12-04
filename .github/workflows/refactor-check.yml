@@ -20,7 +20,8 @@ jobs:
 
   # 浏览器测试使用临时测试依赖，不修改项目的 package.json 或锁文件。
   language-browser:
-    runs-on: ubuntu-latest
+    # 固定与 Playwright 1.51.1 兼容的 Ubuntu 版本，避免 latest 升级导致浏览器依赖安装失败。
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
