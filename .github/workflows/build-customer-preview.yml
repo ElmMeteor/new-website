@@ -1,0 +1,37 @@
+name: Build customer preview
+on:
+  push:
+    branches: [release/customer-preview-20261204]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Verify customer changes in build
+        run: |
+          test -f dist/index.html
+          for name in hero-ai-technology.jpg recruit-office-building.jpg service-system-analytics.jpg service-dx-partnership.jpg; do
+            cmp "public/assets/$name" "dist/assets/$name"
+            grep -Fq "$name" dist/assets/*.js
+          done
+          grep -Fq 'ソフトウェア開発（TypeScript、Java、JavaScript、C#/.NET、Python、C++ 等）' dist/assets/*.js
+      - name: Prepare publishing commit
+        run: |
+          git fetch origin gh-pages
+          git worktree add --detach /tmp/customer-preview-dist origin/gh-pages
+          git -C /tmp/customer-preview-dist rm -rf .
+          cp -a dist/. /tmp/customer-preview-dist/
+          touch /tmp/customer-preview-dist/.nojekyll
+          git -C /tmp/customer-preview-dist config user.name "github-actions[bot]"
+          git -C /tmp/customer-preview-dist config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C /tmp/customer-preview-dist add -A
+          git -C /tmp/customer-preview-dist commit -m "Publish customer preview 65e15dd"
+          git -C /tmp/customer-preview-dist push origin HEAD:refs/heads/release/customer-preview-dist-20261204
