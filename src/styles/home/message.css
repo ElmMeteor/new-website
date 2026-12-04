@@ -1,3 +1,5 @@
+/* 社长致辞区域。深色背景、信纸式正文、装饰文字、金色线条和签名；data 属性提供背景标题及公司英文名。 */
+
 .koki-message {
   position: relative;
   overflow: hidden;
@@ -5,6 +7,7 @@
   color: #fff;
 }
 
+/* 背景装饰文字来自模板的 data-eyebrow，不重复保存翻译。 */
 .koki-message::before {
   content: attr(data-eyebrow);
   position: absolute;
@@ -18,6 +21,7 @@
   pointer-events: none;
 }
 
+/* 致辞标题与信纸正文的桌面排列。 */
 .koki-message-inner {
   position: relative;
   display: grid;
@@ -54,6 +58,7 @@
   background: var(--color-primary);
 }
 
+/* 信纸正文容器及排版。 */
 .koki-message-copy {
   position: relative;
   max-width: 720px;
@@ -73,6 +78,7 @@
   line-height: 2.15;
 }
 
+/* 英文公司名由 data-company-name 提供。 */
 .koki-message-copy::before {
   content: attr(data-company-name);
   position: absolute;
@@ -110,6 +116,7 @@
   transform: translateX(0);
 }
 
+/* 信纸淡入之前的位移及旋转。 */
 .koki-message-letter.opacity-0 {
   transform: translateX(56px) rotate(0.35deg);
 }
@@ -124,6 +131,7 @@
   font-weight: 600;
 }
 
+/* 代表人签名保持右对齐与原有间距。 */
 .koki-message-signature {
   margin-top: 2.5rem !important;
   color: #28251f;

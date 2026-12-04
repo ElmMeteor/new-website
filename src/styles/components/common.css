@@ -1,3 +1,5 @@
+/* 全站通用淡入动画、滚动条和按钮。保留原有过渡时长、金色主题及桌面悬停效果；状态类由滚动处理程序切换。 */
+
 /* --- フェードアップアニメーション --- */
 .hero-bg,
 .hero-text,
@@ -9,12 +11,14 @@
   will-change: transform, opacity;
 }
 
+/* 淡入前不可见，与位移状态配合使用。 */
 .opacity-0 {
   opacity: 0;
 }
 .opacity-100 {
   opacity: 1;
 }
+/* 初始向下偏移，进入视口后归零。 */
 .translate-y-10 {
   transform: translateY(2.5rem);
 }
@@ -43,6 +47,7 @@
 }
 
 /* --- ボタン --- */
+/* 主操作按钮，使用品牌金色及统一间距。 */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -61,6 +66,7 @@
   background-color: #9e7a22;
 }
 
+/* 次要操作按钮，保留描边和悬停填充。 */
 .btn-outline {
   display: inline-flex;
   align-items: center;
@@ -80,6 +86,7 @@
   color: #ffffff;
 }
 
+/* 仅支持精确指针及悬停的设备启用卡片悬停动画。 */
 @media (hover: hover) and (pointer: fine) {
   .work-item:hover {
     transform: translateY(-4px);

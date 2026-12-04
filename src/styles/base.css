@@ -1,7 +1,10 @@
+/* 全站基础样式与 Tailwind 入口。主题变量提供统一的品牌颜色，body 统一字体和行距；首页锚点滚动留出固定导航高度。 */
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* 颜色令牌供各区域引用，集中调整品牌色。 */
 :root {
   --color-primary: #b8922a;
   --color-primary-dark: #9e7a22;
@@ -10,10 +13,12 @@
   --color-soft: #f5f4f0;
 }
 
+/* 默认启用平滑滚动，移动端及减少动画模式在响应式规则覆盖。 */
 html {
   scroll-behavior: smooth;
 }
 
+/* 全站字体及基础颜色；限制横向溢出。 */
 body {
   background-color: #ffffff;
   color: #333333;
@@ -44,6 +49,7 @@ body {
 }
 
 /* --- セクション見出し (LINK モダンクォートスタイル) --- */
+/* 通用居中区域标题，保留原有金色短线。 */
 .section-heading {
   font-size: 1.75rem;
   font-weight: 700;

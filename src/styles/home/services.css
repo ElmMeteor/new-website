@@ -1,8 +1,11 @@
+/* 首页业务区域。统一业务卡片网格、图片和文字布局；第三张卡片保持原有深色差异设计。 */
+
 .koki-services {
   position: relative;
   background: var(--color-soft);
 }
 
+/* 业务区域标题及简介排列。 */
 .koki-section-intro {
   max-width: 720px;
   margin: 0 auto 3.5rem;
@@ -22,6 +25,7 @@
   font-size: 0.95rem;
 }
 
+/* 桌面业务卡片网格，响应式覆盖控制列数。 */
 .koki-service-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -34,6 +38,7 @@
   grid-column: 1 / -1;
 }
 
+/* 单张卡片的图片、正文双列布局。 */
 .koki-service-card {
   display: grid;
   grid-template-columns: 44% 56%;
@@ -45,6 +50,7 @@
 }
 
 .koki-service-card:nth-child(2),
+/* 第三项国际业务采用原有深色卡片设计。 */
 .koki-service-card:nth-child(3) {
   background: #282828;
   color: #fff;
@@ -60,6 +66,7 @@
   overflow: hidden;
 }
 
+/* 图片裁切和悬停缩放。 */
 .koki-service-image img {
   width: 100%;
   height: 100%;
@@ -71,6 +78,7 @@
   transform: scale(1.045);
 }
 
+/* 业务名称、描述及项目列表的排版。 */
 .koki-service-copy {
   display: flex;
   flex-direction: column;

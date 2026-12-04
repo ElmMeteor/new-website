@@ -1,4 +1,7 @@
+/* 基础响应式覆盖。768、640、480px 分别缩减导航、图片与标题尺寸；减少动画设置覆盖过渡效果。 */
+
 /* --- レスポンシブ --- */
+/* 移动端调整导航高度、图片延伸和过渡时长。 */
 @media (max-width: 768px) {
   html {
     scroll-behavior: auto;
@@ -75,6 +78,7 @@
   }
 }
 
+/* 较窄屏幕继续收紧图片尺寸、菜单及标题。 */
 @media (max-width: 640px) {
   .mobile-nav-panel {
     padding: 0 1rem 0.75rem;
@@ -100,6 +104,7 @@
   }
 }
 
+/* 小屏进一步减小品牌和背景图尺寸。 */
 @media (max-width: 480px) {
   .hero-section {
     --hero-bleed: 6.75rem;
@@ -117,6 +122,7 @@
   }
 }
 
+/* 尊重用户系统设置，禁用非必要动画。 */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

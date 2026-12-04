@@ -1,3 +1,6 @@
+/* 首页首屏基础定位。通过 CSS 变量控制背景图片延伸距离与可见高度；后续 hero.css 和响应式规则覆盖现有版式。 */
+
+/* 建立独立层叠上下文及首屏尺寸变量。 */
 .hero-section {
   min-height: auto;
   isolation: isolate;
@@ -10,6 +13,7 @@
   position: relative;
 }
 
+/* 利用变量计算图片宽度、偏移和高度。 */
 .hero-media {
   position: relative;
   width: calc(100% + (var(--hero-inline-bleed) * 2));
@@ -18,6 +22,7 @@
   height: var(--hero-media-height);
 }
 
+/* 图片向上延伸，为滚动视差预留空间。 */
 .hero-bg {
   top: calc(var(--hero-bleed) * -1);
   height: calc(100% + var(--hero-bleed));

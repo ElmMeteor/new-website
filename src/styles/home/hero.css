@@ -1,7 +1,11 @@
+/* 首页首屏的最终设计：双列布局、斜切分隔、品牌图案、金色强调及流动背景关键帧；移动端覆盖见 home/responsive.css。 */
+
+/* 为固定导航预留顶部空间。 */
 .koki-hero {
   padding-top: 92px;
 }
 
+/* 桌面端文字与图片双列比例和首屏最小高度。 */
 .koki-hero-grid {
   display: grid;
   grid-template-columns: minmax(340px, 38%) minmax(0, 62%);
@@ -17,6 +21,7 @@
   background: #fff;
 }
 
+/* 使用倾斜伪元素形成白色斜切边缘。 */
 .koki-hero-copy::after {
   content: "";
   position: absolute;
@@ -46,6 +51,7 @@
   display: none;
 }
 
+/* 移动端三条金色曲线使用独立关键帧，形成缓慢流动。 */
 @keyframes koki-mobile-gold-drift-a {
   from {
     transform: translate3d(0, 0, 0) rotate(-16deg);
@@ -73,6 +79,7 @@
   }
 }
 
+/* 多个首页区域共享的英文小标题样式。 */
 .koki-eyebrow {
   color: var(--color-primary);
   font-size: 0.72rem;
@@ -90,6 +97,7 @@
   filter: none;
 }
 
+/* 首屏每行标题保持原有不换行行为。 */
 .koki-hero-title > span {
   display: block;
   color: var(--color-ink);
@@ -104,6 +112,7 @@
   color: var(--color-primary);
 }
 
+/* 标题下方品牌金色分隔线。 */
 .koki-accent-line {
   width: 72px;
   height: 3px;
@@ -125,6 +134,7 @@
   background: #ece9e1;
 }
 
+/* 图片填充媒体区域并留出缩放空间。 */
 .koki-hero-media .hero-bg {
   position: absolute;
   inset: 0;

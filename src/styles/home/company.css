@@ -1,7 +1,10 @@
+/* 公司概要区域。公司名称按行展示，定义列表分成标签与值两列；长地址允许换行，900px 以下改为单列布局。 */
+
 .koki-company {
   background: #f5f4f0;
 }
 
+/* 桌面公司名称和详细资料双列。 */
 .koki-company-grid {
   display: grid;
   grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.2fr);
@@ -15,6 +18,7 @@
   letter-spacing: 0.12em;
 }
 
+/* 每个名称行独立显示。 */
 .koki-company-name span {
   display: block;
 }
@@ -24,6 +28,7 @@
   overflow-wrap: anywhere;
 }
 
+/* 每行公司资料的标签、正文与分隔线。 */
 .koki-company-list > div {
   display: grid;
   grid-template-columns: 130px 1fr;
@@ -38,12 +43,14 @@
   font-weight: 600;
 }
 
+/* 保留地址换行并允许长文字断行。 */
 .koki-company-list dd {
   color: #555;
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
 
+/* 窄屏公司名称和资料上下排列。 */
 @media (max-width: 900px) {
   .koki-company-grid {
     grid-template-columns: 1fr;

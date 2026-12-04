@@ -1,4 +1,7 @@
+/* 首页导航的后置覆盖规则。与公共导航样式共同保持初始及滚动后的高度、品牌大小和背景。 */
+
 /* --- 2026 corporate redesign: LINK-inspired composition using KOKI assets --- */
+/* 首页采用原有浅色导航背景。 */
 #header.is-home {
   background-color: rgba(255, 255, 255, 0.94);
 }
@@ -7,6 +10,7 @@
   height: 92px;
 }
 
+/* 滚动后缩减导航内部高度。 */
 #header.is-home.scrolled .header-inner {
   height: 72px;
 }

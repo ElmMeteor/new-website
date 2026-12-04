@@ -1,3 +1,6 @@
+/* 首页招聘导览样式。左侧文字与招聘标签，右侧桌面配图；移动端图像及排版由响应式规则控制。 */
+
+/* 招聘导览的双列深色布局。 */
 .koki-recruit {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -5,6 +8,7 @@
   background: #222;
 }
 
+/* 招聘文字垂直居中。 */
 .koki-recruit-copy {
   display: flex;
   flex-direction: column;
@@ -13,6 +17,7 @@
   padding: clamp(3rem, 7vw, 7rem);
 }
 
+/* 招聘主标题大小及白色文字。 */
 .koki-recruit h2 {
   color: #fff;
   font-size: clamp(1.65rem, 2.2vw, 2.35rem);
@@ -34,6 +39,7 @@
   margin: 1.75rem 0 2rem;
 }
 
+/* 岗位与人才类别标签样式。 */
 .koki-recruit-tags span {
   padding: 0.35rem 0.75rem;
   border: 1px solid #666;
@@ -41,6 +47,7 @@
   font-size: 0.72rem;
 }
 
+/* 桌面招聘图片裁切及最小高度。 */
 .koki-recruit-image {
   min-height: 560px;
   overflow: hidden;

@@ -1,7 +1,10 @@
+/* 企业理念区域及跨区域共用排版。保留理念配图、关键词、引用框，以及公司、致辞、招聘共同使用的标题规则。 */
+
 .koki-vision {
   background: #fff;
 }
 
+/* 桌面理念图文双列布局。 */
 .koki-vision-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
@@ -9,6 +12,7 @@
   align-items: center;
 }
 
+/* 配图容器高度及裁切。 */
 .koki-vision-image {
   min-height: 620px;
   overflow: hidden;
@@ -33,6 +37,7 @@
   letter-spacing: 0.05em;
 }
 
+/* 理念关键词横向排列，分隔符使用金色。 */
 .koki-vision-keywords {
   display: flex;
   align-items: center;
@@ -48,6 +53,7 @@
   font-style: normal;
 }
 
+/* 论语引用采用浅色底及金色左边框。 */
 .koki-vision-copy blockquote {
   margin: 0 0 1.8rem;
   padding: 1.3rem 1.5rem;
