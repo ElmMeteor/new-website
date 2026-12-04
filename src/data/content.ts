@@ -1,8 +1,7 @@
-import { publicUrl, siteConfig } from "../config/site.ts";
+import { publicUrl } from "../config/site.ts";
+import { getCurrentLanguage } from "../i18n/language.ts";
 import type { Language } from "../types/company.ts";
 
-// 第二阶段先统一数据源，实际语言切换按钮在后续阶段实现。
-const defaultLanguage: Language = siteConfig.defaultLanguage;
 // 注册启动时必须加载的各业务文件；公司资料通过独立 Repository 读取。
 const files = ["system", "internationalTrade", "itDxSupport", "recyclingBusiness", "common", "home", "contact", "recruitment", "privacyPolicy"] as const;
 // 将文件名限制为已注册的字面量，防止调用时传入不存在的文件。
@@ -67,7 +66,7 @@ export function selectLanguage(value: unknown, language: Language): unknown {
 }
 
 /** 读取内存中的业务内容，不发起新的 HTTP 请求。 */
-export function getLocalizedContent<T>(file: ContentFile, language: Language = defaultLanguage): T {
+export function getLocalizedContent<T>(file: ContentFile, language: Language = getCurrentLanguage()): T {
   // 禁止在初始化完成前取数据；泛型 T 描述调用方预期的页面数据形状。
   if (!content.has(file)) throw new Error("Content not initialized: " + file);
   return selectLanguage(content.get(file), language) as T;

@@ -1,13 +1,13 @@
-import { siteConfig } from "../config/site.ts";
+import { getCurrentLanguage } from "../i18n/language.ts";
 import { getLocalizedContent } from "./content.ts";
 import type { Language } from "../types/company.ts";
 
 // 公共文本的可用键，确保页面只能引用约定的标签。
-export type CommonText = "home" | "company" | "recruit" | "contact" | "privacy" | "message" | "menuOpen" | "mobileNav" | "serviceEyebrow" | "recruitEyebrow" | "contactEyebrow" | "informationEyebrow" | "ourService" | "consultation" | "copyright" | "phone" | "address" | "email" | "telephoneLabel" | "systemEyebrow" | "globalEyebrow" | "recyclingEyebrow";
+export type CommonText = "home" | "company" | "recruit" | "contact" | "privacy" | "message" | "menuOpen" | "mobileNav" | "serviceEyebrow" | "recruitEyebrow" | "contactEyebrow" | "informationEyebrow" | "ourService" | "consultation" | "copyright" | "phone" | "address" | "email" | "telephoneLabel" | "systemEyebrow" | "globalEyebrow" | "recyclingEyebrow" | "languageLabel" | "languageBusy" | "languageFailure";
 
 // 公共导航、按钮及标签只在 common.json 中定义一次。
-export function commonText(key: CommonText, language: Language = siteConfig.defaultLanguage): string {
-  // 在缓存中选择目标语言；暂时默认日语，语言切换阶段会统一管理。
+export function commonText(key: CommonText, language: Language = getCurrentLanguage()): string {
+  // 未显式指定语言时使用全站当前语言，切换后无需重新请求 JSON。
   return getLocalizedContent<Record<CommonText, string>>("common", language)[key];
 }
 

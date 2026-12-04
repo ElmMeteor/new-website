@@ -1,3 +1,4 @@
+import { renderLanguageSelector } from "./languageSelector.ts";
 import { getHeaderLinks, getNavigationLink } from "../router/navigation.ts";
 import { commonText } from "../data/common.ts";
 import { getCompanyOverview } from "../data/companyView.ts";
@@ -62,6 +63,7 @@ export function renderHeader(isHomePage = false): string {
       ${desktopItems}
       <a href="${contactLink.href}" class="btn-primary header-contact-btn text-xs px-5 py-2"${isHomePage ? ` data-home-anchor="${contactLink.id}"` : ""}>${escapeHtml(contactLink.label)}</a>
     </nav>
+    ${renderLanguageSelector()}
   </div>
   <nav id="mobileNav" class="mobile-nav lg:hidden" aria-label="${escapeHtml(commonText("mobileNav"))}">
     <div class="mobile-nav-panel">

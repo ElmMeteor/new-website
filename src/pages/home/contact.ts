@@ -5,7 +5,7 @@ import { CONTENT_SHELL_CLASS, renderSectionHeading } from "../../utils/page.ts";
 import { HOME_SECTION_CLASS } from "./shared.ts";
 import { contact, contactText } from "../../data/contact.ts";
 import { contactFields, contactFormIds, contactProviderFields } from "../../config/contact.ts";
-import { siteConfig } from "../../config/site.ts";
+import { getCurrentLanguage } from "../../i18n/language.ts";
 import { commonText } from "../../data/common.ts";
 
 /** 生成联系资料、地图与表单 HTML；不负责发送请求。 */
@@ -50,7 +50,7 @@ export function renderContactSection(): string {
               ${escapeHtml(contactText("formTitle"))}
             </h3>
             <form id="${contactFormIds.form}" class="space-y-6 md:space-y-4">
-              <input type="hidden" name="${contactProviderFields.language}" value="${siteConfig.defaultLanguage}">
+              <input type="hidden" name="${contactProviderFields.language}" value="${getCurrentLanguage()}">
               <input type="hidden" name="${contactProviderFields.subject}" value="${escapeHtml(commonText("contact"))}">
 
               <div>

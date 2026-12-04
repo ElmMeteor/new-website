@@ -108,5 +108,20 @@
     "ja": "RECYCLING BUSINESS",
     "zh": "RECYCLING BUSINESS",
     "en": "RECYCLING BUSINESS"
+  },
+  "languageLabel": {
+    "ja": "表示言語",
+    "zh": "显示语言",
+    "en": "Language"
+  },
+  "languageBusy": {
+    "ja": "送信が完了してから言語を変更してください。",
+    "zh": "请等待表单发送完成后再切换语言。",
+    "en": "Please wait until the form finishes sending before changing language."
+  },
+  "languageFailure": {
+    "ja": "言語を変更できませんでした。",
+    "zh": "无法切换语言。",
+    "en": "Unable to change the language."
   }
 }

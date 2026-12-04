@@ -66,10 +66,11 @@ export function bindContactForm(
 
   function setPending(value: boolean): void {
     pending = value;
+    // 路由器使用 aria-busy 判断是否允许切换语言，即使按钮缺失也保持状态准确。
+    form.setAttribute("aria-busy", String(value));
     if (!button) return;
     button.disabled = value || originallyDisabled;
     button.textContent = value ? text("sending") : originalText;
-    form.setAttribute("aria-busy", String(value));
   }
 
   async function submit(event: Event): Promise<void> {

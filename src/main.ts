@@ -1,3 +1,4 @@
+import { initializeLanguage, getDocumentLanguage } from "./i18n/language.ts";
 import { siteConfig } from "./config/site.ts";
 import bootstrapText from "./data/bootstrap.json";
 import "./style.css";
@@ -13,7 +14,9 @@ const app = document.querySelector<HTMLDivElement>("#app")!;
 /** 加载并验证全部资料，然后启动页面渲染；任何初始化错误均在此统一提示。 */
 async function start(): Promise<void> {
   // 加载失败时也需要显示提示，因此启动文案随程序打包，不依赖远程 JSON。
-  app.textContent = bootstrapText.loading[siteConfig.defaultLanguage];
+  const language = initializeLanguage();
+  document.documentElement.lang = getDocumentLanguage(language);
+  app.textContent = bootstrapText.loading[language];
   try {
     // 公司资料与业务文案并行读取；两者均成功后才能生成页面。
     await Promise.all([
@@ -30,10 +33,10 @@ async function start(): Promise<void> {
     const message = document.createElement("p");
     // 提供无障碍错误提示，使用 textContent 避免 HTML 注入。
     message.setAttribute("role", "alert");
-    message.textContent = bootstrapText.failure[siteConfig.defaultLanguage];
+    message.textContent = bootstrapText.failure[language];
     const retry = document.createElement("button");
     retry.type = "button";
-    retry.textContent = bootstrapText.retry[siteConfig.defaultLanguage];
+    retry.textContent = bootstrapText.retry[language];
     // 重新加载整个页面，重新执行完整初始化。
     retry.addEventListener("click", () => window.location.reload());
     app.replaceChildren(message, retry);

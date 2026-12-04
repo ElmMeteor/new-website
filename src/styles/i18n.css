@@ -1,0 +1,91 @@
+/* 语言选择器独立于 Logo，可在首页品牌隐藏期间继续操作。沿用现有黑、金、白主题。 */
+.site-language-control {
+  position: relative;
+  flex: 0 0 auto;
+  margin-inline-start: 0.75rem;
+}
+.site-language-select {
+  max-width: 8rem;
+  min-height: 36px;
+  padding: 0.35rem 0.4rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  color: #374151;
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.site-language-select:focus-visible {
+  outline: 2px solid #b8922a;
+  outline-offset: 2px;
+}
+.site-language-notice {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  width: min(16rem, 80vw);
+  padding: 0.65rem;
+  background: #fff;
+  border: 1px solid #b8922a;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: #374151;
+}
+.site-language-notice[hidden] { display: none; }
+
+/* 中文/英文优先选择对应字形字体；日语保留原样。 */
+html[lang="zh-CN"] body {
+  font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+html[lang="en"] body {
+  font-family: Arial, "Helvetica Neue", sans-serif;
+}
+
+/* 英文词组通常更长：允许自然换行而不是裁切；日语原单行规则保持不变。 */
+html[lang="en"] .koki-hero-title > span,
+html[lang="en"] .koki-message h2 > span,
+html[lang="en"] .koki-recruit h2 > span,
+html[lang="en"] .dx-hero .subpage-title {
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+html[lang="en"] .koki-hero-title {
+  letter-spacing: 0.015em;
+  font-size: clamp(1.8rem, 3vw, 3.4rem);
+}
+html[lang="en"] .dx-hero .subpage-title {
+  font-size: clamp(1.8rem, 3.2vw, 3.6rem);
+}
+html[lang="en"] .koki-company-name {
+  font-size: clamp(1.6rem, 2.8vw, 3rem);
+  overflow-wrap: anywhere;
+}
+html[lang="zh-CN"] .koki-hero-title > span,
+html[lang="zh-CN"] .koki-message h2 > span,
+html[lang="zh-CN"] .koki-recruit h2 > span,
+html[lang="zh-CN"] .dx-hero .subpage-title {
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+/* 中等桌面宽度为新增选择器与较长英文导航留出空间，不修改现有菜单切换断点。 */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  html[lang="en"] #header .header-inner { padding-inline: 1.25rem; }
+  html[lang="en"] #header .header-inner > nav { gap: 0.65rem; }
+  html[lang="en"] #header .header-nav-link { font-size: 0.75rem; }
+  html[lang="en"] #header .header-logo-text { font-size: 0.75rem; letter-spacing: 0.025em; }
+}
+@media (max-width: 767px) {
+  /* 保留手机端汉堡菜单及品牌，不让新增控件挤出屏幕。 */
+  #header .header-logo { min-width: 0; flex-shrink: 1; }
+  #header .header-logo-text { overflow-wrap: anywhere; }
+  #header .header-menu-btn { flex-shrink: 0; }
+  .site-language-control { margin-inline-start: 0.5rem; }
+  .site-language-select { max-width: 6rem; font-size: 0.72rem; }
+  html[lang="en"] .koki-hero-title { font-size: clamp(1.65rem, 7vw, 2.7rem); }
+  html[lang="en"] .dx-hero .subpage-title { font-size: clamp(1.55rem, 6.8vw, 2.25rem); }
+}

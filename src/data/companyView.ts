@@ -1,4 +1,4 @@
-import { siteConfig } from "../config/site.ts";
+import { getCurrentLanguage } from "../i18n/language.ts";
 import { getCompanyData } from "./company.ts";
 import type { CompanyData, Language } from "../types/company.ts";
 
@@ -38,10 +38,10 @@ export function formatEstablished(data: CompanyData["established"], language: La
 
 /**
  * 将原始公司数据转换为页面所需的显示数据（ViewModel）。
- * 默认显示日语；后续语言切换功能可传入 zh 或 en。
+ * 未显式指定语言时使用全站当前语言，也允许指定语言用于预览或测试。
  * 不修改原始数据，不执行网络请求，也不直接操作 DOM。
  */
-export function getCompanyOverview(language: Language = siteConfig.defaultLanguage) {
+export function getCompanyOverview(language: Language = getCurrentLanguage()) {
   // 获取启动时已经加载的公司原始数据。
   const c = getCompanyData();
 
