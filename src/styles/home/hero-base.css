@@ -1,0 +1,33 @@
+.hero-section {
+  min-height: auto;
+  isolation: isolate;
+  --hero-bleed: 11rem;
+  --hero-media-height: clamp(330px, 38vw, 500px);
+  --hero-inline-bleed: 0rem;
+}
+
+.hero-stage {
+  position: relative;
+}
+
+.hero-media {
+  position: relative;
+  width: calc(100% + (var(--hero-inline-bleed) * 2));
+  margin-left: calc(var(--hero-inline-bleed) * -1);
+  margin-right: calc(var(--hero-inline-bleed) * -1);
+  height: var(--hero-media-height);
+}
+
+.hero-bg {
+  top: calc(var(--hero-bleed) * -1);
+  height: calc(100% + var(--hero-bleed));
+}
+
+.hero-copy {
+  max-width: none;
+}
+
+.hero-copy-panel {
+  max-width: 34rem;
+}
+

@@ -1,0 +1,54 @@
+.koki-recruit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 560px;
+  background: #222;
+}
+
+.koki-recruit-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(3rem, 7vw, 7rem);
+}
+
+.koki-recruit h2 {
+  color: #fff;
+  font-size: clamp(1.65rem, 2.2vw, 2.35rem);
+  line-height: 1.5;
+  letter-spacing: 0.035em;
+}
+
+.koki-recruit-copy > p:not(.koki-eyebrow) {
+  color: #ccc;
+  font-size: 0.9rem;
+  line-height: 1.9;
+}
+
+.koki-recruit-tags,
+.koki-recruitment-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 1.75rem 0 2rem;
+}
+
+.koki-recruit-tags span {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid #666;
+  color: #ddd;
+  font-size: 0.72rem;
+}
+
+.koki-recruit-image {
+  min-height: 560px;
+  overflow: hidden;
+}
+
+.koki-recruit-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+

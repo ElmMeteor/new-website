@@ -1,0 +1,37 @@
+.koki-recruitment-intro,
+.koki-entry-panel {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 4rem);
+  border: 1px solid #ddd;
+  background: #fff;
+}
+
+.koki-recruitment-categories {
+  justify-content: center;
+}
+
+.koki-recruitment-categories span {
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--color-primary);
+  color: #333;
+  font-size: 0.8rem;
+}
+
+.koki-entry-panel {
+  text-align: center;
+}
+
+.koki-entry-panel h3 {
+  margin-bottom: 1rem;
+  color: #222;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.koki-entry-panel p {
+  color: #666;
+  font-size: 0.88rem;
+  line-height: 1.9;
+}
+

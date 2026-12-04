@@ -1,0 +1,288 @@
+@media (max-width: 1050px) {
+  .koki-service-card {
+    grid-template-columns: 1fr;
+  }
+
+  .koki-service-image {
+    height: 220px;
+  }
+
+  .koki-message-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .koki-message-copy {
+    max-width: none;
+    margin: 0;
+  }
+
+  .koki-message-letter.opacity-0 {
+    transform: translateY(44px) rotate(0.25deg);
+  }
+
+  .koki-message-letter.opacity-100 {
+    transform: translateY(0) rotate(0);
+  }
+
+  .koki-recruit {
+    grid-template-columns: 1fr;
+  }
+
+  .koki-recruit-image {
+    min-height: 360px;
+    height: 52vw;
+    max-height: 560px;
+  }
+
+}
+
+@media (max-width: 768px) {
+  #header.is-home .header-inner {
+    height: 78px;
+  }
+
+  #header.is-home.scrolled .header-inner {
+    height: 64px;
+  }
+
+  #header.is-home .header-logo-img {
+    height: 38px;
+  }
+
+  #header.is-home .header-logo-text {
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+  }
+
+  .koki-hero {
+    padding-top: 78px;
+    isolation: isolate;
+    background: #fff;
+  }
+
+  .koki-hero-grid {
+    position: relative;
+    z-index: 1;
+    display: block;
+    min-height: 0;
+  }
+
+  .koki-hero-media {
+    display: none;
+  }
+
+  .koki-hero-copy {
+    min-height: max(650px, calc(100svh - 78px));
+    padding: 5.25rem 1.5rem 3.75rem;
+    background: transparent;
+  }
+
+  .koki-hero-copy .hero-copy-panel {
+    width: 100%;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .koki-hero-copy::after {
+    display: none;
+  }
+
+  .koki-hero-logo {
+    display: none;
+  }
+
+  .koki-mobile-wordmark {
+    display: inline-grid;
+    gap: 0.15rem;
+    margin-bottom: clamp(4.5rem, 20vw, 6.25rem);
+    color: var(--color-primary);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.22em;
+  }
+
+  .koki-mobile-wordmark > span {
+    font-size: 1.05rem;
+  }
+
+  .koki-mobile-wordmark > small {
+    font-size: 0.52rem;
+    letter-spacing: 0.28em;
+  }
+
+  .koki-mobile-gold-flow {
+    position: absolute;
+    z-index: 0;
+    inset: 78px 0 0;
+    display: block;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .koki-mobile-gold-curve {
+    position: absolute;
+    display: block;
+    border-style: solid;
+    border-color: rgba(184, 146, 42, 0.26);
+    border-radius: 50%;
+    will-change: transform;
+  }
+
+  .koki-mobile-gold-curve-a {
+    top: -8rem;
+    right: -15rem;
+    width: 35rem;
+    height: 20.5rem;
+    border-width: 7px;
+    animation: koki-mobile-gold-drift-a 16s ease-in-out infinite alternate;
+  }
+
+  .koki-mobile-gold-curve-b {
+    top: 4rem;
+    right: -17.5rem;
+    width: 37.5rem;
+    height: 22rem;
+    border-width: 2px;
+    border-color: rgba(184, 146, 42, 0.16);
+    animation: koki-mobile-gold-drift-b 20s ease-in-out infinite alternate;
+  }
+
+  .koki-mobile-gold-curve-c {
+    bottom: -7.5rem;
+    left: -22.5rem;
+    width: 38rem;
+    height: 22.5rem;
+    border-width: 5px;
+    border-color: rgba(184, 146, 42, 0.21);
+    animation: koki-mobile-gold-drift-c 18s ease-in-out infinite alternate;
+  }
+
+  .koki-hero-title {
+    font-size: clamp(1.85rem, 8.5vw, 3rem);
+    line-height: 1.48;
+    letter-spacing: 0.035em;
+  }
+
+  .koki-service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .koki-service-card {
+    min-height: 0;
+  }
+
+  .koki-service-image,
+  .koki-vision-image,
+  .koki-recruit-image,
+  .dx-hero-image {
+    display: none !important;
+  }
+
+  .koki-service-card:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  .koki-service-card:nth-child(3) {
+    background: #fff;
+    color: inherit;
+  }
+
+  .koki-service-card:nth-child(3) .koki-service-copy p {
+    color: #666;
+  }
+
+  .koki-service-card:nth-child(even) {
+    background: #282828;
+    color: #fff;
+  }
+
+  .koki-service-card:nth-child(even) .koki-service-copy p {
+    color: #d2d2d2;
+  }
+
+  .koki-service-card:nth-child(even) .koki-service-copy ul {
+    color: #d2d2d2;
+  }
+
+  .koki-service-card:nth-child(odd) .koki-service-copy ul {
+    color: #555;
+  }
+
+  .koki-service-copy ul {
+    grid-template-columns: 1fr;
+  }
+
+  .koki-vision-grid,
+  .koki-message-inner,
+  .koki-recruit {
+    grid-template-columns: 1fr;
+  }
+
+  .koki-company-list > div {
+    grid-template-columns: 100px 1fr;
+    gap: 1rem;
+  }
+
+  .koki-message-copy {
+    max-width: none;
+    margin: 0;
+    padding: 3.5rem 1.4rem 2.4rem 2.25rem;
+  }
+
+  .koki-message-copy::before {
+    left: 2.25rem;
+  }
+
+  .koki-message h2 {
+    max-width: 16em;
+    margin-top: 1.5rem;
+    font-size: clamp(1.8rem, 7.8vw, 2.7rem);
+    line-height: 1.5;
+  }
+
+  .koki-message-line {
+    margin: 1.5rem 0 0;
+  }
+
+  .koki-recruit-copy {
+    padding: 3.5rem 1.5rem;
+  }
+
+  .koki-recruit {
+    min-height: 0;
+  }
+
+  .koki-recruit h2 {
+    font-size: clamp(1.35rem, 6vw, 2rem);
+  }
+
+  .dx-hero-grid {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .koki-company-list > div {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .koki-company-name {
+    font-size: clamp(1.45rem, 7vw, 2rem) !important;
+    line-height: 1.5 !important;
+    letter-spacing: 0.025em !important;
+  }
+
+  .koki-vision-keywords {
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .koki-recruit-copy {
+    padding-inline: 1.25rem;
+  }
+}
+

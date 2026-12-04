@@ -1,0 +1,52 @@
+.koki-company {
+  background: #f5f4f0;
+}
+
+.koki-company-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 6vw, 7rem);
+  align-items: start;
+}
+
+.koki-company-en {
+  color: #777;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+}
+
+.koki-company-name span {
+  display: block;
+}
+
+.koki-company-name span:last-child {
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+.koki-company-list > div {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 1.5rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid #d7d4cc;
+  font-size: 0.88rem;
+}
+
+.koki-company-list dt {
+  color: #222;
+  font-weight: 600;
+}
+
+.koki-company-list dd {
+  color: #555;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .koki-company-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

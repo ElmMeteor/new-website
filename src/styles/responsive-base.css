@@ -1,0 +1,137 @@
+/* --- レスポンシブ --- */
+@media (max-width: 768px) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-section {
+    padding-top: 0;
+  }
+
+  .header-inner {
+    height: 78px;
+  }
+
+  #header.scrolled .header-inner {
+    height: 62px;
+  }
+
+  .header-logo-img {
+    height: 42px;
+  }
+
+  #header.scrolled .header-logo-img {
+    height: 32px;
+  }
+
+  .header-logo-text {
+    font-size: 0.88rem;
+    letter-spacing: 0.06em;
+  }
+
+  .hero-section {
+    min-height: auto;
+    --hero-bleed: 8.5rem;
+    --hero-media-height: 340px;
+    --hero-inline-bleed: 1.25rem;
+  }
+
+  .hero-media {
+    height: var(--hero-media-height);
+  }
+
+  .hero-bg {
+    object-position: center top;
+  }
+
+  .hero-copy {
+    max-width: none;
+  }
+
+  .hero-copy-panel {
+    max-width: none;
+    border-radius: 0 0 1.5rem 1.5rem;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.05) 0%,
+      rgba(255, 255, 255, 0.22) 34%,
+      rgba(255, 255, 255, 0.88) 100%
+    );
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    padding-top: 1rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .hero-bg,
+  .hero-text,
+  .work-img,
+  .fade-up {
+    transition-duration: 0.45s;
+  }
+
+  .section-heading {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .mobile-nav-panel {
+    padding: 0 1rem 0.75rem;
+  }
+
+  .hero-section {
+    --hero-bleed: 7.5rem;
+    --hero-media-height: 300px;
+    --hero-inline-bleed: 1.5rem;
+  }
+
+  .hero-media {
+    height: var(--hero-media-height);
+  }
+
+  .hero-copy-panel {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .section-heading {
+    font-size: 1.35rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-section {
+    --hero-bleed: 6.75rem;
+    --hero-media-height: 272px;
+    --hero-inline-bleed: 1.25rem;
+  }
+
+  .header-logo-img {
+    height: 36px;
+  }
+
+  .header-logo-text {
+    font-size: 0.74rem;
+    letter-spacing: 0.03em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-bg,
+  .hero-text,
+  .work-img,
+  .fade-up {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .koki-mobile-gold-curve {
+    animation: none !important;
+  }
+}
+

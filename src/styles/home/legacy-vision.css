@@ -1,0 +1,28 @@
+/* --- 社長ご挨拶セクション --- */
+.about-title {
+  background-image: linear-gradient(to right, #b8922a, #b8922a);
+  background-position: left bottom;
+  background-size: 4rem 2px;
+  background-repeat: no-repeat;
+  padding-bottom: 0.75rem;
+}
+
+.about-quote-card-container {
+  background-color: rgb(249, 250, 251);
+  border-radius: 1rem;
+  padding: 1.5rem 2rem;
+  border: 1px solid rgb(229, 231, 235);
+  text-align: center;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  width: 300px;
+}
+
+.about-quote-card-container p {
+  color: rgb(107, 114, 128);
+}
+
+.about-text p {
+  color: rgb(75, 85, 99);
+  line-height: 1.75;
+}
+

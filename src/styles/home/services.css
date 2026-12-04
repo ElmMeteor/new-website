@@ -1,0 +1,135 @@
+.koki-services {
+  position: relative;
+  background: var(--color-soft);
+}
+
+.koki-section-intro {
+  max-width: 720px;
+  margin: 0 auto 3.5rem;
+  text-align: center;
+}
+
+.koki-section-intro h2 {
+  margin: 0.8rem 0 1rem;
+  color: var(--color-ink);
+  font-size: clamp(1.65rem, 3vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.koki-section-intro > p:last-child {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.koki-service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  background: #dedcd6;
+  box-shadow: 0 18px 48px rgba(32, 32, 32, 0.08);
+}
+
+.koki-service-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.koki-service-card {
+  display: grid;
+  grid-template-columns: 44% 56%;
+  min-height: 430px;
+  overflow: hidden;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+}
+
+.koki-service-card:nth-child(2),
+.koki-service-card:nth-child(3) {
+  background: #282828;
+  color: #fff;
+}
+
+.koki-service-card:nth-child(2) .koki-service-copy p,
+.koki-service-card:nth-child(3) .koki-service-copy p {
+  color: #d2d2d2;
+}
+
+.koki-service-image {
+  height: 100%;
+  overflow: hidden;
+}
+
+.koki-service-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+
+.koki-service-card:hover .koki-service-image img {
+  transform: scale(1.045);
+}
+
+.koki-service-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.6rem, 3vw, 3rem);
+}
+
+.koki-service-copy > span {
+  color: var(--color-primary);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.koki-service-copy h3 {
+  margin: 0.7rem 0 1rem;
+  font-size: clamp(1.2rem, 2vw, 1.65rem);
+  font-weight: 600;
+}
+
+.koki-service-copy h4 {
+  margin-bottom: 0.75rem;
+  color: var(--color-primary);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.koki-service-copy p {
+  color: #666;
+  font-size: 0.82rem;
+  line-height: 1.9;
+  white-space: pre-line;
+}
+
+.koki-service-copy ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem 0.75rem;
+  margin-top: 1rem;
+  color: #555;
+  font-size: 0.76rem;
+}
+
+.koki-service-copy li::before {
+  content: "—";
+  margin-right: 0.4rem;
+  color: var(--color-primary);
+}
+
+.koki-service-card:nth-child(2) .koki-service-copy ul,
+.koki-service-card:nth-child(3) .koki-service-copy ul {
+  color: #d2d2d2;
+}
+
+.koki-service-copy strong {
+  margin-top: 1.35rem;
+  color: var(--color-primary);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+}
+

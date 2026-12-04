@@ -1,0 +1,232 @@
+/* --- ヘッダー：初期（透明・大）→ スクロール後（白・小）--- */
+#header {
+  background-color: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+#header.scrolled {
+  background-color: #ffffff;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+  border-bottom-color: #e5e7eb;
+}
+
+/* ヘッダー内コンテナの高さアニメーション */
+.header-inner {
+  height: 100px;
+  transition: height 0.3s ease;
+}
+
+#header.scrolled .header-inner {
+  height: 80px;
+}
+
+/* ロゴテキスト */
+.header-logo {
+  min-width: 120px;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+}
+
+/* --- 初期状態（共通）：logo画像は非表示 --- */
+.header-logo-img {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    height 0.3s ease,
+    font-size 0.3s ease,
+    color 0.3s ease;
+}
+
+/* --- 子ページ初期状態：社名は表示 --- */
+.header-logo-text {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    height 0.3s ease,
+    font-size 0.3s ease,
+    color 0.3s ease;
+}
+
+/* --- 子ページ初期状態：logo画像も表示 --- */
+#header.is-subpage .header-logo-img {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- HOME初期状態：社名も非表示 --- */
+#header.is-home .header-logo-text {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* HOMEでは大きなヒーローロゴが見えている間、ヘッダーブランドを隠す */
+#header.is-home .header-logo {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease,
+    visibility 0s linear 0.3s;
+}
+
+#header.is-home.scrolled .header-logo {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+/* --- スクロール後：表示 --- */
+#header.scrolled .header-logo-img,
+#header.scrolled .header-logo-text {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.header-logo-img {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+  transition: height 0.3s ease;
+}
+
+#header.scrolled .header-logo-img {
+  height: 40px;
+}
+
+.header-logo-text {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #111827;
+  transition:
+    font-size 0.3s ease,
+    color 0.3s ease,
+    opacity 0.3s ease;
+}
+
+#header.scrolled .header-logo-text {
+  font-size: 0.9rem;
+  letter-spacing: 0.07em;
+  color: #b8922a;
+}
+
+/* ナビリンク */
+.header-nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.header-nav-link:hover {
+  color: #b8922a;
+}
+
+/* コンタクトボタン：スクロール前は半透明 */
+.header-contact-btn {
+  opacity: 0.75;
+  transition: opacity 0.3s ease;
+}
+
+#header.scrolled .header-contact-btn {
+  opacity: 1;
+}
+
+.header-menu-btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #d1d5db;
+  border-radius: 9999px;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  background: #ffffff;
+  transition: border-color 0.3s ease;
+}
+
+.header-menu-btn span {
+  width: 16px;
+  height: 1.5px;
+  background-color: #374151;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+#header.menu-open .header-menu-btn {
+  border-color: #b8922a;
+}
+
+#header.menu-open .header-menu-btn span:nth-child(1) {
+  transform: translateY(5.5px) rotate(45deg);
+}
+
+#header.menu-open .header-menu-btn span:nth-child(2) {
+  opacity: 0;
+}
+
+#header.menu-open .header-menu-btn span:nth-child(3) {
+  transform: translateY(-5.5px) rotate(-45deg);
+}
+
+.mobile-nav {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  border-bottom: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.98);
+  transition:
+    max-height 0.3s ease,
+    opacity 0.3s ease,
+    border-color 0.3s ease;
+}
+
+#header.menu-open .mobile-nav {
+  max-height: 320px;
+  opacity: 1;
+  border-bottom-color: #e5e7eb;
+}
+
+.mobile-nav-panel {
+  padding: 0 1.5rem 1rem;
+}
+
+.mobile-nav-link {
+  display: block;
+  padding: 0.85rem 0;
+  color: #374151;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-bottom: 1px solid #f3f4f6;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.mobile-nav-link:last-child {
+  border-bottom: none;
+}
+
+.mobile-nav-link:hover {
+  color: #b8922a;
+}
+

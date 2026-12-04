@@ -1,0 +1,92 @@
+/* --- フェードアップアニメーション --- */
+.hero-bg,
+.hero-text,
+.work-img,
+.fade-up {
+  transition-property: transform, opacity;
+  transition-duration: 0.7s;
+  transition-timing-function: ease-out;
+  will-change: transform, opacity;
+}
+
+.opacity-0 {
+  opacity: 0;
+}
+.opacity-100 {
+  opacity: 1;
+}
+.translate-y-10 {
+  transform: translateY(2.5rem);
+}
+.translate-y-0 {
+  transform: translateY(0);
+}
+
+/* --- スクロールバー --- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #b8922a;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9e7a22;
+}
+
+/* --- サービスカード --- */
+.work-item {
+  transition: transform 0.3s ease;
+}
+
+/* --- ボタン --- */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 2rem;
+  background-color: #b8922a;
+  color: #ffffff;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background-color 0.3s;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  background-color: #9e7a22;
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 2rem;
+  border: 2px solid #b8922a;
+  color: #b8922a;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-outline:hover {
+  background-color: #b8922a;
+  color: #ffffff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .work-item:hover {
+    transform: translateY(-4px);
+  }
+
+  .work-media-image:hover {
+    transform: scale(1.05);
+  }
+}
+

@@ -1,0 +1,29 @@
+/* --- 2026 corporate redesign: LINK-inspired composition using KOKI assets --- */
+#header.is-home {
+  background-color: rgba(255, 255, 255, 0.94);
+}
+
+#header.is-home .header-inner {
+  height: 92px;
+}
+
+#header.is-home.scrolled .header-inner {
+  height: 72px;
+}
+
+#header.is-home .header-logo-img,
+#header.is-home .header-logo-text {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#header.is-home .header-logo-img {
+  height: 48px;
+}
+
+#header.is-home .header-logo-text {
+  color: var(--color-ink);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+}
+

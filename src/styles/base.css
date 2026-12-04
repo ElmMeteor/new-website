@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #b8922a;
+  --color-primary-dark: #9e7a22;
+  --color-ink: #202020;
+  --color-paper: #ffffff;
+  --color-soft: #f5f4f0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: #333333;
+  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+#hero,
+#works,
+#about,
+#message,
+#company,
+#recruit,
+#contact {
+  scroll-margin-top: 92px;
+}
+
+/* --- プライマリカラー（ゴールド） --- */
+.text-primary {
+  color: #b8922a;
+}
+.bg-primary {
+  background-color: #b8922a;
+}
+.border-primary {
+  border-color: #b8922a;
+}
+
+/* --- セクション見出し (LINK モダンクォートスタイル) --- */
+.section-heading {
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-align: center;
+  color: #333333;
+  letter-spacing: 0.05em;
+}
+
+.heading-border {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.heading-border-inner {
+  width: 60px;
+  height: 3px;
+  background-color: #b8922a;
+  border-radius: 2px;
+}
+

@@ -1,0 +1,35 @@
+import { getCompanyOverview } from "../../data/companyView.ts";
+import { escapeHtml } from "../../utils/escapeHtml.ts";
+import { CONTENT_SHELL_CLASS } from "../../utils/page.ts";
+import { HOME_SECTION_CLASS } from "./shared.ts";
+
+/** 生成公司概要，统一使用公司数据及其显示格式。 */
+export function renderCompanyOverviewSection(): string {
+  const company = getCompanyOverview();
+  const { labels } = company;
+  return `
+    <section id="company" class="koki-company ${HOME_SECTION_CLASS}">
+      <div class="${CONTENT_SHELL_CLASS} koki-company-grid">
+        <div class="fade-up opacity-0 translate-y-10">
+          <p class="koki-eyebrow">${escapeHtml(labels.eyebrow)}</p>
+          <h2 class="koki-company-name">${company.nameLines.map((line) => `<span>${escapeHtml(line)}</span>`).join("")}</h2>
+          <p class="koki-company-en">${escapeHtml(company.englishName)}</p>
+        </div>
+        <dl class="koki-company-list fade-up opacity-0 translate-y-10">
+          <div><dt>${escapeHtml(labels.companyName)}</dt><dd>${escapeHtml(company.name)}</dd></div>
+          <div><dt>${escapeHtml(labels.location)}</dt><dd class="break-keep">${escapeHtml(company.location)}</dd></div>
+          <div><dt>${escapeHtml(labels.established)}</dt><dd>${escapeHtml(company.established)}</dd></div>
+          <div><dt>${escapeHtml(labels.representative)}</dt><dd>${escapeHtml(company.ceo)}</dd></div>
+          <div><dt>${escapeHtml(labels.capital)}</dt><dd>${escapeHtml(company.capital)}</dd></div>
+          <div><dt>${escapeHtml(labels.phone)}</dt><dd>${escapeHtml(company.phone)}</dd></div>
+          <div><dt>${escapeHtml(labels.email)}</dt><dd>${escapeHtml(company.email)}</dd></div>
+          <div><dt>${escapeHtml(labels.services)}</dt><dd class="break-keep text-balance">${company.services.map(escapeHtml).join("、<wbr>")}</dd></div>
+          <div>
+            <dt>${escapeHtml(labels.partner)}</dt>
+            <dd>${escapeHtml(company.partnerCompany)}<br>${escapeHtml(company.partnerWebsite)}</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  `;
+}

@@ -1,0 +1,21 @@
+/* --- Pages: Home --- */
+.home-hero-media-reveal {
+  transition-delay: 0.08s;
+}
+
+.home-hero-copy-reveal {
+  transition-delay: 0.14s;
+}
+
+.home-hero-logo-img {
+  -webkit-user-drag: none;
+}
+
+.home-about-visual-reveal {
+  transition-delay: 0.08s;
+}
+
+.home-serif-text {
+  font-family: serif;
+}
+
