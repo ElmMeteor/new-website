@@ -3,7 +3,6 @@ import { getCompanyOverview } from "../../data/companyView.ts";
 import { escapeHtml } from "../../utils/escapeHtml.ts";
 import { isMobileViewport } from "../../utils/scroll.ts";
 import { hero, getHomeContent } from "../../data.home.ts";
-import { interpolateText } from "../../data/common.ts";
 import { renderHighlight } from "./shared.ts";
 
 /** 按两行渲染首屏标语；关键词通过占位符处理，不在 JSON 中保存 HTML。 */
@@ -49,7 +48,7 @@ export function renderHeroSection(): string {
         </div>
         ${renderImages ? `
           <div class="koki-hero-media fade-up opacity-0 translate-y-10 home-hero-media-reveal">
-            <img src="${hero.image}" alt="${escapeHtml(interpolateText(getHomeContent().hero.imageAlt, { name: company.nameLines.at(-1) ?? company.name }))}" class="hero-bg">
+            <img src="${hero.image}" alt="${escapeHtml(getHomeContent().hero.imageAlt)}" class="hero-bg">
           </div>` : ""}
       </div>
     </section>

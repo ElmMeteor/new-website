@@ -11,7 +11,7 @@ import { mountSubpage } from "../components/pageLayout.ts";
 /** systemDevelopment 详情页：只负责取得业务数据和配置各公共组件，不再直接管理页面事件。 */
 export function renderSystemDevelopmentPage(app: HTMLDivElement): () => void {
   // 从同一业务 JSON 取得页面专用标题，业务正文仍由数据模块提供。
-  const view = getLocalizedContent<{ presentation: Record<"heroLead" | "imageAlt" | "servicesHeading" | "strengthEyebrow" | "strengthHeading", string> }>("system").presentation;
+  const view = getLocalizedContent<{ presentation: Record<"heroLead" | "servicesHeading" | "strengthEyebrow" | "strengthHeading", string> }>("system").presentation;
   const data = systemDevelopment;
   return mountSubpage(app, [
     // 首屏：路由 ID、标题、简介与图片。
@@ -22,7 +22,7 @@ export function renderSystemDevelopmentPage(app: HTMLDivElement): () => void {
       lead: view.heroLead,
       description: data.vision[0],
       image: assets.system,
-      imageAlt: view.imageAlt,
+      imageAlt: commonText("systemImageAlt"),
     }),
     // 业务卡片：只传入数据，布局由统一网格组件控制。
     renderServiceSection({

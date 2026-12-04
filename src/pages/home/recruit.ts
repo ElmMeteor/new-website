@@ -23,7 +23,7 @@ export function renderRecruitSection(): string {
         <div class="koki-recruit-tags">${[getHomeContent().recruit.tags[0], getCompanyOverview().serviceNames.system, ...getHomeContent().recruit.tags.slice(1)].map(tag => `<span>${escapeHtml(tag)}</span>`).join("")}</div>
         <a href="${routeHref("recruitment")}" class="btn-primary">${escapeHtml(getHomeContent().recruit.link)}</a>
       </div>
-      ${renderImages ? `<div class="koki-recruit-image"><img src="${assets.recruit}" alt="${escapeHtml(getHomeContent().recruit.imageAlt)}"></div>` : ""}
+      ${renderImages ? `<div class="koki-recruit-image"><img src="${assets.recruit}" alt="${escapeHtml(commonText("recruitImageAlt"))}"></div>` : ""}
     </section>
   `;
 }

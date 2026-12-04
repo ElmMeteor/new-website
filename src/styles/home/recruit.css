@@ -31,8 +31,7 @@
   line-height: 1.9;
 }
 
-.koki-recruit-tags,
-.koki-recruitment-categories {
+.koki-recruit-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.55rem;
@@ -56,6 +55,9 @@
 .koki-recruit-image img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  /* 办公楼是实际公司所在地；保留完整楼体，不强制裁切低分辨率原图。 */
+  object-fit: contain;
+  object-position: center;
+  background: #222;
 }
 

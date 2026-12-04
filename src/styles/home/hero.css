@@ -141,7 +141,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  /* 新首屏图片的 AI 芯片与手掌位于右侧，优先保留主体而非左侧空白。 */
+  object-position: 76% center;
   transform: scale(1.02);
 }
 

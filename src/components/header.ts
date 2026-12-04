@@ -3,8 +3,8 @@ import { getHeaderLinks, getNavigationLink } from "../router/navigation.ts";
 import { commonText } from "../data/common.ts";
 import { getCompanyOverview } from "../data/companyView.ts";
 import { escapeHtml } from "../utils/escapeHtml.ts";
-// src/components/header.ts
-import { hero } from "../data";
+// 导航只依赖公共 Logo 资源，不再通过旧数据汇总入口间接导入首页。
+import { assets } from "../config/assets.ts";
 import { CONTENT_INSET_CLASS } from "../utils/page.ts";
 import { isMobileViewport } from "../utils/scroll.ts";
 
@@ -19,7 +19,7 @@ export function renderHeader(isHomePage = false): string {
   const renderLogoImage = !isMobileViewport();
   // 品牌名称已经完成 HTML 转义，可安全写入文本和 alt 属性。
   const logoContent = `
-    ${renderLogoImage ? `<img src="${hero.logo}" alt="${brand}" class="header-logo-img">` : ""}
+    ${renderLogoImage ? `<img src="${assets.logo}" alt="${brand}" class="header-logo-img">` : ""}
     <span class="header-logo-text">${brand}</span>`;
   const logo = `<a href="${homeLink.href}" class="header-logo flex items-center gap-2"${
     isHomePage ? ` data-home-anchor="${homeLink.id}"` : ""

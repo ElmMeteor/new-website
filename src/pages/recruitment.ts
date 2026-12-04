@@ -3,7 +3,7 @@ import { mountSubpage } from "../components/pageLayout.ts";
 import { renderClosingSection, renderParagraphs } from "../components/businessSections.ts";
 import { routeId, routeHref } from "../router/routes.ts";
 import { commonText } from "../data/common.ts";
-import { getRecruitmentPageData, getRecruitmentContent } from "../data";
+import { getRecruitmentPageData, getRecruitmentContent } from "../data.recruitmentPage.ts";
 import type { RecruitmentPageData } from "../types/siteData";
 import { escapeHtml } from "../utils/escapeHtml.ts";
 import {
@@ -25,7 +25,8 @@ function renderHeroSection(recruitmentPageData: RecruitmentPageData): string {
     lead: recruitmentPageData.noticeTitle,
     description: recruitmentPageData.noticeLines[0],
     image: assets.recruit,
-    imageAlt: getRecruitmentContent().imageAlt,
+    // 与首页招聘区域共用实际办公大楼的描述。
+    imageAlt: commonText("recruitImageAlt"),
   });
 }
 

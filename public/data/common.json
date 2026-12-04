@@ -123,5 +123,20 @@
     "ja": "言語を変更できませんでした。",
     "zh": "无法切换语言。",
     "en": "Unable to change the language."
+  },
+  "systemImageAlt": {
+    "ja": "オフィスとデータ分析のデジタル画面",
+    "zh": "办公场景与数字化数据分析界面",
+    "en": "Office scene with a digital data analytics display"
+  },
+  "dxImageAlt": {
+    "ja": "ビジネスの打ち合わせとデジタル技術による成長・協業のイメージ",
+    "zh": "商务洽谈与数字技术推动增长、合作的示意图",
+    "en": "Business meeting with digital imagery representing growth and collaboration"
+  },
+  "recruitImageAlt": {
+    "ja": "当社が入居するJRJP博多ビルの外観",
+    "zh": "公司所在的JRJP博多大楼外观",
+    "en": "Exterior of the JRJP Hakata Building, where our office is located"
   }
 }

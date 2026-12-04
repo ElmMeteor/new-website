@@ -5,10 +5,9 @@ import type { RecruitmentDetailRow, RecruitmentPageData } from "./types/siteData
 
 // 招聘文案与显示标题统一从招聘 JSON 获取。
 type RecruitmentContent = {
-  // 招聘状态、公告段落、图片说明与招聘表格字段。
+  // 招聘状态、公告段落与招聘表格字段。
   noticeTitle: string;
   noticeLines: string[];
-  imageAlt: string;
   statusEyebrow: string;
   statusTitle: string;
   requirementsEyebrow: string;

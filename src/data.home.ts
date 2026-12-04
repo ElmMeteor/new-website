@@ -17,7 +17,7 @@ type HomeContent = {
   vision: { title: string; eyebrow: string; imageAlt: string; quotation: string; keywords: string[]; paragraphs: string[] };
   message: { eyebrow: string; heading: string; firstLine: string; secondLine: string; paragraphs: string[]; signature: string };
   services: { eyebrow: string; heading: string; introduction: string; system: { description: string; items: string[] }; dx: { description: string }; international: { description: string }; recycling: { lead: string; description: string; items: string[] } };
-  recruit: { firstLine: string; secondLine: string; description: string; link: string; imageAlt: string; tags: string[] };
+  recruit: { firstLine: string; secondLine: string; description: string; link: string; tags: string[] };
 };
 
 /** 返回已加载且完成语言选择的首页资料，不再发起网络请求。 */
@@ -64,10 +64,12 @@ export function getWorks(): Project[] {
   // 首页摘要与详情页文案可分别维护；业务名称及 DX 服务项目共享数据。
   const s = getHomeContent().services;
   const company = getCompanyOverview();
+  // 使用稳定业务键选择图片样式，不依赖业务卡片的排列顺序。
+  // 系统开发和 DX 图片描述与详情页共享，避免在首页重复维护翻译。
   return [
-    { title: systemDevelopment.title, englishTitle: commonText("systemEyebrow"), description: s.system.description, items: s.system.items, image: assets.system },
-    { title: itDxSupportData.title, englishTitle: itDxSupportData.englishTitle, description: s.dx.description, items: itDxSupportData.services.map(service => service.title), image: assets.dx },
-    { title: company.serviceNames.international, englishTitle: commonText("globalEyebrow"), description: s.international.description, image: assets.international },
-    { title: recyclingBusinessData.title, englishTitle: commonText("recyclingEyebrow"), lead: s.recycling.lead, description: s.recycling.description, items: s.recycling.items, image: assets.recycling },
+    { key: "system", title: systemDevelopment.title, englishTitle: commonText("systemEyebrow"), description: s.system.description, items: s.system.items, image: assets.system, imageAlt: commonText("systemImageAlt") },
+    { key: "dx", title: itDxSupportData.title, englishTitle: itDxSupportData.englishTitle, description: s.dx.description, items: itDxSupportData.services.map(service => service.title), image: assets.dx, imageAlt: commonText("dxImageAlt") },
+    { key: "international", title: company.serviceNames.international, englishTitle: commonText("globalEyebrow"), description: s.international.description, image: assets.international, imageAlt: company.serviceNames.international },
+    { key: "recycling", title: recyclingBusinessData.title, englishTitle: commonText("recyclingEyebrow"), lead: s.recycling.lead, description: s.recycling.description, items: s.recycling.items, image: assets.recycling, imageAlt: recyclingBusinessData.title },
   ];
 }

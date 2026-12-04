@@ -10,6 +10,14 @@ const common = read("common");
 const company = read("company");
 const home = read("home");
 const contact = read("contact");
+const recruitment = read("recruitment");
+// 图片名与实际用途对应；业务和招聘的首页/详情页必须共用描述。
+const updatedImages = {
+  "hero": ["hero-ai-technology.jpg", home.hero.imageAlt],
+  "system-development": ["service-system-analytics.jpg", common.systemImageAlt],
+  "it-dx-support": ["service-dx-partnership.jpg", common.dxImageAlt],
+  "recruitment": ["recruit-office-building.jpg", common.recruitImageAlt],
+};
 const routes = {
   "system-development": read("system").title,
   "it-dx-support": company.services.dx,
@@ -155,6 +163,16 @@ try{
         assert.equal(await page.locator("#company .koki-company-list dd").nth(6).textContent(),company.email);
         assert.equal(await page.locator("#hero h1").textContent().then(s=>s.trim().replace(/\s+/g," ")),(home.hero.firstLine[lang]+home.hero.secondLine[lang]).replaceAll("{future}",home.future[lang]));
         await checkImages(page,mobile);
+        if (!mobile) {
+          // 首页和详情页必须引用同一张图片及同一语种描述。
+          for (const [selector,key] of [["#hero .hero-bg","hero"],['[data-business="system"] img',"system-development"],['[data-business="dx"] img',"it-dx-support"],["#recruit img","recruitment"]]) {
+            const [name,alt] = updatedImages[key];
+            const img = page.locator(selector);
+            assert.ok((await img.getAttribute("src")).endsWith("/"+name));
+            assert.equal(await img.getAttribute("alt"),alt[lang]);
+          }
+          assert.equal(await page.locator("#recruit img").evaluate(img=>getComputedStyle(img).objectFit),"contain");
+        }
         if(mobile)assert.equal(await page.locator(".koki-mobile-wordmark").isVisible(),true);
         // 访问首页导航，确保手机菜单展开/收起及锚点跳转真实可用。
         if(mobile){
@@ -178,6 +196,20 @@ try{
           assert.equal(await page.locator("#header").count(),1);
           assert.equal(await page.locator("footer").count(),1);
           await checkImages(page,mobile);
+          if (!mobile && updatedImages[hash]) {
+            const [name,alt] = updatedImages[hash];
+            const img = page.locator(".dx-hero-image img");
+            assert.ok((await img.getAttribute("src")).endsWith("/"+name));
+            assert.equal(await img.getAttribute("alt"),alt[lang]);
+            if(hash==="recruitment") assert.equal(await img.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+          }
+          if(hash==="privacy-policy" && !mobile) {
+            assert.ok((await page.locator(".dx-hero-image img").getAttribute("src")).endsWith("/vision-technology.jpg"));
+          }
+          if(hash==="recruitment") {
+            const expected = recruitment.rows.find(row=>row.label.ja==="業務内容").values[0][lang];
+            assert.ok((await page.locator(".unified-recruitment-table").textContent()).includes(expected));
+          }
           await screenshot(page,name+"-"+hash);
         }
 

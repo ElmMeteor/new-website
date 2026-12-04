@@ -3,9 +3,9 @@ import { getLocalizedContent } from "./content.ts";
 import type { Language } from "../types/company.ts";
 
 // 公共文本的可用键，确保页面只能引用约定的标签。
-export type CommonText = "home" | "company" | "recruit" | "contact" | "privacy" | "message" | "menuOpen" | "mobileNav" | "serviceEyebrow" | "recruitEyebrow" | "contactEyebrow" | "informationEyebrow" | "ourService" | "consultation" | "copyright" | "phone" | "address" | "email" | "telephoneLabel" | "systemEyebrow" | "globalEyebrow" | "recyclingEyebrow" | "languageLabel" | "languageBusy" | "languageFailure";
+export type CommonText = "home" | "company" | "recruit" | "contact" | "privacy" | "message" | "menuOpen" | "mobileNav" | "serviceEyebrow" | "recruitEyebrow" | "contactEyebrow" | "informationEyebrow" | "ourService" | "consultation" | "copyright" | "phone" | "address" | "email" | "telephoneLabel" | "systemEyebrow" | "globalEyebrow" | "recyclingEyebrow" | "languageLabel" | "languageBusy" | "languageFailure" | "systemImageAlt" | "dxImageAlt" | "recruitImageAlt";
 
-// 公共导航、按钮及标签只在 common.json 中定义一次。
+// 公共导航、按钮、标签及跨页面共用图片的描述只在 common.json 中定义一次。
 export function commonText(key: CommonText, language: Language = getCurrentLanguage()): string {
   // 未显式指定语言时使用全站当前语言，切换后无需重新请求 JSON。
   return getLocalizedContent<Record<CommonText, string>>("common", language)[key];

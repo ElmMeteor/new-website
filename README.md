@@ -70,7 +70,7 @@ docs/              中文维护说明
 | 招聘条件 | public/data/recruitment.json |
 | 隐私条款 | public/data/privacyPolicy.json |
 | 联系表单文字 | public/data/contact.json |
-| 图片及路径 | public/assets/、src/config/assets.ts |
+| 图片及路径 | public/assets/、src/config/assets.ts；共用图片描述在 public/data/common.json |
 | 网站地址、菜单顺序 | src/router/routes.ts、navigation.ts |
 | 表单接口 | src/config/contact.ts、src/services/contactService.ts |
 | 页面样式 | src/styles/ 对应模块 |

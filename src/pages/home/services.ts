@@ -23,10 +23,10 @@ export function renderWorksSection(): string {
           ${getWorks()
             .map(
               (work) => `
-            <article class="koki-service-card work-item opacity-0 translate-y-10">
+            <article class="koki-service-card work-item opacity-0 translate-y-10" data-business="${work.key}">
                 ${renderImages ? `
                   <div class="koki-service-image work-img">
-                    <img src="${work.image}" alt="${escapeHtml(work.title)}" class="work-media-image">
+                    <img src="${work.image}" alt="${escapeHtml(work.imageAlt)}" class="work-media-image">
                   </div>` : ""}
                 <div class="koki-service-copy home-work-text-reveal">
                   <span>${escapeHtml(work.englishTitle ?? work.title)}</span>

@@ -98,6 +98,18 @@
   object-position: center;
 }
 
+/* 业务详情页与首页使用一致的图片主体定位；招聘完整显示办公楼。 */
+#system-development .dx-hero-image img {
+  object-position: 28% center;
+}
+#it-dx-support .dx-hero-image img {
+  object-position: 65% center;
+}
+#recruitment .dx-hero-image img {
+  object-fit: contain;
+  background: #202020;
+}
+
 /* 业务列表及其他内容区域的统一背景。 */
 .dx-services {
   background: var(--color-soft);

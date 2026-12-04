@@ -74,6 +74,15 @@
   transition: transform 0.55s ease;
 }
 
+/* 按业务标识定位图片主体，改变卡片顺序不会影响裁切规则。 */
+.koki-service-card[data-business="system"] .koki-service-image img {
+  object-position: 28% center;
+}
+
+.koki-service-card[data-business="dx"] .koki-service-image img {
+  object-position: 65% center;
+}
+
 .koki-service-card:hover .koki-service-image img {
   transform: scale(1.045);
 }

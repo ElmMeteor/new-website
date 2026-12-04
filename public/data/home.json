@@ -16,9 +16,9 @@
       "en": "{company} supports operational efficiency and business growth through system development, IT talent and DX support."
     },
     "imageAlt": {
-      "ja": "{name}の企業理念",
-      "zh": "{name}的企业理念",
-      "en": "Corporate philosophy of {name}"
+      "ja": "AIチップとデジタル技術を表現したイメージ",
+      "zh": "AI芯片与数字技术示意图",
+      "en": "AI chip and digital technology illustration"
     }
   },
   "future": {
@@ -275,11 +275,6 @@
       "ja": "採用情報を見る",
       "zh": "查看招聘信息",
       "en": "View Career Opportunities"
-    },
-    "imageAlt": {
-      "ja": "採用情報",
-      "zh": "招聘信息",
-      "en": "Recruitment information"
     },
     "tags": [
       {
