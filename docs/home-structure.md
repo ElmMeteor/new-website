@@ -5,5 +5,5 @@
 - `shared.ts` 保存首页共用间距与关键词强调处理；`anchorNavigation.ts`、`scrollEffects.ts`、`contactForm.ts` 保存原有交互。
 - `src/style.css` 是唯一的全站样式入口；`src/styles/` 按基础、公共组件、首页及子页面分类。
 - 此阶段仅做结构拆分：样式规则、选择器、媒体查询及其层叠顺序保持原样；部分跨区域覆盖规则仍集中在 responsive 文件内。
-- 表单验证、Formspree 地址、路由以及旧样式清理将在后续阶段处理。不要在本阶段直接删除未确认用途的旧样式。
+- 表单验证与 Formspree 已在第六阶段分离，路由已在第四阶段集中管理，已确认无用的旧样式在第八阶段删除。
 - 新增区域或样式时，请检查 Tailwind 扫描范围及 CSS 导入顺序。
