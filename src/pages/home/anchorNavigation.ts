@@ -1,3 +1,4 @@
+import { siteConfig } from "../../config/site.ts";
 import { findHomeAnchor, routeHash, routeId } from "../../router/routes.ts";
 
 // 首页内部跳转保留平滑滚动，无需重新渲染整个首页。
@@ -32,7 +33,7 @@ export function initHomeAnchorNavigation(): () => void {
       window.history.pushState(null, "", routeHash(key));
       // 尊重用户减少动画的系统设置，必要时立即定位。
       window.scrollTo({
-        top: Math.max(0, targetTop - headerHeight - 12),
+        top: Math.max(0, targetTop - headerHeight - siteConfig.homeAnchorGap),
         behavior: reduceMotion ? "auto" : "smooth",
       });
     };

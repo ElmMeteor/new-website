@@ -1,3 +1,4 @@
+import { assets } from "../../config/assets.ts";
 import { routeId, routeHref } from "../../router/routes.ts";
 import { getCompanyOverview } from "../../data/companyView.ts";
 import { escapeHtml } from "../../utils/escapeHtml.ts";
@@ -6,8 +7,6 @@ import { renderHighlight } from "./shared.ts";
 import { getHomeContent } from "../../data.home.ts";
 import { commonText } from "../../data/common.ts";
 
-// Vite 根路径仅用于图片资源，页面链接由路由表生成。
-const BASE = import.meta.env.BASE_URL;
 
 /** 生成首页招聘导览及招聘页面入口。 */
 export function renderRecruitSection(): string {
@@ -24,7 +23,7 @@ export function renderRecruitSection(): string {
         <div class="koki-recruit-tags">${[getHomeContent().recruit.tags[0], getCompanyOverview().serviceNames.system, ...getHomeContent().recruit.tags.slice(1)].map(tag => `<span>${escapeHtml(tag)}</span>`).join("")}</div>
         <a href="${routeHref("recruitment")}" class="btn-primary">${escapeHtml(getHomeContent().recruit.link)}</a>
       </div>
-      ${renderImages ? `<div class="koki-recruit-image"><img src="${BASE}assets/recruit-team.jpg" alt="${escapeHtml(getHomeContent().recruit.imageAlt)}"></div>` : ""}
+      ${renderImages ? `<div class="koki-recruit-image"><img src="${assets.recruit}" alt="${escapeHtml(getHomeContent().recruit.imageAlt)}"></div>` : ""}
     </section>
   `;
 }

@@ -1,3 +1,4 @@
+import { siteConfig } from "../config/site.ts";
 import { getCompanyData } from "./company.ts";
 import type { CompanyData, Language } from "../types/company.ts";
 
@@ -40,7 +41,7 @@ export function formatEstablished(data: CompanyData["established"], language: La
  * 默认显示日语；后续语言切换功能可传入 zh 或 en。
  * 不修改原始数据，不执行网络请求，也不直接操作 DOM。
  */
-export function getCompanyOverview(language: Language = "ja") {
+export function getCompanyOverview(language: Language = siteConfig.defaultLanguage) {
   // 获取启动时已经加载的公司原始数据。
   const c = getCompanyData();
 

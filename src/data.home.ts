@@ -1,3 +1,4 @@
+import { assets } from "./config/assets.ts";
 import { routeHref } from "./router/routes.ts";
 import { commonText, interpolateText } from "./data/common.ts";
 import { getLocalizedContent } from "./data/content.ts";
@@ -7,8 +8,6 @@ import { systemDevelopment } from "./data.system.ts";
 import { itDxSupportData } from "./data.itDxSupport.ts";
 import { recyclingBusinessData } from "./data.recyclingBusiness.ts";
 
-// Vite 部署根路径用于图片地址；本地和 GitHub Pages 子目录均使用同一配置。
-const BASE = import.meta.env.BASE_URL;
 
 // 首页文案只保存在 home.json；图片地址、链接及布局配置仍由程序控制。
 type HomeContent = {
@@ -29,8 +28,8 @@ export function getHomeContent(): HomeContent {
 
 // 图片地址为程序配置，标语通过 getter 延迟读取 JSON，避免模块导入时尚未初始化。
 export const hero = {
-  image: `${BASE}assets/hero-it-team.jpg`,
-  logo: `${BASE}assets/logo-hd.png`,
+  image: assets.hero,
+  logo: assets.logo,
   // 公司名称由统一资料替换占位符，改名后无需单独修改标语。
   get slogan(): string {
     return interpolateText(getHomeContent().hero.slogan, { company: getCompanyOverview().name });
@@ -39,7 +38,7 @@ export const hero = {
 
 // 企业理念引用同一份论语原文，避免在正文及引用框重复维护。
 export const vision = {
-  image: `${BASE}assets/vision-technology.jpg`,
+  image: assets.vision,
   get title() { return getHomeContent().vision.title; },
   get keywords() { return getHomeContent().vision.keywords; },
   // 遍历段落，将 {quotation} 替换为当前语言的引用原文。
@@ -67,9 +66,9 @@ export function getWorks(): Project[] {
   const s = getHomeContent().services;
   const company = getCompanyOverview();
   return [
-    { title: systemDevelopment.title, englishTitle: commonText("systemEyebrow"), description: s.system.description, items: s.system.items, image: `${BASE}assets/service-system.jpg`, link: routeHref("systemDevelopment") },
-    { title: itDxSupportData.title, englishTitle: itDxSupportData.englishTitle, description: s.dx.description, items: itDxSupportData.services.map(service => service.title), image: `${BASE}assets/service-dx.jpg`, link: routeHref("itDxSupport"), reverse: true },
-    { title: company.serviceNames.international, englishTitle: commonText("globalEyebrow"), description: s.international.description, image: `${BASE}assets/service-global.jpg`, link: routeHref("internationalTrade") },
-    { title: recyclingBusinessData.title, englishTitle: commonText("recyclingEyebrow"), lead: s.recycling.lead, description: s.recycling.description, items: s.recycling.items, image: `${BASE}assets/service-recycling.jpg`, link: routeHref("recyclingBusiness"), reverse: true },
+    { title: systemDevelopment.title, englishTitle: commonText("systemEyebrow"), description: s.system.description, items: s.system.items, image: assets.system, link: routeHref("systemDevelopment") },
+    { title: itDxSupportData.title, englishTitle: itDxSupportData.englishTitle, description: s.dx.description, items: itDxSupportData.services.map(service => service.title), image: assets.dx, link: routeHref("itDxSupport"), reverse: true },
+    { title: company.serviceNames.international, englishTitle: commonText("globalEyebrow"), description: s.international.description, image: assets.international, link: routeHref("internationalTrade") },
+    { title: recyclingBusinessData.title, englishTitle: commonText("recyclingEyebrow"), lead: s.recycling.lead, description: s.recycling.description, items: s.recycling.items, image: assets.recycling, link: routeHref("recyclingBusiness"), reverse: true },
   ];
 }

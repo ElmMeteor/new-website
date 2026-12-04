@@ -1,7 +1,8 @@
+import { publicUrl, siteConfig } from "../config/site.ts";
 import type { Language } from "../types/company.ts";
 
 // 第二阶段先统一数据源，实际语言切换按钮在后续阶段实现。
-const defaultLanguage: Language = "ja";
+const defaultLanguage: Language = siteConfig.defaultLanguage;
 // 注册启动时必须加载的各业务文件；公司资料通过独立 Repository 读取。
 const files = ["system", "internationalTrade", "itDxSupport", "recyclingBusiness", "common", "home", "contact", "recruitment", "privacyPolicy"] as const;
 // 将文件名限制为已注册的字面量，防止调用时传入不存在的文件。
@@ -39,7 +40,7 @@ export async function initializeContent(baseUrl: string): Promise<void> {
   // 并行请求各文件，全部通过验证后才替换缓存，避免页面读取半套资料。
   const entries = await Promise.all(files.map(async (file) => {
     // no-cache 让浏览器重新验证缓存，以便反映服务器更新。
-    const response = await fetch(baseUrl + "data/" + file + ".json", { cache: "no-cache" });
+    const response = await fetch(publicUrl("data/" + file + ".json", baseUrl), { cache: "no-cache" });
     // HTTP 失败不一定让 fetch 抛异常，必须显式检查状态。
     if (!response.ok) throw new Error("Content request failed: " + file + " (" + response.status + ")");
     const value: unknown = await response.json();

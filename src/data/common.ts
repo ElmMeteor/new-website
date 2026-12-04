@@ -1,3 +1,4 @@
+import { siteConfig } from "../config/site.ts";
 import { getLocalizedContent } from "./content.ts";
 import type { Language } from "../types/company.ts";
 
@@ -5,7 +6,7 @@ import type { Language } from "../types/company.ts";
 export type CommonText = "home" | "company" | "recruit" | "contact" | "privacy" | "message" | "menuOpen" | "mobileNav" | "serviceEyebrow" | "recruitEyebrow" | "contactEyebrow" | "informationEyebrow" | "ourService" | "consultation" | "copyright" | "phone" | "address" | "email" | "telephoneLabel" | "systemEyebrow" | "globalEyebrow" | "recyclingEyebrow";
 
 // 公共导航、按钮及标签只在 common.json 中定义一次。
-export function commonText(key: CommonText, language: Language = "ja"): string {
+export function commonText(key: CommonText, language: Language = siteConfig.defaultLanguage): string {
   // 在缓存中选择目标语言；暂时默认日语，语言切换阶段会统一管理。
   return getLocalizedContent<Record<CommonText, string>>("common", language)[key];
 }

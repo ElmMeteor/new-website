@@ -1,3 +1,4 @@
+import { assets } from "../config/assets.ts";
 import { mountSubpage } from "../components/pageLayout.ts";
 import { routeId } from "../router/routes.ts";
 import { getLocalizedContent } from "../data/content.ts";
@@ -13,7 +14,6 @@ import {
   renderUnifiedSectionHeading,
 } from "../utils/unifiedPage.ts";
 
-const BASE = import.meta.env.BASE_URL;
 
 /** 隐私条款的数据结构：可选列表与联系信息由程序生成。 */
 type PolicyContent = {
@@ -61,7 +61,7 @@ function renderHeroSection(): string {
     title: commonText("privacy"),
     lead: policyContent().lead,
     description: interpolateText(policyContent().description, { company: getCompanyOverview().name }),
-    image: `${BASE}assets/vision-technology.jpg`,
+    image: assets.vision,
     imageAlt: policyContent().imageAlt,
     longTitle: true,
   });

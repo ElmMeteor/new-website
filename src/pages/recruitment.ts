@@ -1,3 +1,4 @@
+import { assets } from "../config/assets.ts";
 import { mountSubpage } from "../components/pageLayout.ts";
 import { renderClosingSection, renderParagraphs } from "../components/businessSections.ts";
 import { routeId, routeHref } from "../router/routes.ts";
@@ -14,7 +15,6 @@ import {
   renderUnifiedSectionHeading,
 } from "../utils/unifiedPage.ts";
 
-const BASE = import.meta.env.BASE_URL;
 
 /** 生成招聘首屏，第一条招聘说明作为简介。 */
 function renderHeroSection(recruitmentPageData: RecruitmentPageData): string {
@@ -24,7 +24,7 @@ function renderHeroSection(recruitmentPageData: RecruitmentPageData): string {
     title: recruitmentPageData.title,
     lead: recruitmentPageData.noticeTitle,
     description: recruitmentPageData.noticeLines[0],
-    image: `${BASE}assets/recruit-team.jpg`,
+    image: assets.recruit,
     imageAlt: getRecruitmentContent().imageAlt,
   });
 }

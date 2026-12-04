@@ -1,3 +1,4 @@
+import { assets } from "../config/assets.ts";
 import { routeId } from "../router/routes.ts";
 import { commonText } from "../data/common.ts";
 import { getLocalizedContent } from "../data/content.ts";
@@ -6,7 +7,6 @@ import { renderUnifiedHero } from "../utils/unifiedPage.ts";
 import { renderServiceSection, renderClosingSection } from "../components/businessSections.ts";
 import { mountSubpage } from "../components/pageLayout.ts";
 
-const BASE = import.meta.env.BASE_URL;
 
 /** internationalTrade 详情页：只负责取得业务数据和配置各公共组件，不再直接管理页面事件。 */
 export function renderInternationalTradePage(app: HTMLDivElement): () => void {
@@ -21,7 +21,7 @@ export function renderInternationalTradePage(app: HTMLDivElement): () => void {
       title: data.title,
       lead: data.lead,
       description: data.sourcingDescription,
-      image: `${BASE}assets/service-global.jpg`,
+      image: assets.international,
       imageAlt: view.imageAlt,
     }),
     // 业务卡片：只传入数据，布局由统一网格组件控制。
