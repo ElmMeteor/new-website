@@ -3,7 +3,8 @@ import { chromium } from "playwright";
 import { readFileSync } from "node:fs";
 
 // 在构建后的本地预览中测试真实 DOM；禁止向外部网站发送请求。
-const base = "http://127.0.0.1:4173/new-website/";
+// 由通用浏览器测试脚本传入预览地址；直接执行时默认测试根目录。
+const base = process.env.SITE_TEST_URL ?? "http://127.0.0.1:4173/";
 const read = file => JSON.parse(readFileSync(new URL("../public/data/" + file + ".json",import.meta.url),"utf8"));
 const common = read("common");
 const company = read("company");

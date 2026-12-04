@@ -129,7 +129,7 @@ test("failed request keeps input and restores submit button", async () => {
 });
 
 test("public configuration preserves deployment paths and contact timings", () => {
-  assert.equal(deploymentConfig.basePath,"/new-website/");
+  assert.equal(deploymentConfig.basePath,"./");
   assert.equal(deploymentConfig.devPort,8888);
   assert.equal(publicUrl("data/company.json","/new-website/"),"/new-website/data/company.json");
   assert.equal(publicUrl("/assets/logo-hd.png","/"),"/assets/logo-hd.png");

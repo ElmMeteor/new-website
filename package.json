@@ -7,14 +7,12 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist",
-    "test": "node --experimental-strip-types --test tests/*.test.mjs"
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test:browser": "node scripts/test-browser.mjs",
+    "handover": "npm run build && node scripts/prepare-handover.mjs"
   },
-  "homepage": "https://elmmeteor.github.io/new-website",
   "devDependencies": {
     "autoprefixer": "^10.4.27",
-    "gh-pages": "^6.3.0",
     "postcss": "^8.5.8",
     "tailwindcss": "^3.4.1",
     "typescript": "~5.9.3",

@@ -16,7 +16,7 @@
       "name": "Open Chrome",
       "type": "chrome",
       "request": "launch",
-      "url": "http://localhost:8888/new-website/",
+      "url": "http://localhost:8888/",
       "webRoot": "${workspaceFolder}"
     }
   ]

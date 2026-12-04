@@ -1,3 +1,4 @@
+# 仅当前代码托管环境的可选测试适配器，交付源码不包含此目录。
 name: Refactor checks
 on:
   push:
@@ -21,6 +22,18 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
+      # 验证独立交付源码：在不含原版本库/CI配置的副本中重新安装、测试、构建。
+      - name: Verify standalone handover source
+        run: |
+          npm run handover
+          release=$(find handover -mindepth 1 -maxdepth 1 -type d -name 'release-*' | head -n 1)
+          test -n "$release"
+          test -f "$release/dist/index.html"
+          cd "$release/source"
+          test ! -e .github && test ! -e .git && test ! -e .vscode
+          npm ci
+          npm test
+          npm run build
       # 输出完整审计结果；已知漏洞不会掩盖构建与测试结果，仍须单独评估。
       - name: Report dependency security advisories
         run: |
@@ -31,7 +44,7 @@ jobs:
   language-browser:
     # 固定与 Playwright 1.51.1 兼容的 Ubuntu 版本，避免 latest 升级导致浏览器依赖安装失败。
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -42,13 +55,9 @@ jobs:
       - run: npm run build
       - run: npm install --no-save --package-lock=false playwright@1.51.1
       - run: npx playwright install --with-deps chromium
-      - name: Test three languages in desktop and mobile viewports
-        run: |
-          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort > /tmp/koki-preview.log 2>&1 &
-          server=$!
-          trap 'kill "$server" 2>/dev/null || true' EXIT
-          node tests/language-browser.mjs
-          node tests/site-regression-browser.mjs
+      # 同一份 dist 在不同目录挂载，调用通用跨平台脚本，而不是 CI 专有测试命令。
+      - name: Test portable deployment and three languages
+        run: npm run test:browser
       # 保存真实页面截图供人工验收；不是与旧版进行像素级对比。
       - name: Upload regression screenshots
         if: always()

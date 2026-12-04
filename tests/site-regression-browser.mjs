@@ -1,9 +1,12 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { readFileSync, mkdirSync } from "node:fs";
+import { resolve, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 // 只测试本地构建产物。第三方字体、地图和邮件接口全部隔离，不产生真实外部访问。
-const base = "http://127.0.0.1:4173/new-website/";
+// 由通用浏览器测试脚本传入预览地址；直接执行时默认测试根目录。
+const base = process.env.SITE_TEST_URL ?? "http://127.0.0.1:4173/";
 const origin = new URL(base).origin;
 const read = name => JSON.parse(readFileSync(new URL("../public/data/" + name + ".json", import.meta.url), "utf8"));
 const common = read("common");
@@ -27,7 +30,8 @@ const routes = {
   "privacy-policy": common.privacy,
 };
 const anchors = ["hero","works","about","message","company","recruit","contact"];
-const screenshots = new URL("../test-results/screenshots/", import.meta.url);
+// 使用本机文件系统路径，兼容 Windows 和 Linux；各部署路径的截图分别保存。
+const screenshots = process.env.SITE_TEST_SCREENSHOT_DIR ? resolve(process.env.SITE_TEST_SCREENSHOT_DIR) : fileURLToPath(new URL("../test-results/screenshots/", import.meta.url));
 mkdirSync(screenshots, {recursive:true});
 
 for(let i=0;i<60;i++){
@@ -73,7 +77,7 @@ async function screenshot(page,name){
     scrollTo({top:0,behavior:"instant"});
     await frame();
   });
-  await page.screenshot({path:new URL(name+".png",screenshots).pathname,fullPage:true,animations:"disabled"});
+  await page.screenshot({path:join(screenshots,name+".png"),fullPage:true,animations:"disabled"});
 }
 
 /** 验证真实浏览器中的表单行为。拦截 POST，在本地生成成功、HTTP 错误和网络失败。 */

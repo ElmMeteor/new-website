@@ -1,8 +1,21 @@
 import type { Language } from "../types/company.ts";
 
-/** 运行时配置：Vite 提供实际部署路径，Node 测试没有 env 时使用根路径。 */
+/**
+ * 将构建配置转换为运行时站点根路径。
+ * 相对构建的资源根目录由当前入口文档地址决定，而不是由仓库名称决定；
+ * 保留显式指定的绝对路径，并且在 Node 单元测试中安全回退至根目录。
+ * Web 服务器应将目录请求重定向到以 / 结尾的 URL，或直接提供 index.html。
+ */
+export function resolveSiteBase(base: string, documentUrl?: string): string {
+  if (base === "./" || base === "." || base === "") {
+    return documentUrl ? new URL("./", documentUrl).pathname : "/";
+  }
+  return base.endsWith("/") ? base : base + "/";
+}
+
+/** 运行时配置：浏览器按实际入口目录解析资源和导航，Node 使用根路径。 */
 export const siteConfig = {
-  baseUrl: import.meta.env?.BASE_URL ?? "/",
+  baseUrl: resolveSiteBase(import.meta.env?.BASE_URL ?? "/", typeof window === "undefined" ? undefined : window.location.href),
   defaultLanguage: "ja" as Language,
   // 保留既有 JavaScript 判断阈值；CSS 媒体查询需与此保持一致。
   mobileBreakpoint: 768,
