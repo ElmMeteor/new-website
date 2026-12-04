@@ -5,6 +5,7 @@ import type { RecruitmentDetailRow, RecruitmentPageData } from "./types/siteData
 
 // 招聘文案与显示标题统一从招聘 JSON 获取。
 type RecruitmentContent = {
+  // 招聘状态、公告段落、图片说明与招聘表格字段。
   noticeTitle: string;
   noticeLines: string[];
   imageAlt: string;
@@ -17,6 +18,7 @@ type RecruitmentContent = {
   rows: RecruitmentDetailRow[];
 };
 
+/** 取得当前语言的招聘原始展示资料。 */
 export function getRecruitmentContent(): RecruitmentContent {
   return getLocalizedContent<RecruitmentContent>("recruitment");
 }
@@ -29,6 +31,7 @@ export function getRecruitmentPageData(): RecruitmentPageData {
     title: commonText("recruit"),
     noticeTitle: content.noticeTitle,
     noticeLines: content.noticeLines,
+    // 在招聘条件后追加公司联系方式，保证电话及邮箱变更能同步反映。
     rows: [
       ...content.rows,
       { label: company.labels.phone, values: [commonText("telephoneLabel") + " " + company.phone] },
