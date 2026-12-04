@@ -1,3 +1,4 @@
+import { siteConfig } from "../../config/site.ts";
 import { createScrollEffect, isMobileViewport, revealFadeUpElements, toggleHeaderScrolledState } from "../../utils/scroll.ts";
 
 /** 初始化首页视差与滚动显示效果，将清理函数交给首页统一管理。 */
@@ -19,7 +20,7 @@ export function initHomeScrollEffects(): () => void {
 
     pendingFadeItems.forEach((item) => {
       const itemTop = item.getBoundingClientRect().top;
-      if (itemTop < viewportHeight * 0.85) {
+      if (itemTop < viewportHeight * siteConfig.revealThreshold) {
         item.classList.remove("opacity-0", "translate-y-10");
         item.classList.add("opacity-100", "translate-y-0");
         revealedItems.push(item);
@@ -37,14 +38,14 @@ export function initHomeScrollEffects(): () => void {
 
       // 根据页面滚动距离调整首屏图片位置，形成原有视差效果。
       if (enableParallax && heroBg) {
-        heroBg.style.transform = `translateY(${scrollY * 0.1}px) scale(1.05)`;
+        heroBg.style.transform = `translateY(${scrollY * siteConfig.heroParallaxFactor}px) scale(${siteConfig.heroParallaxScale})`;
       }
 
       // 业务图片根据自身页面位置计算偏移，而不是使用统一的绝对距离。
       if (enableParallax) {
         workImages.forEach((image) => {
           const offset = image.getBoundingClientRect().top + scrollY;
-          image.style.transform = `translateY(${(scrollY - offset) * 0.15}px)`;
+          image.style.transform = `translateY(${(scrollY - offset) * siteConfig.workParallaxFactor}px)`;
         });
       }
 

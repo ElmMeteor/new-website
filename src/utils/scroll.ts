@@ -1,6 +1,7 @@
+import { siteConfig } from "../config/site.ts";
+
 // 淡入触发阈值和移动端图片/视差判断断点，与现有设计保持一致。
-const REVEAL_THRESHOLD = 0.85;
-const MOBILE_BREAKPOINT = 768;
+const { revealThreshold: REVEAL_THRESHOLD, mobileBreakpoint: MOBILE_BREAKPOINT } = siteConfig;
 
 /** 每次滚动计算传给页面的环境数据：滚动位置与视口高度。 */
 export type ScrollContext = {
@@ -77,7 +78,7 @@ export function toggleHeaderScrolledState(
   }
 
   // 子页面没有首屏大 Logo，使用原有的 16px 滚动阈值。
-  if (scrollY > 16) {
+  if (scrollY > siteConfig.subpageHeaderThreshold) {
     header.classList.add("scrolled");
   } else {
     header.classList.remove("scrolled");

@@ -1,3 +1,5 @@
+import { siteConfig } from "../config/site.ts";
+
 // 全站公开页面地址及首页锚点集中定义，保留已有 URL，兼容旧书签。
 export const ROUTES = {
   // 首页的七个锚点都对应 home 页面，不单独注册渲染器。
@@ -32,7 +34,7 @@ export function routeHash(key: RouteKey): string {
 }
 
 /** 使用部署根路径构建链接，兼容 GitHub Pages 子目录及本地测试。 */
-export function routeHref(key: RouteKey, base = import.meta.env?.BASE_URL ?? "/"): string {
+export function routeHref(key: RouteKey, base = siteConfig.baseUrl): string {
   return base + routeHash(key);
 }
 

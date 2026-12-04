@@ -1,148 +1,136 @@
-import { contactText } from "../../data.home.ts";
+import { contactConfig, contactFields, contactFormIds } from "../../config/contact.ts";
+import { contactText } from "../../data/contact.ts";
+import { contactService } from "../../services/contactService.ts";
+import type { ContactInput, ContactService } from "../../types/contact.ts";
+import { validateContact } from "../../validators/contact.ts";
 
-/** 绑定联系表单事件，保留现有输入验证、发送接口及反馈逻辑。
- * 业务验证与外部服务的进一步拆分将在后续阶段处理。
+/** 从当前表单读取控件，而不是全局搜索 ID，防止切换页面后误取新页面的节点。 */
+export function readContactInput(form: HTMLFormElement): ContactInput {
+  const value = (name: string): string => {
+    const field = form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement | null;
+    return field?.value ?? "";
+  };
+  const consent = form.elements.namedItem(contactFields.privacyConsent.name) as HTMLInputElement | null;
+  return {
+    company: value(contactFields.company.name),
+    name: value(contactFields.name.name),
+    email: value(contactFields.email.name),
+    phone: value(contactFields.phone.name),
+    message: value(contactFields.message.name),
+    privacyConsent: consent?.checked ?? false,
+  };
+}
+
+/**
+ * 绑定一个已挂载的表单。返回清理函数，由公共页面模板在离开页面时调用。
+ * 验证、HTTP 请求、文案分别交给独立模块；此处只管理输入、界面状态与生命周期。
+ * service 和 createPayload 可替换，便于在不访问网络的情况下测试交互。
  */
-export function initContactFormHandler(): void {
-  // 原实现延迟绑定表单事件；其定时器与请求清理在第六阶段完善。
-  setTimeout(() => {
-    const form = document.getElementById("contact-form");
-    if (!form) return;
+export function bindContactForm(
+  form: HTMLFormElement,
+  status: HTMLElement | null,
+  service: ContactService = contactService,
+  createPayload: () => FormData = () => new FormData(form),
+  text: typeof contactText = contactText,
+): () => void {
+  const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const originalText = button?.textContent || text("submit");
+  const originallyDisabled = button?.disabled ?? false;
 
-    // 类型断言：明确当前 DOM 元素为 HTML 表单。
-    const formElement = form as HTMLFormElement;
+  // pending 阻止重复请求；disposed 表明当前页面已卸载。
+  let pending = false;
+  let disposed = false;
+  let controller: AbortController | undefined;
+  let noticeTimer: ReturnType<typeof setTimeout> | undefined;
 
-    // 阻止浏览器默认提交，改为异步发送，并在当前页面显示处理结果。
-    formElement.addEventListener("submit", async function (event) {
-      event.preventDefault();
+  // 新提示出现时先取消旧定时器，防止旧错误提示的计时器隐藏新发送状态。
+  function cancelNotice(): void {
+    if (noticeTimer !== undefined) clearTimeout(noticeTimer);
+    noticeTimer = undefined;
+  }
 
-      // 缓存状态提示节点及按钮原文字，完成后恢复。
-      const statusDiv = document.getElementById("form-status");
-      const submitBtn = formElement.querySelector('button[type="submit"]');
-      const originalText = submitBtn?.textContent || contactText("submit");
+  function showStatus(message: string, state: "error" | "sending" | "success", duration?: number): void {
+    cancelNotice();
+    if (!status || disposed) return;
+    // 始终使用 textContent，第三方返回的错误字符串不会被当成 HTML 执行。
+    status.textContent = message;
+    status.className = state === "error" ? "mt-4 text-sm text-red-600"
+      : state === "success" ? "mt-4 text-sm text-green-600" : "mt-4 text-sm text-blue-600";
+    if (duration !== undefined) {
+      noticeTimer = setTimeout(() => {
+        noticeTimer = undefined;
+        if (!disposed) status.classList.add("hidden");
+      }, duration);
+    }
+  }
 
-      // ========== 取得输入值 ==========
-      const company =
-        (
-          document.getElementById("contact-company") as HTMLInputElement
-        )?.value.trim() || "";
-      const name =
-        (document.getElementById("name") as HTMLInputElement)?.value.trim() ||
-        "";
-      const email =
-        (document.getElementById("email") as HTMLInputElement)?.value.trim() ||
-        "";
-      const phone =
-        (document.getElementById("phone") as HTMLInputElement)?.value.trim() ||
-        "";
-      const isPrivacyConsentChecked =
-        (document.getElementById("privacy-consent") as HTMLInputElement)
-          ?.checked || false;
+  function setPending(value: boolean): void {
+    pending = value;
+    if (!button) return;
+    button.disabled = value || originallyDisabled;
+    button.textContent = value ? text("sending") : originalText;
+    form.setAttribute("aria-busy", String(value));
+  }
 
-      // ========== 1. 检查必填项 ==========
-      if (!company || !name || !email) {
-        if (statusDiv) {
-          statusDiv.classList.remove("hidden");
-          statusDiv.textContent =
-            contactText("required");
-          statusDiv.className = "mt-4 text-sm text-red-600";
-          setTimeout(() => statusDiv.classList.add("hidden"), 3000);
-        }
-        return;
+  async function submit(event: Event): Promise<void> {
+    event.preventDefault();
+    // 即使通过键盘或程序再次触发 submit，也不允许同时发送两次。
+    if (disposed || pending) return;
+
+    const error = validateContact(readContactInput(form));
+    if (error) {
+      showStatus(text(error), "error", contactConfig.validationNoticeMs);
+      return;
+    }
+
+    const request = new AbortController();
+    controller = request;
+    setPending(true);
+    showStatus(text("sending"), "sending");
+    try {
+      // 保留原有表单字段及隐藏参数；发送内容由浏览器 FormData 收集。
+      const result = await service.send(createPayload(), request.signal);
+
+      // 即使替换的服务忽略 AbortSignal，也不能更新已卸载页面。
+      if (disposed || request.signal.aborted) return;
+      if (result.kind === "success") {
+        showStatus(text("success"), "success", contactConfig.resultNoticeMs);
+        form.reset();
+      } else {
+        const message = result.kind === "failure" ? result.message || text("failure") : text("networkError");
+        showStatus(message, "error", contactConfig.resultNoticeMs);
       }
-
-      // ========== 2. 检查邮箱格式 ==========
-      const emailRegex = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
-      if (!emailRegex.test(email)) {
-        if (statusDiv) {
-          statusDiv.classList.remove("hidden");
-          statusDiv.textContent =
-            contactText("invalidEmail");
-          statusDiv.className = "mt-4 text-sm text-red-600";
-          setTimeout(() => statusDiv.classList.add("hidden"), 3000);
-        }
-        return;
+    } catch {
+      // 服务异常时保留输入，用户仍可在当前页面重试。
+      if (!disposed && !request.signal.aborted) {
+        showStatus(text("networkError"), "error", contactConfig.resultNoticeMs);
       }
+    } finally {
+      if (controller === request) controller = undefined;
+      if (!disposed) setPending(false);
+    }
+  }
 
-      // ========== 3. 检查日本手机或固定电话号码格式 ==========
-      // 日本电话号码格式：0XX-XXXX-XXXX 或 0XXXXXXXXXX。
-      const phoneRegex = /^0\d{1,4}-\d{1,4}-\d{4}$|^0\d{9,10}$/;
-      if (phone && !phoneRegex.test(phone)) {
-        if (statusDiv) {
-          statusDiv.classList.remove("hidden");
-          statusDiv.textContent =
-            contactText("invalidPhone");
-          statusDiv.className = "mt-4 text-sm text-red-600";
-          setTimeout(() => statusDiv.classList.add("hidden"), 3000);
-        }
-        return;
-      }
+  // mountPage 已同步插入 DOM，无需原来的 100ms 延迟绑定。
+  const onSubmit = (event: Event) => { void submit(event); };
+  form.addEventListener("submit", onSubmit);
 
-      // ========== 4. 检查是否同意隐私政策 ==========
-      if (!isPrivacyConsentChecked) {
-        if (statusDiv) {
-          statusDiv.classList.remove("hidden");
-          statusDiv.textContent =
-            contactText("consentRequired");
-          statusDiv.className = "mt-4 text-sm text-red-600";
-          setTimeout(() => statusDiv.classList.add("hidden"), 3000);
-        }
-        return;
-      }
+  return () => {
+    if (disposed) return;
+    disposed = true;
+    form.removeEventListener("submit", onSubmit);
+    cancelNotice();
+    // 尽力取消尚未完成的请求。取消浏览器请求不代表服务器一定没有收到消息。
+    controller?.abort();
+    controller = undefined;
+    setPending(false);
+  };
+}
 
-      // 更新发送中的状态提示。
-      if (statusDiv) {
-        statusDiv.classList.remove("hidden");
-        statusDiv.textContent = contactText("sending");
-        statusDiv.className = "mt-4 text-sm text-blue-600";
-      }
-      if (submitBtn) submitBtn.textContent = contactText("sending");
-
-      // 取得表单数据，保持原有 Formspree 请求参数。
-      const formData = new FormData(formElement);
-      // 保留现有请求参数，避免更改第三方表单服务行为。
-      formData.append("_next", "");
-
-      try {
-        // 请求第三方 Formspree 接口，发送 FormData，并要求返回 JSON。
-        const response = await fetch("https://formspree.io/f/xqegyzrb", {
-          method: "POST",
-          body: formData,
-          headers: {
-            Accept: "application/json",
-          },
-        });
-
-        // 成功时提示完成并清空输入；失败时显示服务返回的错误。
-        if (response.ok) {
-          if (statusDiv) {
-            statusDiv.textContent = contactText("success");
-            statusDiv.className = "mt-4 text-sm text-green-600";
-          }
-          formElement.reset();
-        } else {
-          // HTTP 错误与网络异常不同，优先采用服务端错误说明。
-          const errorData = await response.json();
-          if (statusDiv) {
-            statusDiv.textContent =
-              errorData.error || contactText("failure");
-            statusDiv.className = "mt-4 text-sm text-red-600";
-          }
-        }
-      // 无法完成请求或解析响应时，显示网络异常提示。
-      } catch (error) {
-        if (statusDiv) {
-          statusDiv.textContent =
-            contactText("networkError");
-          statusDiv.className = "mt-4 text-sm text-red-600";
-        }
-      // 无论成功失败都恢复按钮文字，稍后隐藏状态消息。
-      } finally {
-        if (submitBtn) submitBtn.textContent = originalText;
-        setTimeout(() => {
-          if (statusDiv) statusDiv.classList.add("hidden");
-        }, 5000);
-      }
-    });
-  }, 100);
+/** 首页入口：取得当前页面控件并返回清理函数；缺少表单时安全返回。 */
+export function initContactFormHandler(): () => void {
+  const form = document.getElementById(contactFormIds.form) as HTMLFormElement | null;
+  if (!form) return () => {};
+  const status = document.getElementById(contactFormIds.status);
+  return bindContactForm(form, status);
 }

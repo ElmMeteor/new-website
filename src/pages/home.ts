@@ -26,11 +26,8 @@ export function renderHomePage(app: HTMLDivElement): () => void {
     initializeScroll: initHomeScrollEffects,
     initializeExtras: [
       initHomeAnchorNavigation,
-      () => {
-        // 表单内部定时器与请求的生命周期将在第六阶段统一完善。
-        initContactFormHandler();
-        return () => {};
-      },
+      // 表单返回自己的清理函数，页面切换时取消监听、定时器和请求。
+      initContactFormHandler,
     ],
   });
 }
