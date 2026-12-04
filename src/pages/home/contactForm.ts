@@ -3,6 +3,7 @@ import { contactText } from "../../data/contact.ts";
 import { contactService } from "../../services/contactService.ts";
 import type { ContactInput, ContactService } from "../../types/contact.ts";
 import { validateContact } from "../../validators/contact.ts";
+import { getCurrentLanguage } from "../../i18n/language.ts";
 
 /** 从当前表单读取控件，而不是全局搜索 ID，防止切换页面后误取新页面的节点。 */
 export function readContactInput(form: HTMLFormElement): ContactInput {
@@ -24,13 +25,12 @@ export function readContactInput(form: HTMLFormElement): ContactInput {
 /**
  * 绑定一个已挂载的表单。返回清理函数，由公共页面模板在离开页面时调用。
  * 验证、HTTP 请求、文案分别交给独立模块；此处只管理输入、界面状态与生命周期。
- * service 和 createPayload 可替换，便于在不访问网络的情况下测试交互。
+ * service 和文案函数可注入以验证控制器，不增加运行时演示功能。
  */
 export function bindContactForm(
   form: HTMLFormElement,
   status: HTMLElement | null,
   service: ContactService = contactService,
-  createPayload: () => FormData = () => new FormData(form),
   text: typeof contactText = contactText,
 ): () => void {
   const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
@@ -52,7 +52,7 @@ export function bindContactForm(
   function showStatus(message: string, state: "error" | "sending" | "success", duration?: number): void {
     cancelNotice();
     if (!status || disposed) return;
-    // 始终使用 textContent，第三方返回的错误字符串不会被当成 HTML 执行。
+    // 只显示本站三语文案，使用 textContent 避免将文本当成 HTML。
     status.textContent = message;
     status.className = state === "error" ? "mt-4 text-sm text-red-600"
       : state === "success" ? "mt-4 text-sm text-green-600" : "mt-4 text-sm text-blue-600";
@@ -69,7 +69,7 @@ export function bindContactForm(
     // 路由器使用 aria-busy 判断是否允许切换语言，即使按钮缺失也保持状态准确。
     form.setAttribute("aria-busy", String(value));
     if (!button) return;
-    button.disabled = value || originallyDisabled;
+    button.disabled = value || originallyDisabled || !service.available;
     button.textContent = value ? text("sending") : originalText;
   }
 
@@ -78,7 +78,13 @@ export function bindContactForm(
     // 即使通过键盘或程序再次触发 submit，也不允许同时发送两次。
     if (disposed || pending) return;
 
-    const error = validateContact(readContactInput(form));
+    // 未启用时即使程序触发 submit 也不得验证或发送用户资料。
+    if (!service.available) {
+      showStatus(text("unavailable"), "error");
+      return;
+    }
+    const input = readContactInput(form);
+    const error = validateContact(input);
     if (error) {
       showStatus(text(error), "error", contactConfig.validationNoticeMs);
       return;
@@ -89,8 +95,8 @@ export function bindContactForm(
     setPending(true);
     showStatus(text("sending"), "sending");
     try {
-      // 保留原有表单字段及隐藏参数；发送内容由浏览器 FormData 收集。
-      const result = await service.send(createPayload(), request.signal);
+      // 从验证通过的输入生成明确的 JSON 契约，不发送 DOM 隐藏参数或私人服务字段。
+      const result = await service.send({ ...input, language: getCurrentLanguage() }, request.signal);
 
       // 即使替换的服务忽略 AbortSignal，也不能更新已卸载页面。
       if (disposed || request.signal.aborted) return;
@@ -98,8 +104,7 @@ export function bindContactForm(
         showStatus(text("success"), "success", contactConfig.resultNoticeMs);
         form.reset();
       } else {
-        const message = result.kind === "failure" ? result.message || text("failure") : text("networkError");
-        showStatus(message, "error", contactConfig.resultNoticeMs);
+        showStatus(text(result.kind), "error", result.kind === "unavailable" ? undefined : contactConfig.resultNoticeMs);
       }
     } catch {
       // 服务异常时保留输入，用户仍可在当前页面重试。
@@ -112,6 +117,8 @@ export function bindContactForm(
     }
   }
 
+  // 默认无后端时永久禁用按钮；保留事件防护，防止程序提交绕过按钮。
+  if (!service.available && button) button.disabled = true;
   // mountPage 已同步插入 DOM，无需原来的 100ms 延迟绑定。
   const onSubmit = (event: Event) => { void submit(event); };
   form.addEventListener("submit", onSubmit);

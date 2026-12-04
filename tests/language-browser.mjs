@@ -49,11 +49,11 @@ try {
     assert.equal(await page.locator("#contact-company").inputValue(),"Example Draft");
     assert.equal(await page.locator("#contact-message").inputValue(),"Draft text");
     assert.equal(await page.locator("#privacy-consent").isChecked(),true);
-    assert.equal(await page.locator('input[name="_language"]').inputValue(),"zh");
+    assert.equal(await page.locator('#contact-form button[type="submit"]').isDisabled(),true);
     assert.equal(await page.evaluate(()=>location.hash),originalHash);
     await language("en");
     assert.equal(await page.locator("#contact-company").inputValue(),"Example Draft");
-    assert.equal(await page.locator('input[name="_language"]').inputValue(),"en");
+    assert.equal(await page.locator('#contact-form button[type="submit"]').isDisabled(),true);
     await page.reload();
     await selector.waitFor();
     assert.equal(await selector.inputValue(),"en");

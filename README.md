@@ -27,7 +27,7 @@ npx.cmd playwright install chromium
 npm.cmd run test:browser
 ```
 
-浏览器测试使用同一份 dist，验证根目录及两种子目录挂载；第三方接口使用模拟响应，截图位于 test-results/screenshots/。Linux 如缺少 Chromium 系统依赖，可使用 npx playwright install --with-deps chromium。测试完毕可重新执行 npm.cmd ci 恢复锁定依赖。
+浏览器测试使用同一份 dist，验证根目录及两种子目录挂载；联系表单默认关闭，外部请求隔离，截图位于 test-results/screenshots/。Linux 如缺少 Chromium 系统依赖，可使用 npx playwright install --with-deps chromium。测试完毕可重新执行 npm.cmd ci 恢复锁定依赖。
 
 ## 2. 工程结构
 
@@ -45,7 +45,7 @@ src/
   pages/home/      首页七个区域及专用交互
   repositories/    公司资料访问接口与 JSON 实现
   router/          路由、导航及滚动位置
-  services/        第三方联系表单服务
+  services/        公司后端联系表单 HTTP 接口
   styles/          分模块 CSS
   types/           数据模型
   utils/           公共布局、滚动、菜单、安全转义
@@ -87,6 +87,7 @@ JSON 三语集中在同一字段，公共数据只维护一次。资本金按日
 - [路由和导航](docs/routing.md)
 - [公共组件](docs/page-components.md)
 - [联系表单与配置](docs/contact-and-config.md)
+- [联系表单后端接口规格](docs/contact-api.md)
 - [语言切换](docs/language.md)
 - [清理与依赖安全](docs/cleanup.md)
 - [代码注释规范](docs/code-comments.md)
@@ -103,4 +104,4 @@ JSON 三语集中在同一字段，公共数据只维护一次。资本金按日
 npm.cmd run handover
 ```
 
-命令生成 handover/release-*/source（可继续维护的完整源码）和 handover/release-*/dist（静态网站）。交付目录不包含个人版本库、平台专用 CI、编辑器配置或 node_modules。接手者只需要 Node.js/npm（开发时）和普通静态服务器（上线时），不需要原作者的代码托管账号。联系表单、地图及外部字体仍使用现有外部服务，迁移时需确认服务权限。具体步骤见 [通用部署与交付](docs/deployment.md)。
+命令生成 handover/release-*/source（可继续维护的完整源码）和 handover/release-*/dist（静态网站）。交付目录不包含个人版本库、平台专用 CI、编辑器配置或 node_modules。接手者只需要 Node.js/npm（开发时）和普通静态服务器（上线时），不需要原作者的代码托管账号。联系表单默认未启用，正式发送需由公司接入后端；地图及外部字体仍需对应服务。具体步骤见 [通用部署与交付](docs/deployment.md)。

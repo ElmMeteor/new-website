@@ -8,7 +8,7 @@ export function captureContactDraft(root: HTMLElement): ContactInput | undefined
   return form ? readContactInput(form) : undefined;
 }
 
-/** 在新语言的 DOM 中恢复输入值及同意状态；隐藏的语言、主题仍使用新页面生成的值。 */
+/** 在新语言的 DOM 中恢复输入值及同意状态；实际提交时使用全站当前语言，无需恢复隐藏参数。 */
 export function restoreContactDraft(root: HTMLElement, draft: ContactInput | undefined): void {
   if (!draft) return;
   const form = root.querySelector<HTMLFormElement>("#" + contactFormIds.form);

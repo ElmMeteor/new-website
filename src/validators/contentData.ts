@@ -124,7 +124,7 @@ const contactFields = {
   ...texts("info", "subtitle", "addressLabel", "hoursLabel", "formTitle", "companyName", "name",
     "companyPlaceholder", "namePlaceholder", "emailPlaceholder", "phonePlaceholder", "message",
     "messagePlaceholder", "submit", "required", "invalidEmail", "invalidPhone", "consentRequired",
-    "sending", "success", "failure", "networkError", "mapTitle"),
+    "sending", "success", "failure", "networkError", "unavailable", "mapTitle"),
   consent: localized(["privacy"]),
 };
 export type CommonText = keyof typeof commonFields;

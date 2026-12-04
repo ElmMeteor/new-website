@@ -42,7 +42,7 @@ for(let i=0;i<60;i++){
 
 const browser = await chromium.launch({headless:true});
 
-/** 为每种视口创建独立浏览器环境。外部访问默认禁止，表单测试再单独模拟指定 URL。 */
+/** 为每种视口创建独立浏览器环境。外部访问默认禁止，不发送真实咨询。 */
 async function contextFor(viewport){
   const context=await browser.newContext({viewport,reducedMotion:"reduce"});
   await context.route("**/*",route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
@@ -80,66 +80,29 @@ async function screenshot(page,name){
   await page.screenshot({path:join(screenshots,name+".png"),fullPage:true,animations:"disabled"});
 }
 
-/** 验证真实浏览器中的表单行为。拦截 POST，在本地生成成功、HTTP 错误和网络失败。 */
+/** 当前交付版尚无公司后端：验证明确提示、禁止发送及无隐藏网络请求。 */
 async function testForm(page,lang){
-  let calls=0,mode="failure",release;
-  const gate=new Promise(resolve=>{release=resolve;});
-  const endpoint="https://formspree.io/f/xqegyzrb";
-  await page.route(endpoint,async route=>{
-    calls++;
-    const request=route.request();
-    assert.equal(request.method(),"POST");
-    const body=request.postData()??"";
-    assert.ok(body.includes("Regression Test"));
-    assert.match(body,/name="_language"\r?\n\r?\n/);
-    assert.ok(body.includes("\r\n"+lang+"\r\n")||body.includes("\n"+lang+"\n"));
-    if(mode==="network"){await route.abort();return;}
-    if(mode==="success")await gate;
-    await route.fulfill({status:mode==="success"?200:422,contentType:"application/json",headers:{"access-control-allow-origin":"*"},body:mode==="success"?'{}':'{"error":"Mock rejection"}'});
-  });
   const form=page.locator("#contact-form");
   const button=form.locator('button[type="submit"]');
   const status=page.locator("#form-status");
-  try{
+  assert.equal(await button.isDisabled(),true);
+  assert.equal(await status.textContent(),contact.unavailable[lang]);
+  assert.equal(await status.isVisible(),true);
+  // 直接触发事件也不能向服务器发送数据；真实 HTTP 契约由独立单元测试验证。
+  const requests=[];
+  const track=request=>{if(request.method()==="POST")requests.push(request.url());};
+  page.on("request",track);
+  try {
     await page.locator("#contact-company").fill("Regression Test");
     await page.locator("#name").fill("Test User");
     await page.locator("#email").fill("test@example.invalid");
-    await page.locator("#phone").fill("invalid");
-    await page.locator("#contact-message").fill("Mock only");
     await page.locator("#privacy-consent").check();
-    await button.click();
-    await page.waitForFunction(expected=>document.querySelector("#form-status")?.textContent===expected,contact.invalidPhone[lang]);
-    assert.equal(calls,0);
-    await page.locator("#phone").fill("092-000-0000");
-    await button.click();
-    await page.waitForFunction(()=>document.querySelector("#form-status")?.textContent==="Mock rejection");
-    assert.equal(await page.locator("#contact-company").inputValue(),"Regression Test");
-    assert.equal(await button.isEnabled(),true);
-
-    mode="network";
-    await button.click();
-    await page.waitForFunction(expected=>document.querySelector("#form-status")?.textContent===expected,contact.networkError[lang]);
-    assert.equal(await page.locator("#contact-message").inputValue(),"Mock only");
-
-    mode="success";
-    await button.click();
-    await page.waitForFunction(()=>document.querySelector("#contact-form")?.getAttribute("aria-busy")==="true");
-    assert.equal(await button.isDisabled(),true);
-    // 直接触发第二次 submit 也必须被 pending 拦截，不仅依靠禁用按钮。
     await form.evaluate(node=>node.dispatchEvent(new Event("submit",{cancelable:true,bubbles:true})));
-    const other=lang==="en"?"zh":"en";
-    await page.locator("#site-language").selectOption(other);
-    assert.equal(await page.locator("#site-language").inputValue(),lang);
-    assert.equal(await page.locator("#site-language-notice").textContent(),common.languageBusy[lang]);
-    release();
-    await page.waitForFunction(expected=>document.querySelector("#form-status")?.textContent===expected,contact.success[lang]);
-    assert.equal(await page.locator("#contact-company").inputValue(),"");
-    assert.equal(await button.isEnabled(),true);
-    assert.equal(calls,3,"exactly three mocked HTTP requests");
-  }finally{
-    release();
-    await page.unroute(endpoint);
-  }
+    assert.equal(await status.textContent(),contact.unavailable[lang]);
+    assert.equal(await button.isDisabled(),true);
+    assert.equal(await page.locator("#contact-company").inputValue(),"Regression Test");
+    assert.deepEqual(requests,[]);
+  } finally { page.off("request",track); }
 }
 
 /** 主回归矩阵：两种代表性屏幕、三种语言、七个页面，共 42 个页面组合。 */
@@ -231,7 +194,7 @@ try{
         assert.equal(await page.locator("#site-language").inputValue(),lang);
         assert.deepEqual(errors,[]);
         assert.deepEqual(localFailures,[]);
-        console.log("Site regression passed:",viewport.width,lang,"7 pages, navigation, mocked form");
+        console.log("Site regression passed:",viewport.width,lang,"7 pages, navigation, disabled contact form");
       }finally{await context.close();}
     }
   }

@@ -118,5 +118,10 @@
     "ja": "会社所在地の地図",
     "zh": "公司所在地地图",
     "en": "Company location map"
+  },
+  "unavailable": {
+    "ja": "現在、お問い合わせフォームからの送信はご利用いただけません。お電話にてお問い合わせください。",
+    "zh": "目前无法通过联系表单发送咨询，请通过电话联系我们。",
+    "en": "The contact form is currently unavailable. Please contact us by phone."
   }
 }
