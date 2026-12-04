@@ -1,3 +1,4 @@
+import { routeId } from "../../router/routes.ts";
 import { escapeHtml } from "../../utils/escapeHtml.ts";
 import { isMobileViewport } from "../../utils/scroll.ts";
 import { CONTENT_SHELL_CLASS } from "../../utils/page.ts";
@@ -9,7 +10,7 @@ export function renderAboutSection(): string {
   const renderImages = !isMobileViewport();
 
   return `
-    <section id="about" class="koki-vision ${HOME_SECTION_CLASS}">
+    <section id="${routeId("vision")}" class="koki-vision ${HOME_SECTION_CLASS}">
       <div class="${CONTENT_SHELL_CLASS} koki-vision-grid">
         ${renderImages ? `
           <div class="koki-vision-image fade-up opacity-0 translate-y-10">

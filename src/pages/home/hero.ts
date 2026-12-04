@@ -1,3 +1,4 @@
+import { routeId } from "../../router/routes.ts";
 import { getCompanyOverview } from "../../data/companyView.ts";
 import { escapeHtml } from "../../utils/escapeHtml.ts";
 import { isMobileViewport } from "../../utils/scroll.ts";
@@ -17,7 +18,7 @@ export function renderHeroSection(): string {
   const renderImages = !isMobileViewport();
 
   return `
-    <section id="hero" class="hero-section koki-hero bg-white relative overflow-hidden">
+    <section id="${routeId("hero")}" class="hero-section koki-hero bg-white relative overflow-hidden">
       <div class="koki-mobile-gold-flow" aria-hidden="true">
         <span class="koki-mobile-gold-curve koki-mobile-gold-curve-a"></span>
         <span class="koki-mobile-gold-curve koki-mobile-gold-curve-b"></span>

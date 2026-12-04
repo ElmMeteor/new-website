@@ -1,3 +1,4 @@
+import { routeId } from "../../router/routes.ts";
 import { getCompanyOverview } from "../../data/companyView.ts";
 import { escapeHtml } from "../../utils/escapeHtml.ts";
 import { CONTENT_SHELL_CLASS, renderSectionHeading } from "../../utils/page.ts";
@@ -9,7 +10,7 @@ import { commonText } from "../../data/common.ts";
 export function renderContactSection(): string {
   const company = getCompanyOverview();
   return `
-    <section id="contact" class="${HOME_SECTION_CLASS} bg-gray-50">
+    <section id="${routeId("contact")}" class="${HOME_SECTION_CLASS} bg-gray-50">
       <div class="${CONTENT_SHELL_CLASS}">
         ${renderSectionHeading(contact.title, contactText("subtitle"))}
         <div class="mt-8 flex flex-col gap-10 md:grid md:grid-cols-2 md:gap-8 w-full max-w-5xl mx-auto">

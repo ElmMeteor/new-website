@@ -9,8 +9,8 @@ test("home page composes independent sections in the approved order", () => {
   const entry = read("src/pages/home.ts");
   const sections = [
     ["hero", "renderHeroSection", "hero"],
-    ["services", "renderWorksSection", "works"],
-    ["vision", "renderAboutSection", "about"],
+    ["services", "renderWorksSection", "services"],
+    ["vision", "renderAboutSection", "vision"],
     ["message", "renderMessageSection", "message"],
     ["company", "renderCompanyOverviewSection", "company"],
     ["recruit", "renderRecruitSection", "recruit"],
@@ -21,7 +21,7 @@ test("home page composes independent sections in the approved order", () => {
   for (const [file, fn, id] of sections) {
     const source = read("src/pages/home/" + file + ".ts");
     assert.ok(source.includes("export function " + fn + "("));
-    assert.ok(source.includes('id="' + id + '"'));
+    assert.ok(source.includes('id="${routeId("' + id + '")}"'));
     const index = entry.indexOf("${" + fn + "()}");
     assert.ok(index > last, fn + " is missing or out of order");
     last = index;

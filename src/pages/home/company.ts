@@ -1,3 +1,4 @@
+import { routeId } from "../../router/routes.ts";
 import { getCompanyOverview } from "../../data/companyView.ts";
 import { escapeHtml } from "../../utils/escapeHtml.ts";
 import { CONTENT_SHELL_CLASS } from "../../utils/page.ts";
@@ -8,7 +9,7 @@ export function renderCompanyOverviewSection(): string {
   const company = getCompanyOverview();
   const { labels } = company;
   return `
-    <section id="company" class="koki-company ${HOME_SECTION_CLASS}">
+    <section id="${routeId("company")}" class="koki-company ${HOME_SECTION_CLASS}">
       <div class="${CONTENT_SHELL_CLASS} koki-company-grid">
         <div class="fade-up opacity-0 translate-y-10">
           <p class="koki-eyebrow">${escapeHtml(labels.eyebrow)}</p>

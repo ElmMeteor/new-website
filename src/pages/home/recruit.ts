@@ -1,4 +1,4 @@
-import { routeHref } from "../../router/routes.ts";
+import { routeId, routeHref } from "../../router/routes.ts";
 import { getCompanyOverview } from "../../data/companyView.ts";
 import { escapeHtml } from "../../utils/escapeHtml.ts";
 import { isMobileViewport } from "../../utils/scroll.ts";
@@ -13,7 +13,7 @@ export function renderRecruitSection(): string {
   const renderImages = !isMobileViewport();
 
   return `
-    <section id="recruit" class="koki-recruit">
+    <section id="${routeId("recruit")}" class="koki-recruit">
       <div class="koki-recruit-copy fade-up opacity-0 translate-y-10">
         <p class="koki-eyebrow">${escapeHtml(commonText("recruitEyebrow"))}</p>
         <h2><span>${renderHighlight(getHomeContent().recruit.firstLine, getHomeContent().future)}</span><span>${renderHighlight(getHomeContent().recruit.secondLine, getHomeContent().future)}</span></h2>
