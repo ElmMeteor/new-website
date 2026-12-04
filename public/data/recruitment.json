@@ -79,9 +79,9 @@
       },
       "values": [
         {
-          "ja": "ソフトウェア開発（C/C++/C#、Java、Oracle、.NET、Python、PHP）",
-          "zh": "软件开发（C/C++/C#、Java、Oracle、.NET、Python、PHP）",
-          "en": "Software development (C/C++/C#, Java, Oracle, .NET, Python, PHP)"
+          "ja": "ソフトウェア開発（TypeScript、Java、JavaScript、C#/.NET、Python、C++ 等）",
+          "zh": "软件开发（TypeScript、Java、JavaScript、C#/.NET、Python、C++ 等）",
+          "en": "Software development (TypeScript, Java, JavaScript, C#/.NET, Python, C++, etc.)"
         }
       ]
     },
