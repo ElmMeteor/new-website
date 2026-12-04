@@ -1964,3 +1964,15 @@ body {
 .privacy-policy-banner {
   background: linear-gradient(150deg, #f6f8fb 0%, #eef2f7 100%);
 }
+
+/* 本次图片替换：只调整新图片的取景位置，保持其他业务及移动端布局不变。 */
+.koki-hero-media .hero-bg { object-position: 76% center; }
+.koki-service-image img[src$="service-system-analytics.jpg"],
+#system-development .dx-hero-image img { object-position: 28% center; }
+.koki-service-image img[src$="service-dx-partnership.jpg"],
+#it-dx-support .dx-hero-image img { object-position: 65% center; }
+/* 办公楼图片完整显示，避免竖向容器裁切建筑。 */
+.koki-recruit-image,
+#recruitment .dx-hero-image { background: #171717; }
+.koki-recruit-image img,
+#recruitment .dx-hero-image img { object-fit: contain; }

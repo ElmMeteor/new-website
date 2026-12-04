@@ -4,7 +4,7 @@ const BASE = import.meta.env.BASE_URL;
 
 export const hero = {
   title: "ITで、企業の未来をつくる。",
-  image: `${BASE}assets/hero-it-team.jpg`,
+  image: `${BASE}assets/hero-ai-technology.jpg`,
   logo: `${BASE}assets/logo-hd.png`,
   slogan: "株式会社弘毅インターナショナルは、システム開発・IT人材・DX支援を通じて、お客様の業務効率化と事業成長をサポートします。",
 };
@@ -40,7 +40,7 @@ export const works: Project[] = [
     englishTitle: "SYSTEM DEVELOPMENT",
     description: "設計・開発から保守・運用、品質検証まで、お客様の業務に寄り添うシステムをご提供します。",
     items: ["Webシステム開発", "業務システム開発", "アプリケーション開発", "保守・運用", "システム改修", "テスト・品質検証"],
-    image: `${BASE}assets/service-system.jpg`,
+    image: `${BASE}assets/service-system-analytics.jpg`,
     link: `${BASE}#system-development`,
   },
   {
@@ -48,7 +48,7 @@ export const works: Project[] = [
     englishTitle: "IT / DX SUPPORT",
     description: "ITの活用によって業務を見直し、企業の継続的な成長と変革を支援します。",
     items: ["業務効率化", "DX導入支援", "ITコンサルティング", "AI活用支援", "クラウド活用", "データ活用"],
-    image: `${BASE}assets/service-dx.jpg`,
+    image: `${BASE}assets/service-dx-partnership.jpg`,
     link: `${BASE}#it-dx-support`,
     reverse: true,
   },

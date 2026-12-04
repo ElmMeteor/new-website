@@ -15,7 +15,7 @@ export const recruitmentPageData: RecruitmentPageData = {
     },
     {
       label: "業務内容",
-      values: ["ソフトウェア開発（C/C++/C#、Java、Oracle、.NET、Python、PHP）"],
+      values: ["ソフトウェア開発（TypeScript、Java、JavaScript、C#/.NET、Python、C++ 等）"],
     },
     {
       label: "雇用形態",

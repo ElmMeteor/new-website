@@ -23,8 +23,8 @@ function renderHeroSection(): string {
     title: recruitmentPageData.title,
     lead: recruitmentPageData.noticeTitle,
     description: recruitmentPageData.noticeLines[0],
-    image: `${BASE}assets/recruit-team.jpg`,
-    imageAlt: "求人情報のイメージ",
+    image: `${BASE}assets/recruit-office-building.jpg`,
+    imageAlt: "JRJP博多ビルの外観",
   });
 }
 

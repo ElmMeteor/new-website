@@ -23,8 +23,8 @@ function renderHeroSection(): string {
     title: systemDevelopment.title,
     lead: "開発から運用まで、業務に寄り添うシステムをご提供します。",
     description: systemDevelopment.vision[0],
-    image: `${BASE}assets/service-system.jpg`,
-    imageAlt: "システム開発事業のイメージ",
+    image: `${BASE}assets/service-system-analytics.jpg`,
+    imageAlt: "データ分析とシステム開発のイメージ",
   });
 }
 

@@ -23,8 +23,8 @@ function renderHeroSection(): string {
     title: itDxSupportData.title,
     lead: itDxSupportData.lead,
     description: itDxSupportData.introduction,
-    image: `${BASE}assets/service-dx.jpg`,
-    imageAlt: "IT・DX支援のイメージ",
+    image: `${BASE}assets/service-dx-partnership.jpg`,
+    imageAlt: "ビジネスパートナーシップのイメージ",
   });
 }
 

@@ -61,7 +61,7 @@ function renderHeroSection(): string {
         </div>
         ${renderImages ? `
           <div class="koki-hero-media fade-up opacity-0 translate-y-10 home-hero-media-reveal">
-            <img src="${hero.image}" alt="弘毅インターナショナルの企業理念" class="hero-bg">
+            <img src="${hero.image}" alt="AIチップを手に持つテクノロジーイメージ" class="hero-bg">
           </div>` : ""}
       </div>
     </section>
@@ -194,7 +194,7 @@ function renderRecruitSection(): string {
         <div class="koki-recruit-tags"><span>エンジニア</span><span>システム開発</span><span>未経験者</span><span>経験者</span><span>外国人IT人材</span></div>
         <a href="${BASE}#recruitment" class="btn-primary">採用情報を見る</a>
       </div>
-      ${renderImages ? `<div class="koki-recruit-image"><img src="${BASE}assets/recruit-team.jpg" alt="採用情報"></div>` : ""}
+      ${renderImages ? `<div class="koki-recruit-image"><img src="${BASE}assets/recruit-office-building.jpg" alt="JRJP博多ビルの外観"></div>` : ""}
     </section>
   `;
 }
