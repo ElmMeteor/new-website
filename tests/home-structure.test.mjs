@@ -16,17 +16,17 @@ test("home page composes independent sections in the approved order", () => {
     ["recruit", "renderRecruitSection", "recruit"],
     ["contact", "renderContactSection", "contact"],
   ];
-  let last = entry.indexOf("${renderHeader(true)}");
+  let last = entry.indexOf("return mountPage(app, [");
   assert.ok(last >= 0);
   for (const [file, fn, id] of sections) {
     const source = read("src/pages/home/" + file + ".ts");
     assert.ok(source.includes("export function " + fn + "("));
     assert.ok(source.includes('id="${routeId("' + id + '")}"'));
-    const index = entry.indexOf("${" + fn + "()}");
+    const index = entry.indexOf(fn + "(),", last);
     assert.ok(index > last, fn + " is missing or out of order");
     last = index;
   }
-  assert.ok(entry.indexOf("${renderFooter()}") > last);
+  assert.ok(entry.indexOf("isHome: true", last) > last);
 });
 
 // 检查 CSS 入口引用的模块真实存在，且没有重复导入。

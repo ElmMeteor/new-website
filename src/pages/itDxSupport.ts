@@ -1,97 +1,41 @@
 import { routeId, routeHref } from "../router/routes.ts";
 import { commonText } from "../data/common.ts";
 import { getLocalizedContent } from "../data/content.ts";
-import { escapeHtml } from "../utils/escapeHtml.ts";
-import { renderHeader } from "../components/header";
-import { renderFooter } from "../components/footer";
-import { itDxSupportData } from "../data";
-import { initHeaderMobileMenu } from "../utils/headerMenu";
-import {
-  CONTENT_SHELL_CLASS,
-  PAGE_SECTION_CLASS,
-  createStandardPageScrollEffect,
-} from "../utils/page.ts";
-import {
-  renderUnifiedHero,
-  renderUnifiedSectionHeading,
-} from "../utils/unifiedPage.ts";
-
-// 页面专用标题与图片说明来自同一业务 JSON。
-function presentation() { return getLocalizedContent<{ presentation: Record<"imageAlt" | "supportEyebrow" | "servicesHeading" | "closingHeading", string> }>("itDxSupport").presentation; }
+import { itDxSupportData } from "../data.itDxSupport.ts";
+import { renderUnifiedHero } from "../utils/unifiedPage.ts";
+import { renderServiceSection, renderClosingSection } from "../components/businessSections.ts";
+import { mountSubpage } from "../components/pageLayout.ts";
 
 const BASE = import.meta.env.BASE_URL;
-let cleanupItDxScrollEffect: (() => void) | null = null;
-let cleanupItDxHeaderMenu: (() => void) | null = null;
 
-function renderHeroSection(): string {
-  return renderUnifiedHero({
-    id: routeId("itDxSupport"),
-    eyebrow: itDxSupportData.englishTitle,
-    title: itDxSupportData.title,
-    lead: itDxSupportData.lead,
-    description: itDxSupportData.introduction,
-    image: `${BASE}assets/service-dx.jpg`,
-    imageAlt: presentation().imageAlt,
-  });
-}
-
-function renderServicesSection(): string {
-  return `
-    <section class="${PAGE_SECTION_CLASS} dx-services">
-      <div class="${CONTENT_SHELL_CLASS} dx-content-shell">
-        ${renderUnifiedSectionHeading(presentation().supportEyebrow, presentation().servicesHeading)}
-        <div class="dx-service-grid">
-          ${itDxSupportData.services
-            .map(
-              (service) => `
-                <article class="dx-service-card fade-up opacity-0 translate-y-10">
-                  <h3>${escapeHtml(service.title)}</h3>
-                  <p>${escapeHtml(service.description)}</p>
-                </article>
-              `,
-            )
-            .join("")}
-        </div>
-      </div>
-    </section>
-  `;
-}
-
-function renderClosingSection(): string {
-  return `
-    <section class="${PAGE_SECTION_CLASS} dx-closing">
-      <div class="${CONTENT_SHELL_CLASS} dx-content-shell">
-        <div class="dx-closing-panel fade-up opacity-0 translate-y-10">
-          <p class="dx-eyebrow">${escapeHtml(commonText("consultation"))}</p>
-          <h2>${escapeHtml(presentation().closingHeading)}</h2>
-          <p>${escapeHtml(itDxSupportData.closing)}</p>
-          <a href="${routeHref("contact")}" class="btn-primary">${escapeHtml(commonText("contact"))}</a>
-        </div>
-      </div>
-    </section>
-  `;
-}
-
-export function renderItDxSupportPage(): () => void {
-  cleanupItDxScrollEffect?.();
-  cleanupItDxHeaderMenu?.();
-
-  const app = document.querySelector<HTMLDivElement>("#app")!;
-  app.innerHTML = `
-    ${renderHeader(false)}
-    ${renderHeroSection()}
-    ${renderServicesSection()}
-    ${renderClosingSection()}
-    ${renderFooter()}
-  `;
-
-  cleanupItDxScrollEffect = createStandardPageScrollEffect();
-  cleanupItDxHeaderMenu = initHeaderMobileMenu();
-
-  return () => {
-    cleanupItDxScrollEffect?.();
-    cleanupItDxScrollEffect = null;
-    cleanupItDxHeaderMenu?.();
-    cleanupItDxHeaderMenu = null;
-  };
+/** itDxSupport 详情页：只负责取得业务数据和配置各公共组件，不再直接管理页面事件。 */
+export function renderItDxSupportPage(app: HTMLDivElement): () => void {
+  // 从同一业务 JSON 取得页面专用标题，业务正文仍由数据模块提供。
+  const view = getLocalizedContent<{ presentation: Record<"imageAlt" | "supportEyebrow" | "servicesHeading" | "closingHeading", string> }>("itDxSupport").presentation;
+  const data = itDxSupportData;
+  return mountSubpage(app, [
+    // 首屏：路由 ID、标题、简介与图片。
+    renderUnifiedHero({
+      id: routeId("itDxSupport"),
+      eyebrow: data.englishTitle,
+      title: data.title,
+      lead: data.lead,
+      description: data.introduction,
+      image: `${BASE}assets/service-dx.jpg`,
+      imageAlt: view.imageAlt,
+    }),
+    // 业务卡片：只传入数据，布局由统一网格组件控制。
+    renderServiceSection({
+      eyebrow: view.supportEyebrow,
+      title: view.servicesHeading,
+      cards: data.services,
+    }),
+    // 结尾介绍：保留原有段落及按钮配置。
+    renderClosingSection({
+      eyebrow: commonText("consultation"),
+      title: view.closingHeading,
+      copy: { description: data.closing },
+      action: { href: routeHref("contact"), label: commonText("contact") },
+    }),
+  ]);
 }

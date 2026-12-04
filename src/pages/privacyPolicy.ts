@@ -1,15 +1,12 @@
+import { mountSubpage } from "../components/pageLayout.ts";
 import { routeId } from "../router/routes.ts";
 import { getLocalizedContent } from "../data/content.ts";
 import { commonText, interpolateText } from "../data/common.ts";
 import { getCompanyOverview } from "../data/companyView.ts";
 import { escapeHtml } from "../utils/escapeHtml.ts";
-import { renderHeader } from "../components/header";
-import { renderFooter } from "../components/footer";
-import { initHeaderMobileMenu } from "../utils/headerMenu";
 import {
   CONTENT_SHELL_CLASS,
   PAGE_SECTION_CLASS,
-  createStandardPageScrollEffect,
 } from "../utils/page.ts";
 import {
   renderUnifiedHero,
@@ -17,9 +14,8 @@ import {
 } from "../utils/unifiedPage.ts";
 
 const BASE = import.meta.env.BASE_URL;
-let cleanupPrivacyScrollEffect: (() => void) | null = null;
-let cleanupPrivacyHeaderMenu: (() => void) | null = null;
 
+/** 隐私条款的数据结构：可选列表与联系信息由程序生成。 */
 type PolicyContent = {
   eyebrow: string;
   lead: string;
@@ -30,6 +26,7 @@ type PolicyContent = {
   sections: { title: string; body: string; items?: string[]; showContact?: boolean }[];
 };
 
+/** 取得当前语言的隐私政策资料。 */
 function policyContent(): PolicyContent {
   return getLocalizedContent<PolicyContent>("privacyPolicy");
 }
@@ -56,6 +53,7 @@ function getPolicySections() {
   });
 }
 
+/** 隐私政策首屏使用统一长标题样式。 */
 function renderHeroSection(): string {
   return renderUnifiedHero({
     id: routeId("privacyPolicy"),
@@ -69,6 +67,7 @@ function renderHeroSection(): string {
   });
 }
 
+/** 逐条生成政策卡片，标题转义，正文由上方受控渲染器生成。 */
 function renderPolicySection(): string {
   return `
     <section class="${PAGE_SECTION_CLASS} dx-services unified-policy-section">
@@ -91,25 +90,10 @@ function renderPolicySection(): string {
   `;
 }
 
-export function renderPrivacyPolicyPage(): () => void {
-  cleanupPrivacyScrollEffect?.();
-  cleanupPrivacyHeaderMenu?.();
-
-  const app = document.querySelector<HTMLDivElement>("#app")!;
-  app.innerHTML = `
-    ${renderHeader(false)}
-    ${renderHeroSection()}
-    ${renderPolicySection()}
-    ${renderFooter()}
-  `;
-
-  cleanupPrivacyScrollEffect = createStandardPageScrollEffect();
-  cleanupPrivacyHeaderMenu = initHeaderMobileMenu();
-
-  return () => {
-    cleanupPrivacyScrollEffect?.();
-    cleanupPrivacyScrollEffect = null;
-    cleanupPrivacyHeaderMenu?.();
-    cleanupPrivacyHeaderMenu = null;
-  };
+/** 挂载隐私政策页；共用菜单和滚动生命周期。 */
+export function renderPrivacyPolicyPage(app: HTMLDivElement): () => void {
+  return mountSubpage(app, [
+    renderHeroSection(),
+    renderPolicySection(),
+  ]);
 }
