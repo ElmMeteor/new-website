@@ -7,7 +7,7 @@
 - `validators/contact.ts`：纯输入验证函数，返回错误文案键；公司、姓名、邮箱必填，电话及正文选填，必须同意隐私政策。原日本号码验证暂不改变。
 - `types/contact.ts`：输入、验证结果、发送结果与发送服务接口。
 - `services/contactService.ts`：Formspree HTTP 实现。保持原有 POST、FormData、Accept、_next 参数；HTTP 错误与网络错误分别处理。
-- `data/contact.ts`、`public/data/contact.json`：联系文案独立获取，下一阶段再统一当前语言。
+- `data/contact.ts`、`public/data/contact.json`：联系文案独立获取，文案使用全站当前语言。
 
 ## 生命周期
 

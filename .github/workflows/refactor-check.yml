@@ -17,3 +17,23 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: node --experimental-strip-types --test tests/*.test.mjs
+
+  # 浏览器测试使用临时测试依赖，不修改项目的 package.json 或锁文件。
+  language-browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm install --no-save --package-lock=false playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - name: Test three languages in desktop and mobile viewports
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort > /tmp/koki-preview.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          node tests/language-browser.mjs
