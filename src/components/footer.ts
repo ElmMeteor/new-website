@@ -6,6 +6,7 @@ import { escapeHtml } from "../utils/escapeHtml.ts";
 // src/components/footer.ts
 import { CONTENT_SHELL_CLASS } from "../utils/page.ts";
 
+/** 生成一组页脚链接。href 来自路由表，显示文字在此转义。 */
 function renderFooterLinks(links: NavigationLink[]): string {
   return `<ul class="space-y-2">${links
     .map(
@@ -15,10 +16,14 @@ function renderFooterLinks(links: NavigationLink[]): string {
     .join("")}</ul>`;
 }
 
+/** 所有页面共享页脚，栏目顺序由导航配置控制。 */
 export function renderFooter(): string {
   const [service, company, recruit, contact, information] = getFooterColumns();
+  // 品牌、公司名称及版权年份引用同一份公司资料。
   const companyInfo = getCompanyOverview();
 
+  // 版权模板由公共文案提供，替换年份和公司名后统一转义。
+  // 保持原有五列布局及移动端排列方式。
   return `
 <footer class="bg-gray-800 text-white pt-16 pb-8">
   <div class="${CONTENT_SHELL_CLASS}">

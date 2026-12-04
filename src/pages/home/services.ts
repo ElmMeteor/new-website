@@ -7,8 +7,10 @@ import { getWorks, getHomeContent } from "../../data.home.ts";
 
 /** 生成四项业务摘要及业务卡片，继续使用统一业务资料。 */
 export function renderWorksSection(): string {
+  // 仅桌面端生成业务图片；文字、项目列表始终显示。
   const renderImages = !isMobileViewport();
 
+  // 业务卡片使用 getWorks() 组合的数据；每项文字在插入 HTML 前转义。
   return `
     <section id="${routeId("services")}" class="koki-services ${HOME_SECTION_CLASS}">
       <div class="${CONTENT_SHELL_CLASS}">

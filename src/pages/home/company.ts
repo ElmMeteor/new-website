@@ -6,8 +6,11 @@ import { HOME_SECTION_CLASS } from "./shared.ts";
 
 /** 生成公司概要，统一使用公司数据及其显示格式。 */
 export function renderCompanyOverviewSection(): string {
+  // 读取已格式化的公司视图：金额、日期、地址及业务名称均已选取语言。
   const company = getCompanyOverview();
+  // 字段标题与对应值使用同一数据来源，避免各页面另行翻译。
   const { labels } = company;
+  // 保留原定义列表布局，地址换行与公司名称两行样式由 CSS 处理。
   return `
     <section id="${routeId("company")}" class="koki-company ${HOME_SECTION_CLASS}">
       <div class="${CONTENT_SHELL_CLASS} koki-company-grid">

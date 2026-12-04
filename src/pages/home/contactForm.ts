@@ -4,6 +4,7 @@ import { contactText } from "../../data.home.ts";
  * 业务验证与外部服务的进一步拆分将在后续阶段处理。
  */
 export function initContactFormHandler(): void {
+  // 原实现延迟绑定表单事件；其定时器与请求清理在第六阶段完善。
   setTimeout(() => {
     const form = document.getElementById("contact-form");
     if (!form) return;
@@ -11,9 +12,11 @@ export function initContactFormHandler(): void {
     // 类型断言：明确当前 DOM 元素为 HTML 表单。
     const formElement = form as HTMLFormElement;
 
+    // 阻止浏览器默认提交，改为异步发送，并在当前页面显示处理结果。
     formElement.addEventListener("submit", async function (event) {
       event.preventDefault();
 
+      // 缓存状态提示节点及按钮原文字，完成后恢复。
       const statusDiv = document.getElementById("form-status");
       const submitBtn = formElement.querySelector('button[type="submit"]');
       const originalText = submitBtn?.textContent || contactText("submit");
@@ -97,9 +100,11 @@ export function initContactFormHandler(): void {
 
       // 取得表单数据，保持原有 Formspree 请求参数。
       const formData = new FormData(formElement);
+      // 保留现有请求参数，避免更改第三方表单服务行为。
       formData.append("_next", "");
 
       try {
+        // 请求第三方 Formspree 接口，发送 FormData，并要求返回 JSON。
         const response = await fetch("https://formspree.io/f/xqegyzrb", {
           method: "POST",
           body: formData,
@@ -108,6 +113,7 @@ export function initContactFormHandler(): void {
           },
         });
 
+        // 成功时提示完成并清空输入；失败时显示服务返回的错误。
         if (response.ok) {
           if (statusDiv) {
             statusDiv.textContent = contactText("success");
@@ -115,6 +121,7 @@ export function initContactFormHandler(): void {
           }
           formElement.reset();
         } else {
+          // HTTP 错误与网络异常不同，优先采用服务端错误说明。
           const errorData = await response.json();
           if (statusDiv) {
             statusDiv.textContent =
@@ -122,12 +129,14 @@ export function initContactFormHandler(): void {
             statusDiv.className = "mt-4 text-sm text-red-600";
           }
         }
+      // 无法完成请求或解析响应时，显示网络异常提示。
       } catch (error) {
         if (statusDiv) {
           statusDiv.textContent =
             contactText("networkError");
           statusDiv.className = "mt-4 text-sm text-red-600";
         }
+      // 无论成功失败都恢复按钮文字，稍后隐藏状态消息。
       } finally {
         if (submitBtn) submitBtn.textContent = originalText;
         setTimeout(() => {

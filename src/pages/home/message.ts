@@ -8,6 +8,8 @@ import { presidentMessage, getHomeContent } from "../../data.home.ts";
 
 /** 生成社长致辞及签名，保留原有排版和背景文字。 */
 export function renderMessageSection(): string {
+  // 背景标题和英文公司名通过 data 属性传给 CSS，避免样式文件重复写文案。
+  // 正文及签名由数据模块组合，关键词强调复用 shared.ts。
   return `
     <section id="${routeId("message")}" data-eyebrow="${escapeHtml(getHomeContent().message.eyebrow)}" class="koki-message ${HOME_SECTION_CLASS}">
       <div class="${CONTENT_SHELL_CLASS} koki-message-inner">

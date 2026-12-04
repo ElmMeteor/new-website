@@ -8,7 +8,10 @@ import { commonText } from "../../data/common.ts";
 
 /** 生成联系资料、地图与表单 HTML；不负责发送请求。 */
 export function renderContactSection(): string {
+  // 电话、地址、营业时间和地图 URL 均由公司资料提供。
   const company = getCompanyOverview();
+  // 表单字段的 name/id 保持既有接口契约，提交逻辑由 contactForm.ts 绑定。
+  // 可翻译标签和提示来自 contact.json，隐藏字段与 Formspree 参数暂按原值保留。
   return `
     <section id="${routeId("contact")}" class="${HOME_SECTION_CLASS} bg-gray-50">
       <div class="${CONTENT_SHELL_CLASS}">

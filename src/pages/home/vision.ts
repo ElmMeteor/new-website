@@ -7,8 +7,10 @@ import { vision, getHomeContent } from "../../data.home.ts";
 
 /** 生成企业理念、关键词及论语引用区域。 */
 export function renderAboutSection(): string {
+  // 移动端省略理念配图，引用及正文不受影响。
   const renderImages = !isMobileViewport();
 
+  // 理念关键词、论语原文及段落来自同一 JSON；程序负责排版和转义。
   return `
     <section id="${routeId("vision")}" class="koki-vision ${HOME_SECTION_CLASS}">
       <div class="${CONTENT_SHELL_CLASS} koki-vision-grid">

@@ -6,6 +6,7 @@ import { hero, getHomeContent } from "../../data.home.ts";
 import { interpolateText } from "../../data/common.ts";
 import { renderHighlight } from "./shared.ts";
 
+/** 按两行渲染首屏标语；关键词通过占位符处理，不在 JSON 中保存 HTML。 */
 function renderHeroTitle(): string {
   const { hero, future } = getHomeContent();
   return `<span>${renderHighlight(hero.firstLine, future)}</span><span>${renderHighlight(hero.secondLine, future)}</span>`;
@@ -14,9 +15,12 @@ function renderHeroTitle(): string {
 
 /** 生成首页首屏：保留桌面图片、移动端品牌标识及标题强调样式。 */
 export function renderHeroSection(): string {
+  // 公司名称、品牌及 Logo 描述使用统一数据，避免重复公司信息。
   const company = getCompanyOverview();
+  // 移动端不创建桌面图片节点，只保留文字品牌及流动背景。
   const renderImages = !isMobileViewport();
 
+  // 路由表提供区域 ID，保留原 CSS 类名与滚动动画所需结构。
   return `
     <section id="${routeId("hero")}" class="hero-section koki-hero bg-white relative overflow-hidden">
       <div class="koki-mobile-gold-flow" aria-hidden="true">
