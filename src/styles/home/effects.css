@@ -1,4 +1,4 @@
-/* 首屏及理念辅助动画。通过不同 transition-delay 保留文字和媒体出现的节奏，并阻止首屏 Logo 被拖动。 */
+/* 首屏辅助动画。通过不同 transition-delay 保留文字和媒体出现的节奏，并阻止首屏 Logo 被拖动。 */
 
 /* --- Pages: Home --- */
 .home-hero-media-reveal {
@@ -13,11 +13,4 @@
   -webkit-user-drag: none;
 }
 
-.home-about-visual-reveal {
-  transition-delay: 0.08s;
-}
-
-.home-serif-text {
-  font-family: serif;
-}
 

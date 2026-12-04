@@ -41,6 +41,7 @@ export function renderContactSection(): string {
                 src="${escapeHtml(company.mapEmbedUrl)}" 
                 width="100%" 
                 height="100%" 
+                title="${escapeHtml(contactText("mapTitle"))}"
                 class="home-map-iframe" 
                 loading="lazy"
               ></iframe>

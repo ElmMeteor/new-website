@@ -75,6 +75,15 @@ try {
       assert.equal(await selector.inputValue(),lang);
     }
     assert.deepEqual(errors,[]);
+    // 模拟公开 JSON 请求失败，确认三语启动错误提示独立于外部资料。
+    await page.route("**/data/company.json",route=>route.fulfill({status:503,body:"Unavailable"}));
+    await page.reload();
+    await page.getByRole("alert").waitFor();
+    assert.match(await page.getByRole("alert").textContent(),/Unable to load/);
+    await page.unroute("**/data/company.json");
+    await page.getByRole("button",{name:"Reload",exact:true}).click();
+    await selector.waitFor();
+    assert.equal(await selector.inputValue(),"en");
     await context.close();
     console.log("Browser language smoke passed:",viewport.width,viewport.height);
   }

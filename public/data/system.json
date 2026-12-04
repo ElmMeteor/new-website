@@ -54,8 +54,7 @@
           "zh": "我们致力于提供值得信赖的系统环境。",
           "en": "We aim to provide system environments that customers can use with confidence."
         }
-      ],
-      "highlightLast": false
+      ]
     },
     {
       "title": {
@@ -74,8 +73,7 @@
           "zh": "我们注重简单且切实可行的解决方案。",
           "en": "We emphasize simple, practical solutions."
         }
-      ],
-      "highlightLast": false
+      ]
     },
     {
       "title": {
@@ -94,8 +92,7 @@
           "zh": "凭借小型团队的快速响应能力，保障业务顺畅运行。",
           "en": "Our small team's quick response helps keep business operations running smoothly."
         }
-      ],
-      "highlightLast": false
+      ]
     }
   ],
   "presentation": {

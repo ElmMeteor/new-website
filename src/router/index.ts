@@ -1,3 +1,4 @@
+import { renderSiteError } from "../components/siteError.ts";
 import { getCurrentLanguage, getDocumentLanguage, isLanguage, setCurrentLanguage, saveLanguagePreference } from "../i18n/language.ts";
 import { languageControlId, languageNoticeId } from "../components/languageSelector.ts";
 import { commonText } from "../data/common.ts";
@@ -40,6 +41,7 @@ export function startRouter(app: HTMLDivElement): Cleanup {
   const render = (position?: ScrollPosition) => {
     // 防止旧页面的延迟滚动任务作用于新页面。
     if (frameId !== undefined) window.cancelAnimationFrame(frameId);
+    frameId = undefined;
     cleanup?.();
     cleanup = undefined;
     // 先卸载旧页面，再通过注册表选取新页面渲染器。
@@ -100,20 +102,41 @@ export function startRouter(app: HTMLDivElement): Cleanup {
     } catch (error) {
       console.error("Language change failed", error);
       setCurrentLanguage(previous);
-      render(position);
-      restoreContactDraft(app, draft);
-      const notice = app.querySelector<HTMLElement>("#" + languageNoticeId);
-      if (notice) {
-        notice.textContent = commonText("languageFailure");
-        notice.hidden = false;
+      // 若旧语言也无法重新渲染，则显示安全的错误画面，不留下半挂载页面。
+      try {
+        render(position);
+        restoreContactDraft(app, draft);
+        const notice = app.querySelector<HTMLElement>("#" + languageNoticeId);
+        if (notice) {
+          notice.textContent = commonText("languageFailure");
+          notice.hidden = false;
+        }
+      } catch (rollbackError) {
+        showRouteError(rollbackError);
       }
     }
     // 键盘用户切换后仍聚焦同一控件，不让浏览器额外滚动。
     if (hadFocus) app.querySelector<HTMLSelectElement>("#" + languageControlId)?.focus({ preventScroll: true });
   };
 
+  /** 页面切换失败时释放现有事件并显示本地后备文案；仍允许通过浏览器历史返回。 */
+  function showRouteError(error: unknown): void {
+    console.error("Page rendering failed", error);
+    if (frameId !== undefined) window.cancelAnimationFrame(frameId);
+    frameId = undefined;
+    cleanup?.();
+    cleanup = undefined;
+    renderSiteError(app, "pageFailure");
+  }
+
   // 普通路由切换按 hash 定位；语言切换不改变 hash 或浏览历史。
-  const onHashChange = () => render();
+  const onHashChange = () => {
+    try {
+      render();
+    } catch (error) {
+      showRouteError(error);
+    }
+  };
   render();
   window.addEventListener("hashchange", onHashChange);
   app.addEventListener("change", onLanguageChange);

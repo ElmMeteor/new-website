@@ -13,14 +13,8 @@
 @import "./styles/home/company.css"; /* 公司概要 */
 @import "./styles/home/message.css"; /* 社长致辞 */
 @import "./styles/home/recruit.css"; /* 招聘导览 */
-@import "./styles/pages/recruitment-base.css"; /* 招聘页既有基础样式 */
 @import "./styles/home/responsive.css"; /* 首页跨区域响应式覆盖 */
 @import "./styles/pages/unified.css"; /* 统一子页面及响应式 */
-@import "./styles/home/legacy-vision.css"; /* 原有理念样式（后续清理） */
 @import "./styles/home/effects.css"; /* 首屏及理念的辅助动画 */
 @import "./styles/home/contact.css"; /* 地图及联系表单 */
-@import "./styles/home/service-effects.css"; /* 原有业务卡片动画（后续核查） */
-@import "./styles/pages/business.css"; /* 业务页既有样式 */
-@import "./styles/pages/recruitment.css"; /* 招聘页既有样式 */
-@import "./styles/pages/privacy.css"; /* 隐私政策页既有样式 */
 @import "./styles/i18n.css"; /* 语言选择控件及非日语排版覆盖 */

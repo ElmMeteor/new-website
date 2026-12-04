@@ -7,32 +7,14 @@ export interface Project {
   // 可选短标语与项目列表。
   lead?: string;
   items?: string[];
-  // 图片路径以及原有布局、导航配置。
+  // 首页业务摘要使用的图片地址；详情页链接由公共页脚管理。
   image: string;
-  reverse?: boolean;
-  link?: string;
 }
 
-/** 原有导航数据类型，统一路由后留待冗余检查。 */
-export interface NavItem {
-  name: string;
-  href: string;
-}
-
-/** 原有联系数据类型，现已通过公司资料和文案模块组合。 */
-export interface Contact {
-  title: string;
-  info: string;
-  phone: string;
-  address: string;
-  hours: string;
-}
-
-/** 系统开发服务条目：标题、多段正文及原有强调配置。 */
+/** 系统开发服务条目：标题及多段正文。 */
 export interface SystemDevelopmentService {
   title: string;
   content: string[];
-  highlightLast: boolean;
 }
 
 /** 系统开发详情页数据：业务名称、公司理念和服务列表。 */
@@ -96,7 +78,6 @@ export interface RecruitmentPageData {
   title: string;
   noticeTitle: string;
   noticeLines: string[];
-  categories?: string[];
   rows: RecruitmentDetailRow[];
   inquiryLabel: string;
 }

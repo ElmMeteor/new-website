@@ -13,5 +13,10 @@
     "ja": "再読み込み",
     "zh": "重新加载",
     "en": "Reload"
+  },
+  "pageFailure": {
+    "ja": "ページを表示できませんでした。再読み込みしてください。",
+    "zh": "无法显示页面，请重新加载。",
+    "en": "Unable to display this page. Please reload."
   }
 }

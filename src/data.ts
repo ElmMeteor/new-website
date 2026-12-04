@@ -6,8 +6,6 @@ export * from "./data.internationalTrade";
 export * from "./data.recyclingBusiness";
 export * from "./data.recruitmentPage";
 export type {
-  Contact,
-  NavItem,
   Project,
   SystemDevelopmentData,
   SystemDevelopmentService,

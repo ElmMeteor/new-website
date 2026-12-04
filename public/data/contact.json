@@ -113,5 +113,10 @@
     "ja": "ネットワークエラー。接続を確認して再試行してください。",
     "zh": "网络错误，请检查连接后重试。",
     "en": "Network error. Check your connection and try again."
+  },
+  "mapTitle": {
+    "ja": "会社所在地の地図",
+    "zh": "公司所在地地图",
+    "en": "Company location map"
   }
 }

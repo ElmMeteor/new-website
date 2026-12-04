@@ -22,7 +22,14 @@ export function mountPage(
   const cleanups: Cleanup[] = [];
   const cleanup = () => {
     // 每个回调最多执行一次，清理时逆序解除本次页面注册的事件。
-    for (const dispose of cleanups.splice(0).reverse()) dispose();
+    for (const dispose of cleanups.splice(0).reverse()) {
+      try {
+        dispose();
+      } catch (error) {
+        // 一个模块清理失败不能阻止其他模块解除监听或取消请求。
+        console.error("Page cleanup failed", error);
+      }
+    }
   };
   try {
     cleanups.push((options.initializeScroll ?? createStandardPageScrollEffect)());

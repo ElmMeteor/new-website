@@ -10,13 +10,6 @@ export const CONTENT_SHELL_CLASS = "w-full px-5 sm:px-6 md:px-10";
 export const CONTENT_INSET_CLASS = "px-5 sm:px-6 md:px-10";
 export const PAGE_SECTION_CLASS = "py-16 md:py-20";
 export const PAGE_BANNER_OFFSET_CLASS = "pt-[88px] md:pt-[96px]";
-// 通用卡片与图片容器的 Tailwind 类名，保持原有设计。
-export const CONTENT_CARD_CLASS =
-  "rounded-2xl border border-gray-200 bg-white p-6 md:p-8";
-export const CONTENT_CARD_SOFT_CLASS =
-  "rounded-2xl border border-gray-200 bg-gray-50 p-6 md:p-8";
-export const MEDIA_FRAME_CLASS = "overflow-hidden rounded-2xl shadow-md";
-
 /** 首页等区域的居中标题：副标题可选，所有外部文本先转义。 */
 export function renderSectionHeading(title: string, subtitle?: string): string {
   return `

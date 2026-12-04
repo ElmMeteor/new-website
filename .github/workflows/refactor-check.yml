@@ -17,6 +17,11 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: node --experimental-strip-types --test tests/*.test.mjs
+      # 输出完整审计结果；已知漏洞不会掩盖构建与测试结果，仍须单独评估。
+      - name: Report dependency security advisories
+        run: |
+          npm audit --json || true
+          npm audit --omit=dev --json || true
 
   # 浏览器测试使用临时测试依赖，不修改项目的 package.json 或锁文件。
   language-browser:
