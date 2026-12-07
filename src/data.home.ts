@@ -1,6 +1,6 @@
 import { assets } from "./config/assets.ts";
 import { commonText, interpolateText } from "./data/common.ts";
-import { getLocalizedContent } from "./data/content.ts";
+import { getContent } from "./data/content.ts";
 import type { Project } from "./types/siteData";
 import { getCompanyOverview } from "./data/companyView.ts";
 import { systemDevelopment } from "./data.system.ts";
@@ -20,9 +20,9 @@ type HomeContent = {
   recruit: { firstLine: string; secondLine: string; description: string; link: string; tags: string[] };
 };
 
-/** 返回已加载且完成语言选择的首页资料，不再发起网络请求。 */
+/** 返回已加载的首页资料，不再发起网络请求。 */
 export function getHomeContent(): HomeContent {
-  return getLocalizedContent<HomeContent>("home");
+  return getContent<HomeContent>("home");
 }
 
 // 图片地址为程序配置，标语通过 getter 延迟读取 JSON，避免模块导入时尚未初始化。
@@ -40,7 +40,7 @@ export const vision = {
   image: assets.vision,
   get title() { return getHomeContent().vision.title; },
   get keywords() { return getHomeContent().vision.keywords; },
-  // 遍历段落，将 {quotation} 替换为当前语言的引用原文。
+  // 遍历段落，将 {quotation} 替换为引用原文。
   get paragraphs() {
     const v = getHomeContent().vision;
     return v.paragraphs.map(p => interpolateText(p, { quotation: v.quotation }));
@@ -52,20 +52,20 @@ export const presidentMessage = {
   get paragraphs() {
     return getHomeContent().message.paragraphs.map(p => interpolateText(p, { company: getCompanyOverview().name }));
   },
-  // 签名格式由翻译模板控制，允许不同语言改变职务与姓名的排列顺序。
+  // 签名格式由翻译模板控制，允许调整职务与姓名的排列顺序。
   get signature() {
     const company = getCompanyOverview();
     return interpolateText(getHomeContent().message.signature, { role: company.labels.representative, ceo: company.ceo });
   },
 };
 
-// 业务名称、DX 业务项目和国际业务短名称复用现有数据，而不再次定义翻译。
+// 业务名称、DX 业务项目和国际业务短名称复用现有数据，而不再次定义文案。
 export function getWorks(): Project[] {
   // 首页摘要与详情页文案可分别维护；业务名称及 DX 服务项目共享数据。
   const s = getHomeContent().services;
   const company = getCompanyOverview();
   // 使用稳定业务键选择图片样式，不依赖业务卡片的排列顺序。
-  // 系统开发和 DX 图片描述与详情页共享，避免在首页重复维护翻译。
+  // 系统开发和 DX 图片描述与详情页共享，避免在首页重复维护文案。
   return [
     { key: "system", title: systemDevelopment.title, englishTitle: commonText("systemEyebrow"), description: s.system.description, items: s.system.items, image: assets.system, imageAlt: commonText("systemImageAlt") },
     { key: "dx", title: itDxSupportData.title, englishTitle: itDxSupportData.englishTitle, description: s.dx.description, items: itDxSupportData.services.map(service => service.title), image: assets.dx, imageAlt: commonText("dxImageAlt") },

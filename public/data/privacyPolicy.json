@@ -1,147 +1,47 @@
 {
-  "eyebrow": {
-    "ja": "PRIVACY POLICY",
-    "zh": "PRIVACY POLICY",
-    "en": "PRIVACY POLICY"
-  },
-  "lead": {
-    "ja": "個人情報の適切な管理と保護に努めます。",
-    "zh": "我们致力于妥善管理和保护个人信息。",
-    "en": "We strive to manage and protect personal information appropriately."
-  },
-  "description": {
-    "ja": "{company}（以下，「当社」といいます。）は，本ウェブサイトにおけるユーザーの個人情報の取扱いについて，以下のとおりプライバシーポリシー（以下，「本ポリシー」といいます。）を定めます。",
-    "zh": "{company}（以下简称“本公司”）就本网站用户个人信息的处理制定以下隐私政策（以下简称“本政策”）。",
-    "en": "{company} (hereinafter, the Company) establishes the following privacy policy (hereinafter, this Policy) regarding the handling of users' personal information on this website."
-  },
-  "imageAlt": {
-    "ja": "情報管理のイメージ",
-    "zh": "信息管理示意图",
-    "en": "Information management illustration"
-  },
-  "policyEyebrow": {
-    "ja": "POLICY",
-    "zh": "POLICY",
-    "en": "POLICY"
-  },
-  "policyHeading": {
-    "ja": "個人情報保護方針",
-    "zh": "个人信息保护方针",
-    "en": "Personal Information Protection Policy"
-  },
+  "eyebrow": "PRIVACY POLICY",
+  "lead": "個人情報の適切な管理と保護に努めます。",
+  "description": "{company}（以下，「当社」といいます。）は，本ウェブサイトにおけるユーザーの個人情報の取扱いについて，以下のとおりプライバシーポリシー（以下，「本ポリシー」といいます。）を定めます。",
+  "imageAlt": "情報管理のイメージ",
+  "policyEyebrow": "POLICY",
+  "policyHeading": "個人情報保護方針",
   "sections": [
     {
-      "title": {
-        "ja": "第1条（個人情報）",
-        "zh": "第一条（个人信息）",
-        "en": "Article 1 (Personal Information)"
-      },
-      "body": {
-        "ja": "「個人情報」とは，個人情報保護法にいう「個人情報」を指し，氏名，メールアドレス等，特定の個人を識別できる情報をいいます。",
-        "zh": "“个人信息”指个人信息保护法所称的个人信息，包括姓名、电子邮箱等能够识别特定个人的信息。",
-        "en": "Personal information refers to personal information under the Act on the Protection of Personal Information, including names, email addresses and other information that can identify a specific individual."
-      }
+      "title": "第1条（個人情報）",
+      "body": "「個人情報」とは，個人情報保護法にいう「個人情報」を指し，氏名，メールアドレス等，特定の個人を識別できる情報をいいます。"
     },
     {
-      "title": {
-        "ja": "第2条（個人情報の収集方法）",
-        "zh": "第二条（个人信息收集方式）",
-        "en": "Article 2 (Collection of Personal Information)"
-      },
-      "body": {
-        "ja": "当社は，お問い合わせフォームの利用時に，氏名，メールアドレス等の個人情報をお預かりすることがあります。",
-        "zh": "用户使用联系表单时，本公司可能收集姓名、电子邮箱等个人信息。",
-        "en": "The Company may collect personal information, such as names and email addresses, when users use the contact form."
-      }
+      "title": "第2条（個人情報の収集方法）",
+      "body": "当社は，お問い合わせフォームの利用時に，氏名，メールアドレス等の個人情報をお預かりすることがあります。"
     },
     {
-      "title": {
-        "ja": "第3条（個人情報の利用目的）",
-        "zh": "第三条（个人信息使用目的）",
-        "en": "Article 3 (Purpose of Use)"
-      },
-      "body": {
-        "ja": "当社が個人情報を収集・利用する目的は，以下のとおりです。",
-        "zh": "本公司收集及使用个人信息的目的如下。",
-        "en": "The Company collects and uses personal information for the following purposes."
-      },
+      "title": "第3条（個人情報の利用目的）",
+      "body": "当社が個人情報を収集・利用する目的は，以下のとおりです。",
       "items": [
-        {
-          "ja": "お問い合わせへの対応のため",
-          "zh": "回复咨询",
-          "en": "To respond to inquiries"
-        },
-        {
-          "ja": "必要に応じたご連絡のため",
-          "zh": "在必要时联系用户",
-          "en": "To contact users as necessary"
-        },
-        {
-          "ja": "サービス向上・改善のため",
-          "zh": "提升和改善服务",
-          "en": "To improve services"
-        }
+        "お問い合わせへの対応のため",
+        "必要に応じたご連絡のため",
+        "サービス向上・改善のため"
       ]
     },
     {
-      "title": {
-        "ja": "第4条（個人情報の第三者提供）",
-        "zh": "第四条（向第三方提供个人信息）",
-        "en": "Article 4 (Provision to Third Parties)"
-      },
-      "body": {
-        "ja": "当社は，法令に基づく場合を除き，ユーザーの同意なく個人情報を第三者に提供することはありません。",
-        "zh": "除法律法规规定的情形外，本公司不会未经用户同意向第三方提供个人信息。",
-        "en": "Except where required by law, the Company will not provide personal information to third parties without the user's consent."
-      }
+      "title": "第4条（個人情報の第三者提供）",
+      "body": "当社は，法令に基づく場合を除き，ユーザーの同意なく個人情報を第三者に提供することはありません。"
     },
     {
-      "title": {
-        "ja": "第5条（個人情報の安全管理）",
-        "zh": "第五条（个人信息安全管理）",
-        "en": "Article 5 (Security Management)"
-      },
-      "body": {
-        "ja": "当社は，個人情報の漏えい，滅失または毀損の防止その他の安全管理のために必要かつ適切な措置を講じます。",
-        "zh": "本公司采取必要且适当的安全管理措施，防止个人信息泄露、丢失或损坏。",
-        "en": "The Company takes necessary and appropriate security measures to prevent leakage, loss or damage to personal information and otherwise ensure its safe management."
-      }
+      "title": "第5条（個人情報の安全管理）",
+      "body": "当社は，個人情報の漏えい，滅失または毀損の防止その他の安全管理のために必要かつ適切な措置を講じます。"
     },
     {
-      "title": {
-        "ja": "第6条（個人情報の開示・訂正・削除）",
-        "zh": "第六条（个人信息的披露、订正及删除）",
-        "en": "Article 6 (Disclosure, Correction and Deletion)"
-      },
-      "body": {
-        "ja": "ユーザーは，当社の保有する自己の個人情報について，開示，訂正または削除を求めることができます。",
-        "zh": "用户可以要求披露、订正或删除本公司持有的其本人个人信息。",
-        "en": "Users may request disclosure, correction or deletion of their own personal information held by the Company."
-      }
+      "title": "第6条（個人情報の開示・訂正・削除）",
+      "body": "ユーザーは，当社の保有する自己の個人情報について，開示，訂正または削除を求めることができます。"
     },
     {
-      "title": {
-        "ja": "第7条（プライバシーポリシーの変更）",
-        "zh": "第七条（隐私政策的变更）",
-        "en": "Article 7 (Changes to the Privacy Policy)"
-      },
-      "body": {
-        "ja": "本ポリシーは，必要に応じて予告なく変更することがあります。",
-        "zh": "本政策可能根据需要在不另行通知的情况下变更。",
-        "en": "This Policy may be changed without prior notice as necessary."
-      }
+      "title": "第7条（プライバシーポリシーの変更）",
+      "body": "本ポリシーは，必要に応じて予告なく変更することがあります。"
     },
     {
-      "title": {
-        "ja": "第8条（お問い合わせ窓口）",
-        "zh": "第八条（咨询窗口）",
-        "en": "Article 8 (Contact)"
-      },
-      "body": {
-        "ja": "本ポリシーに関するお問い合わせは，下記までお願いいたします。",
-        "zh": "有关本政策的咨询，请通过以下方式联系我们。",
-        "en": "For inquiries regarding this Policy, please contact us using the details below."
-      },
+      "title": "第8条（お問い合わせ窓口）",
+      "body": "本ポリシーに関するお問い合わせは，下記までお願いいたします。",
       "showContact": true
     }
   ]

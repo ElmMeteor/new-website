@@ -80,35 +80,50 @@ async function screenshot(page,name){
   await page.screenshot({path:join(screenshots,name+".png"),fullPage:true,animations:"disabled"});
 }
 
-/** 当前交付版尚无公司后端：验证明确提示、禁止发送及无隐藏网络请求。 */
-async function testForm(page,lang){
+/** 根据当前配置测试关闭或启用状态；任何 POST 都只由浏览器测试模拟。 */
+async function testForm(page){
   const form=page.locator("#contact-form");
   const button=form.locator('button[type="submit"]');
   const status=page.locator("#form-status");
-  assert.equal(await button.isDisabled(),true);
-  assert.equal(await status.textContent(),contact.unavailable[lang]);
-  assert.equal(await status.isVisible(),true);
-  // 直接触发事件也不能向服务器发送数据；真实 HTTP 契约由独立单元测试验证。
+  const disabled=await button.isDisabled();
+  if(disabled){
+    assert.equal(await status.textContent(),contact.unavailable);
+    assert.equal(await status.isVisible(),true);
+  }
   const requests=[];
-  const track=request=>{if(request.method()==="POST")requests.push(request.url());};
-  page.on("request",track);
+  const handler=async route=>{
+    const request=route.request();
+    if(request.method()!=="POST") return route.fallback();
+    requests.push(request.postDataJSON());
+    await route.fulfill({contentType:"application/json",body:JSON.stringify({success:true})});
+  };
+  await page.route("**/*",handler);
   try {
     await page.locator("#contact-company").fill("Regression Test");
     await page.locator("#name").fill("Test User");
     await page.locator("#email").fill("test@example.invalid");
     await page.locator("#privacy-consent").check();
     await form.evaluate(node=>node.dispatchEvent(new Event("submit",{cancelable:true,bubbles:true})));
-    assert.equal(await status.textContent(),contact.unavailable[lang]);
-    assert.equal(await button.isDisabled(),true);
-    assert.equal(await page.locator("#contact-company").inputValue(),"Regression Test");
-    assert.deepEqual(requests,[]);
-  } finally { page.off("request",track); }
+    if(disabled){
+      assert.equal(await status.textContent(),contact.unavailable);
+      assert.equal(await button.isDisabled(),true);
+      assert.equal(await page.locator("#contact-company").inputValue(),"Regression Test");
+      assert.deepEqual(requests,[]);
+    }else{
+      await page.waitForFunction(expected=>document.querySelector("#form-status")?.textContent===expected,contact.success);
+      assert.equal(requests.length,1);
+      assert.equal(requests[0].language,"ja");
+      assert.equal(requests[0].company,"Regression Test");
+      assert.equal(await page.locator("#contact-company").inputValue(),"");
+      assert.equal(await button.isDisabled(),false);
+    }
+  } finally { await page.unroute("**/*",handler); }
 }
 
-/** 主回归矩阵：两种代表性屏幕、三种语言、七个页面，共 42 个页面组合。 */
+/** 主回归矩阵：两种代表性屏幕、七个页面，共 14 个页面组合。 */
 try{
   for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
-    for(const lang of ["ja","zh","en"]){
+    {
       const context=await contextFor(viewport);
       const page=await context.newPage();
       const errors=[],localFailures=[];
@@ -117,26 +132,26 @@ try{
         if(new URL(response.url()).origin===origin&&response.status()>=400)localFailures.push(response.url());
       });
       const mobile=viewport.width<=768;
-      const name=viewport.width+"-"+lang;
+      const name=viewport.width+"-ja";
       try{
         await page.goto(base+"#hero");
-        await page.locator("#site-language").selectOption(lang);
-        await page.waitForFunction(expected=>document.documentElement.lang===expected,lang==="zh"?"zh-CN":lang);
+        await page.waitForFunction(()=>document.documentElement.lang==="ja");
+        assert.equal(await page.locator("#site-language").count(),0);
         await waitPage(page,"hero");
         assert.deepEqual(await page.locator("#app > section").evaluateAll(nodes=>nodes.map(node=>node.id)),anchors);
         assert.equal(await page.locator("#works .koki-service-card").count(),4);
-        assert.equal(await page.locator("#company .koki-company-list dd").nth(4).textContent(),lang==="en"?"JPY 10,000,000":lang==="zh"?"1000万日元":"1000万円");
+        assert.equal(await page.locator("#company .koki-company-list dd").nth(4).textContent(),company.capital.amount % 10000 === 0 ? String(company.capital.amount / 10000) + "万円" : company.capital.amount.toLocaleString("ja-JP") + "円");
         assert.equal(await page.locator("#company .koki-company-list dd").nth(5).textContent(),company.phone);
         assert.equal(await page.locator("#company .koki-company-list dd").nth(6).textContent(),company.email);
-        assert.equal(await page.locator("#hero h1").textContent().then(s=>s.trim().replace(/\s+/g," ")),(home.hero.firstLine[lang]+home.hero.secondLine[lang]).replaceAll("{future}",home.future[lang]));
+        assert.equal(await page.locator("#hero h1").textContent().then(s=>s.trim().replace(/\s+/g," ")),(home.hero.firstLine+home.hero.secondLine).replaceAll("{future}",home.future));
         await checkImages(page,mobile);
         if (!mobile) {
-          // 首页和详情页必须引用同一张图片及同一语种描述。
+          // 首页和详情页必须引用同一张图片及同一描述。
           for (const [selector,key] of [["#hero .hero-bg","hero"],['[data-business="system"] img',"system-development"],['[data-business="dx"] img',"it-dx-support"],["#recruit img","recruitment"]]) {
             const [name,alt] = updatedImages[key];
             const img = page.locator(selector);
             assert.ok((await img.getAttribute("src")).endsWith("/"+name));
-            assert.equal(await img.getAttribute("alt"),alt[lang]);
+            assert.equal(await img.getAttribute("alt"),alt);
           }
           assert.equal(await page.locator("#recruit img").evaluate(img=>getComputedStyle(img).objectFit),"contain");
         }
@@ -158,8 +173,8 @@ try{
         // 用页脚实际链接进入每个子页面，验证路由、主标题、图片、导航与页脚。
         for(const [hash,title] of Object.entries(routes)){
           await page.locator('footer a[href$="#'+hash+'"]').click();
-          await waitPage(page,hash,title[lang]);
-          assert.equal(await page.locator("#site-language").inputValue(),lang);
+          await waitPage(page,hash,title);
+          assert.equal(await page.locator("#site-language").count(),0);
           assert.equal(await page.locator("#header").count(),1);
           assert.equal(await page.locator("footer").count(),1);
           await checkImages(page,mobile);
@@ -167,14 +182,14 @@ try{
             const [name,alt] = updatedImages[hash];
             const img = page.locator(".dx-hero-image img");
             assert.ok((await img.getAttribute("src")).endsWith("/"+name));
-            assert.equal(await img.getAttribute("alt"),alt[lang]);
+            assert.equal(await img.getAttribute("alt"),alt);
             if(hash==="recruitment") assert.equal(await img.evaluate(el=>getComputedStyle(el).objectFit),"contain");
           }
           if(hash==="privacy-policy" && !mobile) {
             assert.ok((await page.locator(".dx-hero-image img").getAttribute("src")).endsWith("/vision-technology.jpg"));
           }
           if(hash==="recruitment") {
-            const expected = recruitment.rows.find(row=>row.label.ja==="業務内容").values[0][lang];
+            const expected = recruitment.rows.find(row=>row.label==="業務内容").values[0];
             assert.ok((await page.locator(".unified-recruitment-table").textContent()).includes(expected));
           }
           await screenshot(page,name+"-"+hash);
@@ -182,27 +197,27 @@ try{
 
         // 浏览器历史必须能跨页面返回和前进。
         await page.goBack();
-        await waitPage(page,"recruitment",routes.recruitment[lang]);
+        await waitPage(page,"recruitment",routes.recruitment);
         await page.goForward();
-        await waitPage(page,"privacy-policy",routes["privacy-policy"][lang]);
+        await waitPage(page,"privacy-policy",routes["privacy-policy"]);
         await page.locator('footer a[href$="#contact"]').click();
         await waitPage(page,"contact");
-        await testForm(page,lang);
-        // 未知 hash 回到首页，语言偏好不改变。
+        await testForm(page);
+        // 未知 hash 回到首页，保持日语。
         await page.evaluate(()=>{location.hash="#unknown-regression";});
         await page.locator("#hero").waitFor();
-        assert.equal(await page.locator("#site-language").inputValue(),lang);
+        assert.equal(await page.locator("#site-language").count(),0);
         assert.deepEqual(errors,[]);
         assert.deepEqual(localFailures,[]);
-        console.log("Site regression passed:",viewport.width,lang,"7 pages, navigation, disabled contact form");
+        console.log("Site regression passed:",viewport.width,"7 pages, navigation, disabled contact form");
       }finally{await context.close();}
     }
   }
   // 缺失子页资料也必须在首次启动时拒绝，不允许先显示看似正常的首页。
   const invalidCases = [
     ["system", d => { delete d.presentation; }, "system.presentation"],
-    ["home", d => { d.hero.slogan.en = "Missing reference"; }, "home.hero.slogan.en"],
-    ["contact", d => { delete d.submit.zh; }, "contact.submit.zh"],
+    ["home", d => { d.hero.slogan = "Missing reference"; }, "home.hero.slogan"],
+    ["contact", d => { delete d.submit; }, "contact.submit"],
   ];
   for (const [file, mutate, field] of invalidCases) {
     const context = await contextFor({width:1280,height:800});
@@ -235,7 +250,7 @@ try{
   try{
     const page=await context.newPage();
     await page.goto(base+"#hero");
-    await page.locator("#site-language").waitFor();
+    await page.locator("#hero").waitFor();
     // 仅在测试中让下一次系统开发页面的 DOM 写入失败，其他页面仍使用真实 DOM。
     await page.evaluate(()=>{
       const app=document.querySelector("#app");
@@ -257,7 +272,7 @@ try{
     assert.match(await page.getByRole("alert").textContent(),/ページを表示できません/);
     await page.goBack();
     await waitPage(page,"hero");
-    assert.equal(await page.locator("#site-language").inputValue(),"ja");
+    assert.equal(await page.locator("#site-language").count(),0);
     console.log("Runtime route failure and history recovery passed");
   }finally{await context.close();}
 }finally{await browser.close();}

@@ -27,20 +27,19 @@ npx.cmd playwright install chromium
 npm.cmd run test:browser
 ```
 
-浏览器测试使用同一份 dist，验证根目录及两种子目录挂载；联系表单默认关闭，外部请求隔离，截图位于 test-results/screenshots/。Linux 如缺少 Chromium 系统依赖，可使用 npx playwright install --with-deps chromium。测试完毕可重新执行 npm.cmd ci 恢复锁定依赖。
+浏览器测试使用同一份 dist，验证根目录及两种子目录挂载；联系表单按配置测试，POST 请求模拟且外部请求隔离，截图位于 test-results/screenshots/。Linux 如缺少 Chromium 系统依赖，可使用 npx playwright install --with-deps chromium。测试完毕可重新执行 npm.cmd ci 恢复锁定依赖。
 
 ## 2. 工程结构
 
 ```text
 public/
   assets/          当前使用的图片
-  data/            公司、公共文案、首页、业务、招聘、联系及隐私政策（三语）
+  data/            公司、公共文案、首页、业务、招聘、联系及隐私政策（日语）
 src/
   config/          部署路径、端口、图片、表单契约、运行参数
-  components/      公共导航、页脚、语言选择器、页面模板、错误画面
+  components/      公共导航、页脚、页面模板、错误画面
   data/            JSON 读取、公司视图、公共文案及启动提示
   data.*.ts        各业务资料的访问及组合
-  i18n/            全站唯一语言状态及偏好
   pages/           七个页面的组装
   pages/home/      首页七个区域及专用交互
   repositories/    公司资料访问接口与 JSON 实现
@@ -57,7 +56,7 @@ tests/             单元、结构及浏览器回归测试
 docs/              中文维护说明
 ```
 
-启动顺序：main → 加载并验证 JSON → router → 页面渲染函数 → 公共模板 → 初始化事件。切换页面时清理旧事件。切换语言时从已加载的三语数据中重新取值，不修改 hash。
+启动顺序：main → 加载并验证 JSON → router → 页面渲染函数 → 公共模板 → 初始化事件。切换页面时清理旧事件。所有页面统一使用日语。
 
 ## 3. 日常修改入口
 
@@ -77,18 +76,17 @@ docs/              中文维护说明
 | 页面样式 | src/styles/ 对应模块 |
 | 未来公司 API / DB | src/repositories/（不得将数据库凭据放到前端） |
 
-JSON 三语集中在同一字段，公共数据只维护一次。资本金按日元整数保存，显示转换不涉及汇率。修改文案时保留占位符。JSON 不允许注释，字段说明写入类型与文档。
+JSON 直接保存日语文案及结构化数据，公共数据只维护一次。资本金按日元整数保存，显示转换不涉及汇率。修改文案时保留占位符。JSON 不允许注释，字段说明写入类型与文档。
 
 ## 4. 详细文档
 
 - [公司资料维护](docs/company-data.md)
-- [三语文案维护与完整数据契约](docs/content-data.md)
+- [日语文案维护与完整数据契约](docs/content-data.md)
 - [首页及 CSS 模块](docs/home-structure.md)
 - [路由和导航](docs/routing.md)
 - [公共组件](docs/page-components.md)
 - [联系表单与配置](docs/contact-and-config.md)
 - [联系表单后端接口规格](docs/contact-api.md)
-- [语言切换](docs/language.md)
 - [清理与依赖安全](docs/cleanup.md)
 - [代码注释规范](docs/code-comments.md)
 - [测试及发布前验收](docs/release-checklist.md)

@@ -1,7 +1,7 @@
 import { assets } from "../config/assets.ts";
 import { mountSubpage } from "../components/pageLayout.ts";
 import { routeId } from "../router/routes.ts";
-import { getLocalizedContent } from "../data/content.ts";
+import { getContent } from "../data/content.ts";
 import { commonText, interpolateText } from "../data/common.ts";
 import { getCompanyOverview } from "../data/companyView.ts";
 import { escapeHtml } from "../utils/escapeHtml.ts";
@@ -26,9 +26,9 @@ type PolicyContent = {
   sections: { title: string; body: string; items?: string[]; showContact?: boolean }[];
 };
 
-/** 取得当前语言的隐私政策资料。 */
+/** 取得隐私政策资料。 */
 function policyContent(): PolicyContent {
-  return getLocalizedContent<PolicyContent>("privacyPolicy");
+  return getContent<PolicyContent>("privacyPolicy");
 }
 
 // JSON 仅保存文字，列表与联系方式由程序渲染。

@@ -44,7 +44,6 @@ for (const [label, base] of [
       SITE_TEST_URL: url,
       SITE_TEST_SCREENSHOT_DIR: join(root, "test-results", "screenshots", label),
     };
-    await run("tests/language-browser.mjs", env);
     await run("tests/site-regression-browser.mjs", env);
   } finally {
     await close(server);

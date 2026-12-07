@@ -41,7 +41,7 @@ jobs:
           npm audit --omit=dev --json || true
 
   # 浏览器测试使用临时测试依赖，不修改项目的 package.json 或锁文件。
-  language-browser:
+  site-browser:
     # 固定与 Playwright 1.51.1 兼容的 Ubuntu 版本，避免 latest 升级导致浏览器依赖安装失败。
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -56,7 +56,7 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright@1.51.1
       - run: npx playwright install --with-deps chromium
       # 同一份 dist 在不同目录挂载，调用通用跨平台脚本，而不是 CI 专有测试命令。
-      - name: Test portable deployment and three languages
+      - name: Test portable Japanese site deployment
         run: npm run test:browser
       # 保存真实页面截图供人工验收；不是与旧版进行像素级对比。
       - name: Upload regression screenshots

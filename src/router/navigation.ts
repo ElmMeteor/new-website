@@ -1,5 +1,5 @@
 import { commonText } from "../data/common.ts";
-import { getLocalizedContent } from "../data/content.ts";
+import { getContent } from "../data/content.ts";
 import { getCompanyOverview } from "../data/companyView.ts";
 import { systemDevelopment } from "../data.system.ts";
 import { itDxSupportData } from "../data.itDxSupport.ts";
@@ -13,7 +13,7 @@ import type { RouteKey } from "./routes.ts";
 const labels: Record<RouteKey, () => string> = {
   hero: () => commonText("home"),
   services: () => getCompanyOverview().labels.services,
-  vision: () => getLocalizedContent<{ vision: { title: string } }>("home").vision.title,
+  vision: () => getContent<{ vision: { title: string } }>("home").vision.title,
   message: () => commonText("message"),
   company: () => commonText("company"),
   recruit: () => commonText("recruit"),
@@ -50,7 +50,7 @@ export function getHeaderLinks(): NavigationLink[] {
   return HEADER_ROUTES.map(getNavigationLink);
 }
 
-/** 动态取得页脚标题及每列链接，避免缓存旧语言文案。 */
+/** 动态取得页脚标题及每列链接，避免缓存文案。 */
 export function getFooterColumns() {
   return FOOTER_GROUPS.map(group => ({
     title: group.title(),

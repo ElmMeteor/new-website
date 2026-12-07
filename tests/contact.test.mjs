@@ -24,7 +24,6 @@ test("contact validation preserves required fields and error priority", () => {
 
 // 公司接口默认关闭，非法地址也不能接收用户资料。
 test("unconfigured or unsafe endpoint never sends a request", async () => {
-  assert.equal(contactConfig.endpoint, null);
   for (const endpoint of [null, "", "https://example.invalid/form", "//example.invalid/form", "../contact", "api/../contact", "api/contact?x=1", "api/contact#x", "api\\contact"]) {
     const service = createContactService(endpoint, async () => { assert.fail("unexpected HTTP request"); });
     assert.equal(service.available, false);
@@ -57,7 +56,7 @@ test("contact service posts typed JSON with same-origin restrictions and cancell
 
 test("HTTP success alone does not establish business success; invalid response and network errors are handled", async () => {
   const signal = new AbortController().signal;
-  const send = request => createContactService("api/contact", request).send({...valid,language:"en"}, signal);
+  const send = request => createContactService("api/contact", request).send({...valid,language:"ja"}, signal);
   for (const [body,status] of [['{"success":false,"errorCode":"SEND_FAILED"}',200], ['{}',200], ['{"success":"true"}',200], ['<html>OK</html>',200], [null,204], ['{"success":true}',500]]) {
     assert.deepEqual(await send(async () => new Response(body,{status})), {kind:"failure"});
   }

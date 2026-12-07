@@ -3,7 +3,6 @@ import { contactText } from "../../data/contact.ts";
 import { contactService } from "../../services/contactService.ts";
 import type { ContactInput, ContactService } from "../../types/contact.ts";
 import { validateContact } from "../../validators/contact.ts";
-import { getCurrentLanguage } from "../../i18n/language.ts";
 
 /** 从当前表单读取控件，而不是全局搜索 ID，防止切换页面后误取新页面的节点。 */
 export function readContactInput(form: HTMLFormElement): ContactInput {
@@ -52,7 +51,7 @@ export function bindContactForm(
   function showStatus(message: string, state: "error" | "sending" | "success", duration?: number): void {
     cancelNotice();
     if (!status || disposed) return;
-    // 只显示本站三语文案，使用 textContent 避免将文本当成 HTML。
+    // 只显示本站日语文案，使用 textContent 避免将文本当成 HTML。
     status.textContent = message;
     status.className = state === "error" ? "mt-4 text-sm text-red-600"
       : state === "success" ? "mt-4 text-sm text-green-600" : "mt-4 text-sm text-blue-600";
@@ -66,7 +65,7 @@ export function bindContactForm(
 
   function setPending(value: boolean): void {
     pending = value;
-    // 路由器使用 aria-busy 判断是否允许切换语言，即使按钮缺失也保持状态准确。
+    // 使用 aria-busy 表示发送状态，即使按钮缺失也保持状态准确。
     form.setAttribute("aria-busy", String(value));
     if (!button) return;
     button.disabled = value || originallyDisabled || !service.available;
@@ -96,7 +95,7 @@ export function bindContactForm(
     showStatus(text("sending"), "sending");
     try {
       // 从验证通过的输入生成明确的 JSON 契约，不发送 DOM 隐藏参数或私人服务字段。
-      const result = await service.send({ ...input, language: getCurrentLanguage() }, request.signal);
+      const result = await service.send({ ...input, language: "ja" }, request.signal);
 
       // 即使替换的服务忽略 AbortSignal，也不能更新已卸载页面。
       if (disposed || request.signal.aborted) return;

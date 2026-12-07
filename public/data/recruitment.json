@@ -1,262 +1,98 @@
 {
-  "noticeTitle": {
-    "ja": "令和８年度 システムエンジニア・プログラマー募集中",
-    "zh": "2026年度 系统工程师及程序员招聘中",
-    "en": "FY 2026: Recruiting System Engineers and Programmers"
-  },
-  "statusEyebrow": {
-    "ja": "NOW HIRING",
-    "zh": "NOW HIRING",
-    "en": "NOW HIRING"
-  },
-  "statusTitle": {
-    "ja": "現在募集中",
-    "zh": "正在招聘",
-    "en": "Currently Hiring"
-  },
-  "requirementsEyebrow": {
-    "ja": "REQUIREMENTS",
-    "zh": "REQUIREMENTS",
-    "en": "REQUIREMENTS"
-  },
-  "requirementsTitle": {
-    "ja": "募集情報",
-    "zh": "招聘条件",
-    "en": "Job Requirements"
-  },
-  "contactPersonLabel": {
-    "ja": "担当者",
-    "zh": "联系人",
-    "en": "Contact Person"
-  },
-  "contactEmailLabel": {
-    "ja": "E-Mail",
-    "zh": "电子邮箱",
-    "en": "E-Mail"
-  },
+  "noticeTitle": "令和８年度 システムエンジニア・プログラマー募集中",
+  "statusEyebrow": "NOW HIRING",
+  "statusTitle": "現在募集中",
+  "requirementsEyebrow": "REQUIREMENTS",
+  "requirementsTitle": "募集情報",
+  "contactPersonLabel": "担当者",
+  "contactEmailLabel": "E-Mail",
   "noticeLines": [
-    {
-      "ja": "弊社にご関心をお寄せいただき、まことにありがとうございます。",
-      "zh": "感谢您对本公司的关注。",
-      "en": "Thank you for your interest in our company."
-    },
-    {
-      "ja": "現在、システムエンジニア・プログラマーを募集しています。",
-      "zh": "目前正在招聘系统工程师及程序员。",
-      "en": "We are currently recruiting system engineers and programmers."
-    },
-    {
-      "ja": "募集要項をご確認のうえ、応募書類をご送付ください。採用者が決まり次第、募集を終了します。",
-      "zh": "请确认招聘条件并提交应聘材料。确定录用人员后即结束招聘。",
-      "en": "Please review the requirements and submit your application documents. Recruitment will close once candidates have been selected."
-    }
+    "弊社にご関心をお寄せいただき、まことにありがとうございます。",
+    "現在、システムエンジニア・プログラマーを募集しています。",
+    "募集要項をご確認のうえ、応募書類をご送付ください。採用者が決まり次第、募集を終了します。"
   ],
   "rows": [
     {
-      "label": {
-        "ja": "職種",
-        "zh": "职位",
-        "en": "Position"
-      },
+      "label": "職種",
       "values": [
-        {
-          "ja": "システムエンジニア、プログラマー（SE、PG)",
-          "zh": "系统工程师、程序员（SE、PG）",
-          "en": "System engineers and programmers (SE, PG)"
-        }
+        "システムエンジニア、プログラマー（SE、PG)"
       ]
     },
     {
-      "label": {
-        "ja": "業務内容",
-        "zh": "工作内容",
-        "en": "Responsibilities"
-      },
+      "label": "業務内容",
       "values": [
-        {
-          "ja": "ソフトウェア開発（TypeScript、Java、JavaScript、C#/.NET、Python、C++ 等）",
-          "zh": "软件开发（TypeScript、Java、JavaScript、C#/.NET、Python、C++ 等）",
-          "en": "Software development (TypeScript, Java, JavaScript, C#/.NET, Python, C++, etc.)"
-        }
+        "ソフトウェア開発（TypeScript、Java、JavaScript、C#/.NET、Python、C++ 等）"
       ]
     },
     {
-      "label": {
-        "ja": "雇用形態",
-        "zh": "雇佣形式",
-        "en": "Employment Type"
-      },
+      "label": "雇用形態",
       "values": [
-        {
-          "ja": "正社員、または契約社員",
-          "zh": "正式员工或合同员工",
-          "en": "Permanent or contract employee"
-        }
+        "正社員、または契約社員"
       ]
     },
     {
-      "label": {
-        "ja": "資格",
-        "zh": "任职条件",
-        "en": "Qualifications"
-      },
+      "label": "資格",
       "values": [
-        {
-          "ja": "学歴不問。実務経験１年以上とします。",
-          "zh": "不限学历，要求一年以上实际工作经验。",
-          "en": "No educational requirement; at least one year of practical experience."
-        },
-        {
-          "ja": "38歳までの上記業務経験者",
-          "zh": "38岁及以下，具有上述业务经验者。",
-          "en": "Applicants aged 38 or under with experience in the above work."
-        }
+        "学歴不問。実務経験１年以上とします。",
+        "38歳までの上記業務経験者"
       ]
     },
     {
-      "label": {
-        "ja": "給与",
-        "zh": "薪资",
-        "en": "Salary"
-      },
+      "label": "給与",
       "values": [
-        {
-          "ja": "経験を考慮し、当社規定により決定します。",
-          "zh": "根据工作经验，按照公司规定决定。",
-          "en": "Determined according to experience and company policy."
-        }
+        "経験を考慮し、当社規定により決定します。"
       ]
     },
     {
-      "label": {
-        "ja": "福利厚生",
-        "zh": "福利待遇",
-        "en": "Benefits"
-      },
+      "label": "福利厚生",
       "values": [
-        {
-          "ja": "雇用保険、労災保険、健康保険、厚生年金",
-          "zh": "雇佣保险、工伤保险、健康保险、厚生年金",
-          "en": "Employment insurance, workers' compensation insurance, health insurance and employees' pension insurance"
-        }
+        "雇用保険、労災保険、健康保険、厚生年金"
       ]
     },
     {
-      "label": {
-        "ja": "勤務地",
-        "zh": "工作地点",
-        "en": "Location"
-      },
+      "label": "勤務地",
       "values": [
-        {
-          "ja": "主に福岡市内、北九州市内となります。",
-          "zh": "主要在福冈市及北九州市。",
-          "en": "Primarily Fukuoka City and Kitakyushu City."
-        },
-        {
-          "ja": "※プロジェクトにより異なる場合があります。",
-          "zh": "※视项目情况可能有所不同。",
-          "en": "* May vary by project."
-        }
+        "主に福岡市内、北九州市内となります。",
+        "※プロジェクトにより異なる場合があります。"
       ]
     },
     {
-      "label": {
-        "ja": "就業時間",
-        "zh": "工作时间",
-        "en": "Working Hours"
-      },
+      "label": "就業時間",
       "values": [
-        {
-          "ja": "９：００～１８：００",
-          "zh": "9:00–18:00",
-          "en": "9:00–18:00"
-        }
+        "９：００～１８：００"
       ]
     },
     {
-      "label": {
-        "ja": "休日",
-        "zh": "休假",
-        "en": "Holidays"
-      },
+      "label": "休日",
       "values": [
-        {
-          "ja": "土日祝日、創業記念日、年末年始、夏期休暇、慶弔他",
-          "zh": "周末及法定节假日、公司成立纪念日、年末年初、暑假、婚丧假等",
-          "en": "Weekends, public holidays, company anniversary, year-end and New Year holidays, summer leave, ceremonial leave and others"
-        },
-        {
-          "ja": "（有休を除き年間休日数１２０日以上）",
-          "zh": "（不含带薪年假，全年休假120天以上）",
-          "en": "(At least 120 days off annually, excluding paid leave)"
-        }
+        "土日祝日、創業記念日、年末年始、夏期休暇、慶弔他",
+        "（有休を除き年間休日数１２０日以上）"
       ]
     },
     {
-      "label": {
-        "ja": "保険等",
-        "zh": "保险等",
-        "en": "Insurance"
-      },
+      "label": "保険等",
       "values": [
-        {
-          "ja": "雇用・労災・健康保険、厚生年金",
-          "zh": "雇佣、工伤、健康保险及厚生年金",
-          "en": "Employment, workers' compensation, health and employees' pension insurance"
-        },
-        {
-          "ja": "（契約社員はご相談の上、検討させていただきます）",
-          "zh": "（合同员工经协商后确定）",
-          "en": "(For contract employees, arrangements will be considered through consultation.)"
-        }
+        "雇用・労災・健康保険、厚生年金",
+        "（契約社員はご相談の上、検討させていただきます）"
       ]
     },
     {
-      "label": {
-        "ja": "応募書類",
-        "zh": "应聘材料",
-        "en": "Application Documents"
-      },
+      "label": "応募書類",
       "values": [
-        {
-          "ja": "通年（履歴書、職務経歴書）一式",
-          "zh": "全年受理（简历、工作经历书）全套材料",
-          "en": "Applications accepted year-round (résumé and work history)"
-        }
+        "通年（履歴書、職務経歴書）一式"
       ]
     },
     {
-      "label": {
-        "ja": "試験",
-        "zh": "考核",
-        "en": "Selection"
-      },
+      "label": "試験",
       "values": [
-        {
-          "ja": "面接試験",
-          "zh": "面试",
-          "en": "Interview"
-        }
+        "面接試験"
       ]
     },
     {
-      "label": {
-        "ja": "応募方法",
-        "zh": "应聘方式",
-        "en": "How to Apply"
-      },
+      "label": "応募方法",
       "values": [
-        {
-          "ja": "書類ー式を連絡先宛に郵送ください",
-          "zh": "请将整套应聘材料邮寄至联系地址。",
-          "en": "Please mail the complete set of application documents to the contact address."
-        },
-        {
-          "ja": "書類選考後、面接日および場所は追って連絡します。",
-          "zh": "材料筛选后，将另行通知面试日期及地点。",
-          "en": "After document screening, we will contact you with the interview date and location."
-        }
+        "書類ー式を連絡先宛に郵送ください",
+        "書類選考後、面接日および場所は追って連絡します。"
       ]
     }
   ]

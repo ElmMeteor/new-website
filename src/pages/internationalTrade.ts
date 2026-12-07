@@ -1,7 +1,7 @@
 import { assets } from "../config/assets.ts";
 import { routeId } from "../router/routes.ts";
 import { commonText } from "../data/common.ts";
-import { getLocalizedContent } from "../data/content.ts";
+import { getContent } from "../data/content.ts";
 import { internationalTradeData } from "../data.internationalTrade.ts";
 import { renderUnifiedHero } from "../utils/unifiedPage.ts";
 import { renderServiceSection, renderClosingSection } from "../components/businessSections.ts";
@@ -11,7 +11,7 @@ import { mountSubpage } from "../components/pageLayout.ts";
 /** internationalTrade 详情页：只负责取得业务数据和配置各公共组件，不再直接管理页面事件。 */
 export function renderInternationalTradePage(app: HTMLDivElement): () => void {
   // 从同一业务 JSON 取得页面专用标题，业务正文仍由数据模块提供。
-  const view = getLocalizedContent<{ presentation: Record<"imageAlt" | "wholesaleTitle" | "consultingTitle" | "servicesHeading" | "approachEyebrow", string> }>("internationalTrade").presentation;
+  const view = getContent<{ presentation: Record<"imageAlt" | "wholesaleTitle" | "consultingTitle" | "servicesHeading" | "approachEyebrow", string> }>("internationalTrade").presentation;
   const data = internationalTradeData;
   return mountSubpage(app, [
     // 首屏：路由 ID、标题、简介与图片。

@@ -17,4 +17,3 @@
 @import "./styles/pages/unified.css"; /* 统一子页面及响应式 */
 @import "./styles/home/effects.css"; /* 首屏及理念的辅助动画 */
 @import "./styles/home/contact.css"; /* 地图及联系表单 */
-@import "./styles/i18n.css"; /* 语言选择控件及非日语排版覆盖 */

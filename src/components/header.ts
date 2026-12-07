@@ -1,4 +1,3 @@
-import { renderLanguageSelector } from "./languageSelector.ts";
 import { getHeaderLinks, getNavigationLink } from "../router/navigation.ts";
 import { commonText } from "../data/common.ts";
 import { getCompanyOverview } from "../data/companyView.ts";
@@ -10,7 +9,7 @@ import { isMobileViewport } from "../utils/scroll.ts";
 
 /** 生成公共导航栏。isHomePage 决定是否启用首页锚点及首页 Logo 显示规则。 */
 export function renderHeader(isHomePage = false): string {
-  // PC 与移动菜单从同一导航配置生成，地址和翻译不再分别维护。
+  // PC 与移动菜单从同一导航配置生成，地址和文案不再分别维护。
   const navItems = getHeaderLinks();
   const homeLink = getNavigationLink("hero");
   const contactLink = getNavigationLink("contact");
@@ -63,7 +62,6 @@ export function renderHeader(isHomePage = false): string {
       ${desktopItems}
       <a href="${contactLink.href}" class="btn-primary header-contact-btn text-xs px-5 py-2"${isHomePage ? ` data-home-anchor="${contactLink.id}"` : ""}>${escapeHtml(contactLink.label)}</a>
     </nav>
-    ${renderLanguageSelector()}
   </div>
   <nav id="mobileNav" class="mobile-nav lg:hidden" aria-label="${escapeHtml(commonText("mobileNav"))}">
     <div class="mobile-nav-panel">

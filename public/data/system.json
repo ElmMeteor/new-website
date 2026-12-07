@@ -1,120 +1,40 @@
 {
-  "title": {
-    "ja": "システム開発事業",
-    "zh": "系统开发业务",
-    "en": "System Development"
-  },
+  "title": "システム開発事業",
   "vision": [
-    {
-      "ja": "お客様の課題を解決するソフトウェア開発に注力しています。",
-      "zh": "我们专注于开发解决客户实际问题的软件。",
-      "en": "We focus on developing software that solves our customers' challenges."
-    },
-    {
-      "ja": "小規模ながらも迅速・柔軟に対応できる体制を整えています。",
-      "zh": "虽然团队规模不大，但具备快速、灵活的响应能力。",
-      "en": "Our compact team is structured to respond quickly and flexibly."
-    },
-    {
-      "ja": "日々の業務改善や効率化をサポートするシステムを提供します。",
-      "zh": "我们提供支持日常业务改善和效率提升的系统。",
-      "en": "We provide systems that support everyday process improvement and efficiency."
-    },
-    {
-      "ja": "社員一人ひとりの成長とチーム力を大切にしています。",
-      "zh": "我们重视每位员工的成长和团队协作能力。",
-      "en": "We value the growth of every employee and the strength of our team."
-    },
-    {
-      "ja": "地域や社会への貢献も忘れず、利益の一部を社会活動に還元します。",
-      "zh": "我们也重视对地区和社会的贡献，将部分利润回馈社会活动。",
-      "en": "We also contribute to our community and society by returning a portion of our profits to social initiatives."
-    }
+    "お客様の課題を解決するソフトウェア開発に注力しています。",
+    "小規模ながらも迅速・柔軟に対応できる体制を整えています。",
+    "日々の業務改善や効率化をサポートするシステムを提供します。",
+    "社員一人ひとりの成長とチーム力を大切にしています。",
+    "地域や社会への貢献も忘れず、利益の一部を社会活動に還元します。"
   ],
   "services": [
     {
-      "title": {
-        "ja": "システム設計・開発・運用サポート",
-        "zh": "系统设计、开发及运维支持",
-        "en": "System Design, Development and Operations Support"
-      },
+      "title": "システム設計・開発・運用サポート",
       "content": [
-        {
-          "ja": "お客様の要望に合わせて、システムの設計から開発、運用までサポートします。",
-          "zh": "根据客户需求，提供从系统设计、开发到运维的支持。",
-          "en": "We support system design, development and operations according to customer requirements."
-        },
-        {
-          "ja": "中小規模の案件でも迅速に対応できる柔軟な体制です。",
-          "zh": "我们具备灵活的组织体系，能够快速响应中小型项目。",
-          "en": "Our flexible organization enables quick responses to small and medium-sized projects."
-        },
-        {
-          "ja": "安心して利用できるシステム環境の提供を目指しています。",
-          "zh": "我们致力于提供值得信赖的系统环境。",
-          "en": "We aim to provide system environments that customers can use with confidence."
-        }
+        "お客様の要望に合わせて、システムの設計から開発、運用までサポートします。",
+        "中小規模の案件でも迅速に対応できる柔軟な体制です。",
+        "安心して利用できるシステム環境の提供を目指しています。"
       ]
     },
     {
-      "title": {
-        "ja": "業務改善コンサルティング",
-        "zh": "业务改善咨询",
-        "en": "Business Process Improvement Consulting"
-      },
+      "title": "業務改善コンサルティング",
       "content": [
-        {
-          "ja": "現状の課題や運用上の問題点を整理し、改善提案を行います。",
-          "zh": "梳理现有问题及运营难点，提出改善建议。",
-          "en": "We identify current challenges and operational issues and propose improvements."
-        },
-        {
-          "ja": "シンプルで実現可能なソリューションに重点を置いています。",
-          "zh": "我们注重简单且切实可行的解决方案。",
-          "en": "We emphasize simple, practical solutions."
-        }
+        "現状の課題や運用上の問題点を整理し、改善提案を行います。",
+        "シンプルで実現可能なソリューションに重点を置いています。"
       ]
     },
     {
-      "title": {
-        "ja": "ソフトウェア保守・運用支援",
-        "zh": "软件维护及运维支持",
-        "en": "Software Maintenance and Operations Support"
-      },
+      "title": "ソフトウェア保守・運用支援",
       "content": [
-        {
-          "ja": "既存システムの運用サポートやトラブル対応を行います。",
-          "zh": "提供现有系统的运维支持和故障处理。",
-          "en": "We support existing system operations and troubleshoot problems."
-        },
-        {
-          "ja": "小規模チームならではの迅速な対応で、業務に支障を出さない運用を実現します。",
-          "zh": "凭借小型团队的快速响应能力，保障业务顺畅运行。",
-          "en": "Our small team's quick response helps keep business operations running smoothly."
-        }
+        "既存システムの運用サポートやトラブル対応を行います。",
+        "小規模チームならではの迅速な対応で、業務に支障を出さない運用を実現します。"
       ]
     }
   ],
   "presentation": {
-    "heroLead": {
-      "ja": "開発から運用まで、業務に寄り添うシステムをご提供します。",
-      "zh": "从开发到运维，提供贴合业务需求的系统。",
-      "en": "From development to operations, we provide systems tailored to your business."
-    },
-    "servicesHeading": {
-      "ja": "システム開発のサービス内容",
-      "zh": "系统开发服务内容",
-      "en": "Our system development services"
-    },
-    "strengthEyebrow": {
-      "ja": "OUR STRENGTH",
-      "zh": "OUR STRENGTH",
-      "en": "OUR STRENGTH"
-    },
-    "strengthHeading": {
-      "ja": "迅速で柔軟な開発体制",
-      "zh": "快速灵活的开发体系",
-      "en": "Fast and flexible development"
-    }
+    "heroLead": "開発から運用まで、業務に寄り添うシステムをご提供します。",
+    "servicesHeading": "システム開発のサービス内容",
+    "strengthEyebrow": "OUR STRENGTH",
+    "strengthHeading": "迅速で柔軟な開発体制"
   }
 }

@@ -1,6 +1,6 @@
 import { commonText } from "./data/common.ts";
 import { getCompanyOverview } from "./data/companyView.ts";
-import { getLocalizedContent } from "./data/content.ts";
+import { getContent } from "./data/content.ts";
 import type { RecruitmentDetailRow, RecruitmentPageData } from "./types/siteData";
 
 // 招聘文案与显示标题统一从招聘 JSON 获取。
@@ -17,9 +17,9 @@ type RecruitmentContent = {
   rows: RecruitmentDetailRow[];
 };
 
-/** 取得当前语言的招聘原始展示资料。 */
+/** 取得招聘原始展示资料。 */
 export function getRecruitmentContent(): RecruitmentContent {
-  return getLocalizedContent<RecruitmentContent>("recruitment");
+  return getContent<RecruitmentContent>("recruitment");
 }
 
 // 联系人、电话、邮箱直接引用公司资料，不在招聘文件重复保存。

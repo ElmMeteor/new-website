@@ -7,7 +7,7 @@
 - `validators/contact.ts`：纯输入验证函数，返回错误文案键；公司、姓名、邮箱必填，电话及正文选填，必须同意隐私政策。原日本号码验证暂不改变。
 - `types/contact.ts`：输入、验证结果、发送结果与发送服务接口。
 - `services/contactService.ts`：通用同源 JSON POST 接口，只有明确的业务成功响应才显示发送成功；接口未配置时禁止发送。
-- `data/contact.ts`、`public/data/contact.json`：联系文案独立获取，文案使用全站当前语言。
+- `data/contact.ts`、`public/data/contact.json`：联系文案独立获取，文案统一使用日语。
 
 ## 生命周期
 
@@ -16,7 +16,7 @@
 ## 配置
 
 - `config/deployment.ts`：部署根路径、本地端口。
-- `config/site.ts`：运行时根路径、默认语言、JS 断点及动画参数。CSS 断点仍需对应检查。
+- `config/site.ts`：运行时根路径、JS 断点及动画参数。CSS 断点仍需对应检查。
 - `config/assets.ts`：业务图片和 Logo 共用路径。
 - `config/contact.ts`：公司后端相对路径（默认 null）、字段契约及提示时长。不要存放私有 API 密钥。
 - VS Code 调试配置仅供本地开发辅助使用。默认构建为相对路径，与域名及项目目录名无关；交付命令排除编辑器及代码托管平台专用配置。

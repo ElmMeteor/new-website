@@ -1,9 +1,9 @@
 /** 首页业务卡片的数据模型；可选字段仅用于有对应内容的业务。 */
 export interface Project {
-  // 稳定业务标识，用于匹配图片焦点及测试，不随语言或排序变化。
+  // 稳定业务标识，用于匹配图片焦点及测试，不随排序变化。
   key: "system" | "dx" | "international" | "recycling";
   title: string;
-  // 辅助英文标题，不等同于当前语言的主标题。
+  // 辅助英文标题，不等同于主标题。
   englishTitle?: string;
   description: string;
   // 可选短标语与项目列表。
@@ -11,7 +11,7 @@ export interface Project {
   items?: string[];
   // 首页业务摘要使用的图片地址；详情页链接由公共页脚管理。
   image: string;
-  // 当前语言的图片替代说明，供屏幕阅读器及图片加载失败时使用。
+  // 图片替代说明，供屏幕阅读器及图片加载失败时使用。
   imageAlt: string;
 }
 

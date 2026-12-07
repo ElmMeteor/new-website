@@ -239,3 +239,10 @@
   color: #b8922a;
 }
 
+
+/* 手机端品牌可收缩，菜单按钮保持可操作。 */
+@media (max-width: 767px) {
+  #header .header-logo { min-width: 0; flex-shrink: 1; }
+  #header .header-logo-text { overflow-wrap: anywhere; }
+  #header .header-menu-btn { flex-shrink: 0; }
+}

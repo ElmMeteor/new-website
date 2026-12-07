@@ -51,7 +51,7 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-Linux 缺少系统依赖时按需执行 npx playwright install --with-deps chromium。测试脚本使用 Vite preview 的 Node API，在根目录及两种子目录依次加载同一份 dist，自动关闭预览。4173 端口需空闲。PC/手机端及三语功能测试均与代码托管平台无关。测试截图在 test-results/screenshots/ 对应目录。测试完成后可 npm ci 恢复锁定依赖。
+Linux 缺少系统依赖时按需执行 npx playwright install --with-deps chromium。测试脚本使用 Vite preview 的 Node API，在根目录及两种子目录依次加载同一份 dist，自动关闭预览。4173 端口需空闲。PC/手机端日语功能测试均与代码托管平台无关。测试截图在 test-results/screenshots/ 对应目录。测试完成后可 npm ci 恢复锁定依赖。
 
 ## 5. 迁移外部服务
 

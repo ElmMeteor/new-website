@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { initializeContent, getLocalizedContent } from "../src/data/content.ts";
+import { initializeContent, getContent } from "../src/data/content.ts";
 import { contentFiles, validateContentFile } from "../src/validators/contentData.ts";
 import { readJson } from "../src/data/readJson.ts";
 import { internationalTradeData } from "../src/data.internationalTrade.ts";
@@ -9,48 +9,36 @@ import { internationalTradeData } from "../src/data.internationalTrade.ts";
 const files = contentFiles;
 const readContent = (file) => JSON.parse(readFileSync(new URL("../public/data/" + file + ".json", import.meta.url), "utf8"));
 
-// 跨全部公开数据文件检查重复三语字符串，防止相同资料被分散维护。
-test("public content has no duplicated multilingual strings across files", () => {
-  const seen = new Map();
+// 检查正式数据结构；日语中合法的相同词语不应被禁止。
+test("public content uses plain values without translation wrappers", () => {
+  function walk(value, path) {
+    if (value === null || typeof value !== "object") return;
+    assert.ok(!["ja", "zh", "en"].some(key => Object.hasOwn(value, key)), path + " contains a translation key");
+    for (const [key, child] of Object.entries(value)) walk(child, path + "." + key);
+  }
   for (const file of [...files, "company"]) {
     const raw = readContent(file);
     if (file !== "company") validateContentFile(file, raw);
-    function walk(value, path) {
-      if (value === null || typeof value !== "object") return;
-      if (typeof value.ja === "string" && typeof value.zh === "string" && typeof value.en === "string") {
-        const key = JSON.stringify([value.ja, value.zh, value.en]);
-        assert.ok(!seen.has(key), path + " duplicates " + seen.get(key));
-        seen.set(key, path);
-        return;
-      }
-      for (const [key, child] of Object.entries(value)) walk(child, path + "." + key);
-    }
     walk(raw, file);
   }
 });
 
 // 模拟网站启动时加载 JSON，验证国际贸易资料可以被多个显示区域共用。
-test("international trade uses single sourcing and consulting content in all languages", async (t) => {
+test("international trade uses single sourcing and consulting content in Japanese", async (t) => {
   t.mock.method(globalThis, "fetch", async (url) => {
     const file = new URL(url).pathname.split("/").at(-1).replace(/\.json$/, "");
     return new Response(JSON.stringify(readContent(file)), {status: 200});
   });
   await initializeContent("https://example.invalid/");
   const raw = readContent("internationalTrade");
-  for (const language of ["ja", "zh", "en"]) {
-    const view = getLocalizedContent("internationalTrade", language);
-    assert.deepEqual(Object.keys(view), ["title", "lead", "sourcingDescription", "consultingParagraphs", "closingTitle", "presentation"]);
-    assert.equal(view.lead, raw.lead[language]);
-    assert.equal(view.sourcingDescription, raw.sourcingDescription[language]);
-    assert.deepEqual(view.consultingParagraphs, raw.consultingParagraphs.map((p) => p[language]));
-    assert.equal(view.consultingParagraphs.length, 3);
-  }
-  assert.equal(internationalTradeData.sourcingDescription, raw.sourcingDescription.ja);
-  assert.deepEqual(internationalTradeData.consultingParagraphs, raw.consultingParagraphs.map((p) => p.ja));
+  const view = getContent("internationalTrade");
+  assert.deepEqual(view, raw);
+  assert.equal(internationalTradeData.sourcingDescription, raw.sourcingDescription);
+  assert.deepEqual(internationalTradeData.consultingParagraphs, raw.consultingParagraphs);
 });
 
 /** 遍历实际数据中的必填字段，逐一删除后确认启动契约报告完整路径。 */
-test("every required business field is checked, including nested fields and translations", () => {
+test("every required business field is checked, including nested fields", () => {
   for (const file of files) {
     const raw = readContent(file);
     assert.doesNotThrow(() => validateContentFile(file, raw));
@@ -77,19 +65,19 @@ test("every required business field is checked, including nested fields and tran
   }
 });
 
-// 类型、数组下限、未知字段、未知语言及模板参数均应在启动时被拒绝。
+// 类型、数组下限、未知字段、模板参数均应在启动时被拒绝。
 test("reject malformed content shapes and placeholder contracts", () => {
   const cases = [
     ["system", d => { d.services = {}; }, "system.services"],
     ["system", d => { d.vision = []; }, "system.vision"],
     ["home", d => { d.recruit.tags = []; }, "home.recruit.tags"],
-    ["home", d => { d.hero.slogan.en = "No company parameter"; }, "home.hero.slogan.en"],
-    ["home", d => { d.hero.secondLine.zh = "{future} {future}"; }, "home.hero.secondLine.zh"],
-    ["home", d => { d.vision.paragraphs = d.vision.paragraphs.map(() => ({ja:"文",zh:"文",en:"Text"})); }, "home.vision.paragraphs"],
-    ["common", d => { d.copyright.ja = "{year} {wrong}"; }, "common.copyright.ja"],
-    ["contact", d => { d.consent.en = "{privacy"; }, "contact.consent.en"],
-    ["contact", d => { d.info.en = "  "; }, "contact.info.en"],
-    ["contact", d => { d.info.fr = "Unexpected"; }, "contact.info.fr"],
+    ["home", d => { d.hero.slogan = "No company parameter"; }, "home.hero.slogan"],
+    ["home", d => { d.hero.secondLine = "{wrong}"; }, "home.hero.secondLine"],
+    ["home", d => { d.vision.paragraphs = d.vision.paragraphs.map(() => "文"); }, "home.vision.paragraphs"],
+    ["common", d => { d.copyright = "{year} {wrong}"; }, "common.copyright"],
+    ["contact", d => { d.consent = "{privacy"; }, "contact.consent"],
+    ["contact", d => { d.info = "  "; }, "contact.info"],
+    ["contact", d => { d.info = {fr:"Unexpected"}; }, "contact.info"],
     ["recruitment", d => { d.rows[0].values = [42]; }, "recruitment.rows.0.values.0"],
     ["privacyPolicy", d => { d.sections[0].showContact = "true"; }, "privacyPolicy.sections.0.showContact"],
     ["itDxSupport", d => { d.servcies = []; }, "itDxSupport.servcies"],
@@ -99,9 +87,9 @@ test("reject malformed content shapes and placeholder contracts", () => {
     mutate(bad);
     assert.throws(() => validateContentFile(file, bad), error => error.message.includes(path), path);
   }
-  // 翻译允许改变参数语序；合法增加业务条目不会被硬编码的数量限制。
+  // 模板允许改变参数语序；合法增加业务条目不会被硬编码的数量限制。
   const common = readContent("common");
-  common.copyright.en = "{company} {year}";
+  common.copyright = "{company} {year}";
   assert.doesNotThrow(() => validateContentFile("common", common));
   const system = readContent("system");
   system.services.push(structuredClone(system.services[0]));
@@ -129,27 +117,25 @@ test("content initialization rejects incomplete data and commits only complete s
     const file = new URL(url).pathname.split("/").at(-1).replace(/\.json$/, "");
     const value = readContent(file);
     if (broken && file === "system") delete value.presentation;
-    if (broken && file === "home") value.hero.firstLine.en = "Changed";
+    if (broken && file === "home") value.hero.firstLine = "Changed";
     return new Response(JSON.stringify(value));
   });
   await initializeContent("https://example.invalid/");
-  const oldHome = getLocalizedContent("home", "en");
+  const oldHome = getContent("home");
   broken = true;
   await assert.rejects(initializeContent("https://example.invalid/"), /system\.presentation/);
-  assert.deepEqual(getLocalizedContent("home", "en"), oldHome);
+  assert.deepEqual(getContent("home"), oldHome);
   broken = false;
   await initializeContent("https://example.invalid/");
-  assert.deepEqual(getLocalizedContent("home", "en"), oldHome);
+  assert.deepEqual(getContent("home"), oldHome);
   assert.equal(mock.mock.calls.length, files.length * 3);
 });
 
-// 后备错误文案随应用打包，必须独立于公开资料并拥有全部三语。
-test("bundled startup and error messages contain all three languages", () => {
+// 后备错误文案随应用打包，必须独立于公开资料。
+test("bundled startup and error messages contain Japanese text", () => {
   const fallback = JSON.parse(readFileSync(new URL("../src/data/bootstrap.json", import.meta.url), "utf8"));
   for (const key of ["loading", "failure", "retry", "pageFailure"]) {
-    for (const language of ["ja", "zh", "en"]) {
-      assert.equal(typeof fallback[key]?.[language], "string");
-      assert.ok(fallback[key][language].trim());
-    }
+    assert.equal(typeof fallback[key], "string");
+    assert.ok(fallback[key].trim());
   }
 });

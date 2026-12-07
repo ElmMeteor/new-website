@@ -6,8 +6,6 @@
 type Validator = (value: unknown, path: string) => void;
 type Fields = Record<string, Validator>;
 
-const languages = ["ja", "zh", "en"] as const;
-
 /** 错误包含完整字段路径，不包含原始资料，便于维护者定位且避免泄露。 */
 function invalid(path: string, reason: string): never {
   throw new Error("Invalid content: " + path + " (" + reason + ")");
@@ -23,7 +21,7 @@ function record(value: unknown, path: string): Record<string, unknown> {
 
 /**
  * 提取模板参数并检测残留的大括号；占位符仅允许当前模板实际提供的名称。
- * 返回排序后的名称列表，保留重复次数，允许不同语言调整语序。
+ * 返回排序后的名称列表，保留重复次数，允许调整语序。
  */
 function parameters(value: string, path: string): string[] {
   const tokens = Array.from(value.matchAll(/\{([a-zA-Z][a-zA-Z0-9]*)\}/g), match => match[1]);
@@ -33,39 +31,21 @@ function parameters(value: string, path: string): string[] {
   return tokens.sort();
 }
 
-/**
- * 三语文本检查：要求三个非空字符串，拒绝拼错的语言键。
- * required 为必须出现的参数；optional 仅用于部分段落才使用参数的数组。
- * 各语言的参数集合和出现次数必须一致，翻译时可以改变排列顺序。
- */
-function localized(required: readonly string[] = [], optional: readonly string[] = []): Validator {
+/** 检查非空日语文本与模板占位符。 */
+function textWithParameters(required: readonly string[] = [], optional: readonly string[] = []): Validator {
   return (value, path) => {
-    const entry = record(value, path);
-    for (const key of Object.keys(entry)) {
-      if (!languages.some(language => language === key)) invalid(path + "." + key, "unexpected language");
+    if (typeof value !== "string" || !value.trim()) invalid(path, "expected non-empty text");
+    const names = parameters(value, path);
+    for (const name of names) {
+      if (!required.includes(name) && !optional.includes(name)) invalid(path, "unknown placeholder " + name);
     }
-    let expected: string | undefined;
-    for (const language of languages) {
-      const field = path + "." + language;
-      const translation = entry[language];
-      if (!Object.hasOwn(entry, language) || typeof translation !== "string" || !translation.trim()) {
-        invalid(field, "expected non-empty translation");
-      }
-      const names = parameters(translation, field);
-      for (const name of names) {
-        if (!required.includes(name) && !optional.includes(name)) invalid(field, "unknown placeholder " + name);
-      }
-      for (const name of required) {
-        if (!names.includes(name)) invalid(field, "missing placeholder " + name);
-      }
-      const signature = names.join(",");
-      if (expected !== undefined && signature !== expected) invalid(field, "placeholder mismatch between languages");
-      expected = signature;
+    for (const name of required) {
+      if (!names.includes(name)) invalid(path, "missing placeholder " + name);
     }
   };
 }
 
-const text = localized();
+const text = textWithParameters();
 /** 生成一组普通文本字段，避免每个字段重复声明相同规则。 */
 function texts<const K extends string>(...keys: K[]): Record<K, Validator> {
   return Object.fromEntries(keys.map(key => [key, text])) as Record<K, Validator>;
@@ -101,12 +81,12 @@ const boolean: Validator = (value, path) => {
 
 /** 段落允许调整顺序和数量；关键引用不得从整组段落中消失。 */
 function referencedParagraphs(parameter: string): Validator {
-  const validate = list(localized([], [parameter]));
+  const validate = list(textWithParameters([], [parameter]));
   return (value, path) => {
     validate(value, path);
-    // 前一步已经检查数组及每个三语文本，因此可以安全读取日语参数。
-    const paragraphs = value as { ja: string }[];
-    if (!paragraphs.some(entry => parameters(entry.ja, path).includes(parameter))) {
+    // 前一步已检查每个文本。
+    const paragraphs = value as string[];
+    if (!paragraphs.some(entry => parameters(entry, path).includes(parameter))) {
       invalid(path, "missing paragraph reference " + parameter);
     }
   };
@@ -117,15 +97,15 @@ const commonFields = {
   ...texts("home", "company", "recruit", "contact", "privacy", "message", "menuOpen", "mobileNav",
     "serviceEyebrow", "recruitEyebrow", "contactEyebrow", "informationEyebrow", "ourService", "consultation",
     "phone", "address", "email", "telephoneLabel", "systemEyebrow", "globalEyebrow", "recyclingEyebrow",
-    "languageLabel", "languageBusy", "languageFailure", "systemImageAlt", "dxImageAlt", "recruitImageAlt"),
-  copyright: localized(["year", "company"]),
+    "systemImageAlt", "dxImageAlt", "recruitImageAlt"),
+  copyright: textWithParameters(["year", "company"]),
 };
 const contactFields = {
   ...texts("info", "subtitle", "addressLabel", "hoursLabel", "formTitle", "companyName", "name",
     "companyPlaceholder", "namePlaceholder", "emailPlaceholder", "phonePlaceholder", "message",
     "messagePlaceholder", "submit", "required", "invalidEmail", "invalidPhone", "consentRequired",
     "sending", "success", "failure", "networkError", "unavailable", "mapTitle"),
-  consent: localized(["privacy"]),
+  consent: textWithParameters(["privacy"]),
 };
 export type CommonText = keyof typeof commonFields;
 export type ContactText = keyof typeof contactFields;
@@ -157,7 +137,7 @@ const schemas = {
   }),
   common: object(commonFields),
   home: object({
-    hero: object({ ...texts("firstLine", "imageAlt"), secondLine: localized(["future"]), slogan: localized(["company"]) }),
+    hero: object({ ...texts("firstLine", "imageAlt"), secondLine: textWithParameters(["future"]), slogan: textWithParameters(["company"]) }),
     future: text,
     vision: object({
       ...texts("title", "eyebrow", "imageAlt", "quotation"),
@@ -166,8 +146,8 @@ const schemas = {
     }),
     message: object({
       ...texts("eyebrow", "heading", "firstLine"),
-      secondLine: localized(["future"]),
-      signature: localized(["role", "ceo"]),
+      secondLine: textWithParameters(["future"]),
+      signature: textWithParameters(["role", "ceo"]),
       paragraphs: referencedParagraphs("company"),
     }),
     services: object({
@@ -178,7 +158,7 @@ const schemas = {
       recycling: object({ ...texts("lead", "description"), items: list(text) }),
     }),
     recruit: object({
-      firstLine: localized(["future"]),
+      firstLine: textWithParameters(["future"]),
       ...texts("secondLine", "description", "link"),
       tags: list(text), // 首页会取 tags[0]，必须至少有一个标签。
     }),
@@ -192,7 +172,7 @@ const schemas = {
   }),
   privacyPolicy: object({
     ...texts("eyebrow", "lead", "imageAlt", "policyEyebrow", "policyHeading"),
-    description: localized(["company"]),
+    description: textWithParameters(["company"]),
     // 部分政策段落有列表或公司联系资料，其余段落不要求这些可选字段。
     sections: list(object(texts("title", "body"), { items: list(text), showContact: boolean })),
   }),

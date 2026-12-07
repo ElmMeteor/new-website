@@ -1,22 +1,6 @@
 {
-  "loading": {
-    "ja": "読み込み中...",
-    "zh": "正在加载...",
-    "en": "Loading..."
-  },
-  "failure": {
-    "ja": "会社情報を読み込めませんでした。再読み込みしてください。",
-    "zh": "无法加载网站资料，请重新加载。",
-    "en": "Unable to load website information. Please reload."
-  },
-  "retry": {
-    "ja": "再読み込み",
-    "zh": "重新加载",
-    "en": "Reload"
-  },
-  "pageFailure": {
-    "ja": "ページを表示できませんでした。再読み込みしてください。",
-    "zh": "无法显示页面，请重新加载。",
-    "en": "Unable to display this page. Please reload."
-  }
+  "loading": "読み込み中...",
+  "failure": "会社情報を読み込めませんでした。再読み込みしてください。",
+  "retry": "再読み込み",
+  "pageFailure": "ページを表示できませんでした。再読み込みしてください。"
 }
